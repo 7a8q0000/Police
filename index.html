@@ -1,21 +1,253 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e18">
-<title>POLICE COMMAND | نظام الشرطة</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e18">
+<title>POLICE COMMAND | نظام الشرطة</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="ambient"></div>
-<header class="topbar"><div class="brand"><div class="brand-mark">PC</div><div><b>POLICE COMMAND</b><small>نظام القيادة والتحكم الأمني</small></div></div><div id="headerUser" class="header-user"></div></header>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">PC</div>
+    <div>
+      <b>POLICE COMMAND</b>
+      <small>نظام القيادة والتحكم الأمني</small>
+    </div>
+  </div>
+  <div id="headerUser" class="header-user"></div>
+</header>
+
 <main class="wrap">
+
 <section id="loginView" class="login-layout">
-<div class="hero"><span class="eyebrow">SECURE POLICE PORTAL</span><h1>منظومة الشرطة<br><em>الإلكترونية</em></h1><p>بوابة موحدة لإدارة القطاعات والملفات والتقارير والصلاحيات.</p><div class="hero-line"></div><div class="hero-note">نظام داخلي مخصص لمنسوبي الشرطة</div></div>
-<form id="loginForm" class="panel login-panel"><div class="panel-icon">✦</div><h2>تسجيل الدخول</h2><p class="muted">أدخل بيانات حسابك العسكري للمتابعة</p><label>اسم المستخدم<input id="username" name="username" autocomplete="username" required placeholder="اسم المستخدم"></label><label>كلمة المرور<input id="password" name="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور"></label><button class="primary wide" type="submit">دخول إلى النظام <span>←</span></button><div id="loginError" class="error" role="alert"></div><small class="muted center">الوصول مخصص للحسابات المصرح لها فقط</small></form>
+  <div class="hero">
+    <span class="eyebrow">SECURE POLICE PORTAL</span>
+    <h1>منظومة الشرطة<br><em>الإلكترونية</em></h1>
+    <p>بوابة موحدة لإدارة القطاعات والملفات والتقارير والصلاحيات.</p>
+    <div class="hero-line"></div>
+    <div class="hero-note">نظام داخلي مخصص لمنسوبي الشرطة</div>
+  </div>
+
+  <form id="loginForm" class="panel login-panel">
+    <div class="panel-icon">✦</div>
+    <h2>تسجيل الدخول</h2>
+    <p class="muted">أدخل بيانات حسابك العسكري للمتابعة</p>
+
+    <label>اسم المستخدم
+      <input id="username" name="username" autocomplete="username" required placeholder="اسم المستخدم">
+    </label>
+
+    <label>كلمة المرور
+      <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور">
+    </label>
+
+    <button class="primary wide" type="submit">دخول إلى النظام <span>←</span></button>
+    <div id="loginError" class="error" role="alert"></div>
+    <small class="muted center">الوصول مخصص للحسابات المصرح لها فقط</small>
+  </form>
 </section>
-<section id="appView" class="hidden"><div class="welcome"><div><span class="eyebrow">لوحة القيادة</span><h1 id="welcomeTitle">مرحبًا</h1><p id="welcomeSub" class="muted">إدارة الأنظمة والقطاعات</p></div><button id="logoutBtn" class="ghost" type="button">تسجيل الخروج</button></div><div id="stats" class="stats"></div><section class="section-head"><div><span class="eyebrow">DIRECTORY</span><h2>القطاعات</h2></div><span class="muted">اختر القطاع المصرح لك</span></section><div id="sectorGrid" class="sector-grid"></div>
-<section id="adminPanel" class="panel hidden admin-panel"><div class="section-head"><div><span class="eyebrow">ADMINISTRATION</span><h2>إدارة الحسابات</h2></div></div><form id="createUserForm" class="form-grid"><label>اسم المستخدم<input name="username" required minlength="3"></label><label>الاسم الظاهر<input name="displayName" required></label><label>كلمة مرور مؤقتة<input name="password" type="password" required minlength="10"></label><label>الرتبة<input name="rank" placeholder="مثال: ملازم"></label><label>الدور<select name="role"><option value="sector_manager">مسؤول قطاع</option><option value="deputy">نائب</option><option value="supervisor">مشرف</option><option value="member">فرد</option></select></label><label>القطاع<select name="sector"><option value="police">الشرطة</option><option value="special">القوات الخاصة</option><option value="investigations">المباحث العامة</option></select></label><button class="primary">إنشاء الحساب</button></form><div id="createUserMsg" class="muted"></div><div class="code-admin"><h3>تغيير رموز القطاعات</h3><form id="sectorCodeForm" class="form-grid"><label>القطاع<select name="sector"><option value="police">الشرطة</option><option value="special">القوات الخاصة</option><option value="investigations">المباحث العامة</option></select></label><label>الرمز الجديد<input name="code" type="password" minlength="8" required placeholder="8 أحرف على الأقل"></label><button class="primary">حفظ الرمز الجديد</button></form><div id="sectorCodeMsg" class="muted"></div></div><div id="usersList" class="users-list"></div></section>
-<section id="sectorPanel" class="panel hidden"><button id="backBtn" class="ghost" type="button">← العودة للقطاعات</button><div class="sector-title"><div><span class="eyebrow">SECTOR WORKSPACE</span><h2 id="sectorTitle"></h2><p id="sectorDesc" class="muted"></p></div><span class="pill">بوابة قطاع خاصة</span></div><div id="sectorStats" class="stats"></div><form id="reportForm" class="report-form"><h3>إضافة تقرير جديد</h3><label>عنوان التقرير<input name="title" required></label><label>تفاصيل التقرير<textarea name="body" rows="4" required></textarea></label><button class="primary">حفظ التقرير</button><div id="reportMsg" class="muted"></div></form><div id="reportsList"></div></section></section>
-<footer>POLICE COMMAND <span>•</span> نظام داخلي</footer></main>
-<dialog id="codeDialog" class="code-dialog"><form id="codeForm" method="dialog"><div class="panel-icon">⌑</div><h2>التحقق من القطاع</h2><p id="codeSectorName" class="muted"></p><label>رمز دخول القطاع<input name="code" type="password" required autocomplete="off"></label><div id="codeError" class="error"></div><div class="dialog-actions"><button type="button" id="cancelCode" class="ghost">إلغاء</button><button class="primary">دخول القطاع</button></div></form></dialog>
-<script src="config.js"></script><script src="app.js"></script>
-</body></html>
+
+<section id="appView" class="hidden">
+
+  <div class="welcome">
+    <div>
+      <span class="eyebrow">لوحة القيادة</span>
+      <h1 id="welcomeTitle">مرحبًا</h1>
+      <p id="welcomeSub" class="muted">إدارة الأنظمة والقطاعات</p>
+    </div>
+    <button id="logoutBtn" class="ghost" type="button">تسجيل الخروج</button>
+  </div>
+
+  <div id="stats" class="stats"></div>
+
+  <section class="section-head">
+    <div>
+      <span class="eyebrow">DIRECTORY</span>
+      <h2>القطاعات</h2>
+    </div>
+    <span class="muted">اختر القطاع المصرح لك</span>
+  </section>
+
+  <div id="sectorGrid" class="sector-grid"></div>
+
+  <section id="adminPanel" class="panel hidden admin-panel">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h2>إدارة الحسابات</h2>
+      </div>
+    </div>
+
+    <form id="createUserForm" class="form-grid">
+      <label>اسم المستخدم<input name="username" required minlength="3"></label>
+      <label>الاسم الظاهر<input name="displayName" required></label>
+      <label>كلمة مرور مؤقتة<input name="password" type="password" required minlength="10"></label>
+      <label>الرتبة<input name="rank" placeholder="مثال: ملازم"></label>
+      <label>الباج العسكري<input name="badge" placeholder="رقم الباج"></label>
+      <label>القسم<input name="department" placeholder="مثال: الدوريات"></label>
+      <label>اسم Discord<input name="discordName" placeholder="اسم المستخدم"></label>
+      <label>الدور
+        <select name="role">
+          <option value="sector_admin">مسؤول قطاع</option>
+          <option value="deputy">نائب</option>
+          <option value="supervisor">مشرف</option>
+          <option value="member">فرد</option>
+        </select>
+      </label>
+      <label>القطاع
+        <select name="sector">
+          <option value="police">الشرطة</option>
+          <option value="special">القوات الخاصة</option>
+          <option value="investigations">المباحث العامة</option>
+        </select>
+      </label>
+      <button class="primary">إنشاء الحساب</button>
+    </form>
+
+    <div id="createUserMsg" class="muted"></div>
+
+    <div class="code-admin">
+      <h3>تغيير رموز القطاعات</h3>
+      <form id="sectorCodeForm" class="form-grid">
+        <label>القطاع
+          <select name="sector">
+            <option value="police">الشرطة</option>
+            <option value="special">القوات الخاصة</option>
+            <option value="investigations">المباحث العامة</option>
+          </select>
+        </label>
+        <label>الرمز الجديد
+          <input name="code" type="password" minlength="8" required placeholder="8 أحرف على الأقل">
+        </label>
+        <button class="primary">حفظ الرمز الجديد</button>
+      </form>
+      <div id="sectorCodeMsg" class="muted"></div>
+    </div>
+
+    <div id="usersList" class="users-list"></div>
+  </section>
+
+  <section id="sectorPanel" class="panel hidden">
+
+    <button id="backBtn" class="ghost" type="button">← العودة للقطاعات</button>
+
+    <div class="sector-title">
+      <div>
+        <span class="eyebrow">SECTOR WORKSPACE</span>
+        <h2 id="sectorTitle"></h2>
+        <p id="sectorDesc" class="muted"></p>
+      </div>
+      <span class="pill">بوابة قطاع خاصة</span>
+    </div>
+
+    <div id="sectorStats" class="stats"></div>
+
+    <div class="system-grid" id="systemGrid">
+
+      <button class="system-card" type="button" data-system="officers">
+        <span>♙</span>
+        <b>ملفات العسكريين</b>
+        <small>الرتب والباجات والبيانات</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="duty">
+        <span>◷</span>
+        <b>الحضور والانصراف</b>
+        <small>تسجيل ساعات الخدمة</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="wanted">
+        <span>⌕</span>
+        <b>قائمة المطلوبين</b>
+        <small>البلاغات والمكافآت والحالات</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="points">
+        <span>✧</span>
+        <b>نظام النقاط</b>
+        <small>الرصيد والترتيب العسكري</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="leaves">
+        <span>▤</span>
+        <b>الإجازات</b>
+        <small>تقديم ومراجعة الطلبات</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="equipment">
+        <span>⚙</span>
+        <b>الأسلحة والمركبات</b>
+        <small>المعدات المعتمدة للقطاع</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="deployments">
+        <span>⌖</span>
+        <b>جدول التوزيع</b>
+        <small>المناطق والمهام الميدانية</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="audit">
+        <span>▥</span>
+        <b>سجل العمليات</b>
+        <small>متابعة التعديلات الإدارية</small>
+      </button>
+
+      <button class="system-card" type="button" data-system="reports">
+        <span>▧</span>
+        <b>التقارير</b>
+        <small>كتابة واستعراض التقارير</small>
+      </button>
+
+    </div>
+
+    <section id="systemView" class="system-view hidden">
+      <div class="system-view-head">
+        <button id="systemBackBtn" class="ghost" type="button">← العودة للأنظمة</button>
+        <h2 id="systemTitle">النظام</h2>
+      </div>
+      <div id="systemContent"></div>
+    </section>
+
+    <div id="legacyReports" class="hidden">
+      <form id="reportForm" class="report-form">
+        <h3>إضافة تقرير جديد</h3>
+        <label>عنوان التقرير<input name="title" required></label>
+        <label>تفاصيل التقرير<textarea name="body" rows="4" required></textarea></label>
+        <button class="primary">حفظ التقرير</button>
+        <div id="reportMsg" class="muted"></div>
+      </form>
+      <div id="reportsList"></div>
+    </div>
+
+  </section>
+
+</section>
+
+<footer>POLICE COMMAND <span>•</span> نظام داخلي</footer>
+</main>
+
+<dialog id="codeDialog" class="code-dialog">
+  <form id="codeForm" method="dialog">
+    <div class="panel-icon">⌑</div>
+    <h2>التحقق من القطاع</h2>
+    <p id="codeSectorName" class="muted"></p>
+    <label>رمز دخول القطاع
+      <input name="code" type="password" required autocomplete="off">
+    </label>
+    <div id="codeError" class="error"></div>
+    <div class="dialog-actions">
+      <button type="button" id="cancelCode" class="ghost">إلغاء</button>
+      <button class="primary">دخول القطاع</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
