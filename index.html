@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منظومة القيادة الشرطية — نسخة تجريبية</title>
+  <title>بوابة القيادة والعمليات الشرطية — التصميم النهائي</title>
   <style>
     :root {
       --bg: #05080f;
-      --bg-grad: #0b1324;
-      --surface: rgba(14, 22, 38, 0.88);
-      --surface-solid: #0e1626;
-      --surface-2: #142038;
+      --bg-2: #0a1222;
+      --card: rgba(13, 21, 38, 0.9);
+      --card-solid: #0d1526;
+      --card-2: #132038;
       --border: rgba(56, 189, 248, 0.2);
-      --border-strong: rgba(56, 189, 248, 0.42);
-      --primary: #0ea5e9;
-      --primary-glow: rgba(14, 165, 233, 0.25);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --sky: #0ea5e9;
+      --sky-dim: rgba(14, 165, 233, 0.14);
       --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.15);
-      --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.15);
+      --gold-dim: rgba(245, 158, 11, 0.14);
+      --ok: #10b981;
+      --ok-dim: rgba(16, 185, 129, 0.15);
+      --err: #f43f5e;
+      --err-dim: rgba(244, 63, 94, 0.15);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --radius: 16px;
+      --r: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -32,59 +32,48 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background:
-        radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.14), transparent 35%),
-        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.08), transparent 35%),
-        linear-gradient(160deg, var(--bg-grad) 0%, var(--bg) 65%);
+        radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.15), transparent 36%),
+        radial-gradient(circle at 12% 90%, rgba(245, 158, 11, 0.09), transparent 36%),
+        linear-gradient(165deg, var(--bg-2) 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
     }
 
-    /* ================= شاشة الدخول ================= */
-    .auth-shell {
+    /* شاشة الدخول */
+    .auth-wrap {
       min-height: 100vh;
       display: grid;
       place-items: center;
       padding: 20px;
     }
 
-    .auth-box {
+    .auth-card {
       width: 100%;
-      max-width: 470px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border-hi);
       border-radius: 22px;
       padding: 28px;
       backdrop-filter: blur(14px);
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6), 0 0 40px rgba(14, 165, 233, 0.08);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
     }
 
-    .crest {
+    .emblem {
       width: 56px;
       height: 56px;
       border-radius: 16px;
       display: grid;
       place-items: center;
-      font-size: 1.6rem;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(245, 158, 11, 0.18));
-      border: 1px solid var(--border-strong);
+      font-size: 1.55rem;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(245, 158, 11, 0.2));
+      border: 1px solid var(--border-hi);
       margin-bottom: 14px;
     }
 
-    .auth-box h1 {
-      margin: 0 0 6px;
-      font-size: 1.38rem;
-      letter-spacing: 0.2px;
-    }
-
-    .auth-sub {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
+    .auth-card h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .auth-sub { margin: 0 0 18px; color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
 
     .field { margin-bottom: 12px; }
-
     .field label {
       display: block;
       font-size: 0.82rem;
@@ -95,7 +84,7 @@
 
     input, select, textarea {
       width: 100%;
-      background: var(--surface-2);
+      background: var(--card-2);
       color: var(--text);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
@@ -103,27 +92,28 @@
       font-family: inherit;
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--sky); }
 
     .btn {
       background: linear-gradient(135deg, #0ea5e9, #0284c7);
       color: #03111c;
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .btn:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn:hover { opacity: 0.95; }
 
     .btn-gold {
       background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -131,50 +121,33 @@
     }
 
     .btn-ghost {
-      background: rgba(20, 32, 56, 0.85);
+      background: rgba(19, 32, 56, 0.9);
       color: var(--text);
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 10px;
-      padding: 8px 13px;
+      padding: 8px 12px;
       font-weight: 700;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       cursor: pointer;
       font-family: inherit;
+      text-decoration: none;
     }
 
-    .btn-ghost:hover { border-color: var(--primary); }
+    .btn-ghost:hover { border-color: var(--sky); }
 
-    .btn-emerald {
-      background: var(--emerald-soft);
+    .btn-ok {
+      background: var(--ok-dim);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
-    .btn-rose {
-      background: var(--rose-soft);
+    .btn-err {
+      background: var(--err-dim);
       color: #fda4af;
       border: 1px solid rgba(244, 63, 94, 0.45);
     }
 
-    .quick-demo {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(148, 163, 184, 0.22);
-    }
-
-    .quick-demo-title {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
-    }
-
-    .alert {
+    .notice {
       padding: 10px 12px;
       border-radius: 12px;
       font-size: 0.84rem;
@@ -182,30 +155,43 @@
       display: none;
     }
 
-    .alert.err {
-      background: var(--rose-soft);
+    .notice.err {
+      background: var(--err-dim);
       border: 1px solid rgba(244, 63, 94, 0.4);
       color: #fda4af;
     }
 
-    .alert.ok {
-      background: var(--emerald-soft);
+    .notice.ok {
+      background: var(--ok-dim);
       border: 1px solid rgba(16, 185, 129, 0.4);
       color: #6ee7b7;
     }
 
-    /* ================= الهيكل الرئيسي ================= */
-    .topbar {
+    .demo-strip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* الهيدر */
+    header.top {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(7, 11, 20, 0.9);
+      background: rgba(6, 10, 18, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 18px;
     }
 
-    .topbar-inner {
+    .top-inner {
       max-width: 1280px;
       margin: 0 auto;
       display: flex;
@@ -215,21 +201,21 @@
       gap: 10px;
     }
 
-    .identity {
+    .profile-bar {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .avatar-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+    .avatar-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      background: var(--primary-glow);
-      border: 1px solid var(--border-strong);
+      background: var(--sky-dim);
+      border: 1px solid var(--border-hi);
       font-weight: 800;
       color: #7dd3fc;
     }
@@ -237,24 +223,23 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      background: rgba(14, 165, 233, 0.14);
+      background: var(--sky-dim);
       color: #7dd3fc;
-      border: 1px solid rgba(14, 165, 233, 0.25);
+      border: 1px solid rgba(14, 165, 233, 0.28);
     }
 
     .pill.gold {
-      background: var(--gold-soft);
+      background: var(--gold-dim);
       color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.3);
+      border-color: rgba(245, 158, 11, 0.35);
     }
 
     .pill.on {
-      background: var(--emerald-soft);
+      background: var(--ok-dim);
       color: #6ee7b7;
       border-color: rgba(16, 185, 129, 0.35);
     }
@@ -265,13 +250,14 @@
       border-color: rgba(148, 163, 184, 0.22);
     }
 
-    .wrap {
+    /* الحاوية والتنقل */
+    .container {
       max-width: 1280px;
       margin: 0 auto;
       padding: 18px;
     }
 
-    .nav-groups {
+    .nav-wrap {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -285,7 +271,7 @@
       align-items: center;
     }
 
-    .nav-label {
+    .nav-tag {
       font-size: 0.76rem;
       color: var(--muted);
       font-weight: 700;
@@ -293,7 +279,7 @@
     }
 
     .tab-btn {
-      background: var(--surface-solid);
+      background: var(--card-solid);
       color: var(--muted);
       border: 1px solid var(--border);
       padding: 8px 13px;
@@ -302,10 +288,9 @@
       font-size: 0.84rem;
       cursor: pointer;
       font-family: inherit;
-      transition: 0.14s ease;
     }
 
-    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-hi); }
 
     .tab-btn.active {
       background: linear-gradient(135deg, #0ea5e9, #0284c7);
@@ -313,15 +298,15 @@
       border-color: transparent;
     }
 
-    .tab-btn.sector-tab.active {
+    .tab-btn.sec.active {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #140c02;
     }
 
     .panel {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--r);
       padding: 20px;
       margin-bottom: 16px;
       backdrop-filter: blur(10px);
@@ -336,48 +321,36 @@
       margin-bottom: 14px;
     }
 
-    .panel-head h2 {
-      margin: 0;
-      font-size: 1.12rem;
-    }
+    .panel-head h2 { margin: 0; font-size: 1.12rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
 
-    .muted { color: var(--muted); font-size: 0.86rem; }
-
-    .kpi-grid {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
 
-    .kpi-card {
-      background: var(--surface-2);
+    .stat-box {
+      background: var(--card-2);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 14px;
       padding: 15px;
     }
 
-    .kpi-num {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-top: 6px;
-    }
+    .stat-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
 
-    .form-row {
+    .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
 
-    .item-card {
-      background: var(--surface-2);
+    .row-card {
+      background: var(--card-2);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 13px;
       padding: 14px;
@@ -388,7 +361,7 @@
       gap: 10px;
     }
 
-    .sector-hero {
+    .sec-banner {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(14, 165, 233, 0.08));
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 14px;
@@ -401,8 +374,8 @@
       gap: 10px;
     }
 
-    .admin-zone {
-      background: rgba(10, 17, 30, 0.72);
+    .sec-admin-box {
+      background: rgba(7, 12, 22, 0.72);
       border: 1px dashed rgba(245, 158, 11, 0.45);
       border-radius: 14px;
       padding: 15px;
@@ -412,119 +385,120 @@
 </head>
 <body>
 
-  <!-- ================= شاشة تسجيل الدخول والربط التجريبي ================= -->
-  <div id="loginScreen" class="auth-shell">
-    <div class="auth-box">
-      <div class="crest">🛡️</div>
-      <h1>بوابة القيادة والعمليات الشرطية</h1>
-      <p class="auth-sub">نسخة تجريبية كاملة — سجّل الدخول بحسابك أو جرّب الدخول السريع لاستعراض الصلاحيات والقطاعات.</p>
+  <!-- ================= شاشة الدخول والربط ================= -->
+  <div id="loginScreen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="emblem">🛡️</div>
+      <h1>منظومة الشرطة والقطاعات</h1>
+      <p class="auth-sub">سجّل دخولك بحسابك المربوط، أو اربط حساب ديسكورد للتحقق من عضويتك ورتبتك العسكرية وإنشاء حسابك.</p>
 
-      <div id="authAlert" class="alert err"></div>
+      <div id="authNotice" class="notice err"></div>
 
-      <!-- نموذج الدخول -->
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="field">
-          <label for="loginUser">اسم المستخدم</label>
-          <input id="loginUser" type="text" placeholder="مثال: raed" required />
+          <label for="loginUsername">اسم المستخدم</label>
+          <input id="loginUsername" type="text" placeholder="مثال: raed" required />
         </div>
         <div class="field">
-          <label for="loginPass">كلمة السر</label>
-          <input id="loginPass" type="password" placeholder="مثال: 1234" required />
+          <label for="loginPassword">كلمة السر</label>
+          <input id="loginPassword" type="password" placeholder="••••" required />
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" type="submit" style="flex:1;">تسجيل الدخول</button>
-          <button class="btn-ghost" type="button" onclick="toggleRegisterBox()">إنشاء حساب (ربط ديسكورد تجريبي)</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn" type="submit" style="flex:1;">دخول إلى البوابة</button>
+          <a id="discordOAuthBtn" class="btn btn-gold" href="/auth/discord">ربط ديسكورد</a>
         </div>
+        <button class="btn-ghost" type="button" style="width:100%;" onclick="toggleLinkSignupForm()">إنشاء حساب عسكري مرتبط (تجربة سريعة)</button>
       </form>
 
-      <!-- محاكاة إنشاء حساب وربطه بديسكورد -->
-      <form id="registerForm" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);" onsubmit="handleSimulatedDiscordRegister(event)">
-        <strong style="display:block; margin-bottom:8px; font-size:0.95rem;">إنشاء حساب عسكري مربوط بديسكورد (تجريبي)</strong>
+      <!-- نموذج إنشاء حساب مرتبط -->
+      <form id="linkSignupForm" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);" onsubmit="handleCreateLinkedAccount(event)">
+        <strong style="display:block; margin-bottom:8px; font-size:0.94rem;">إنشاء حساب في الموقع وربطه بديسكورد</strong>
         <div class="field">
           <label>معرف / اسم ديسكورد</label>
-          <input id="regDiscord" type="text" placeholder="مثال: Shadow#0001" required />
+          <input id="linkDiscordTag" type="text" placeholder="مثال: Shadow#0001" required />
         </div>
         <div class="field">
-          <label>الاسم العسكري في الموقع</label>
-          <input id="regName" type="text" placeholder="مثال: نواف الحربي" required />
+          <label>الاسم العسكري</label>
+          <input id="linkOfficerName" type="text" placeholder="مثال: نواف الحربي" required />
         </div>
         <div class="field">
-          <label>اسم الدخول</label>
-          <input id="regUser" type="text" placeholder="مثال: nawaf" required />
+          <label>اسم المستخدم</label>
+          <input id="linkUsername" type="text" placeholder="مثال: nawaf" required />
         </div>
         <div class="field">
           <label>كلمة السر</label>
-          <input id="regPass" type="password" placeholder="1234" required />
+          <input id="linkPassword" type="password" placeholder="1234" required />
         </div>
         <div class="field">
-          <label>الرتبة العسكرية المسحوبة من السيرفر</label>
-          <select id="regRank"></select>
+          <label>الرتبة العسكرية (من جندي إلى فريق أول)</label>
+          <select id="linkRankSelect"></select>
         </div>
         <div class="field">
           <label>القطاع</label>
-          <select id="regSector">
+          <select id="linkSectorSelect">
             <option value="doryat">الدوريات الأمنية</option>
             <option value="investigations">البحث والتحري</option>
             <option value="special">العمليات الخاصة</option>
           </select>
         </div>
-        <button class="btn btn-gold" type="submit" style="width:100%;">إتمام الربط وإنشاء الحساب</button>
+        <button class="btn btn-gold" type="submit" style="width:100%;">حفظ الربط وإنشاء الحساب</button>
       </form>
 
-      <!-- أزرار دخول سريعة للتجربة -->
-      <div class="quick-demo">
-        <div class="quick-demo-title">دخول تجريبي سريع بضغطة واحدة:</div>
-        <div class="quick-grid">
-          <button class="btn-ghost" type="button" onclick="quickLogin('raed')">رائد (رئيس الدوريات)</button>
-          <button class="btn-ghost" type="button" onclick="quickLogin('tariq')">طارق (رئيس التحري)</button>
-          <button class="btn-ghost" type="button" onclick="quickLogin('sultan')">سلطان (العمليات الخاصة)</button>
-          <button class="btn-ghost" type="button" onclick="quickLogin('osama')">أسامة (فرد)</button>
+      <!-- دخول سريع للتجربة -->
+      <div class="demo-strip">
+        <div class="muted">دخول سريع للتجربة (بدون ربط):</div>
+        <div class="demo-grid">
+          <button class="btn-ghost" type="button" onclick="quickDemoLogin('raed')">رائد (رئيس الدوريات)</button>
+          <button class="btn-ghost" type="button" onclick="quickDemoLogin('tariq')">طارق (رئيس التحري)</button>
+          <button class="btn-ghost" type="button" onclick="quickDemoLogin('sultan')">سلطان (العمليات الخاصة)</button>
+          <button class="btn-ghost" type="button" onclick="quickDemoLogin('osama')">أسامة (فرد)</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= واجهة الموقع بعد الدخول ================= -->
-  <div id="appScreen" style="display:none;">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="identity">
-          <div class="avatar-badge" id="hdrInitial">ش</div>
+  <!-- ================= واجهة الموقع الرئيسية ================= -->
+  <div id="portalScreen" style="display:none;">
+    <header class="top">
+      <div class="top-inner">
+        <div class="profile-bar">
+          <div class="avatar-box" id="hdrInitial">ش</div>
           <div>
-            <strong id="hdrName">—</strong>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:3px;">
+            <strong id="hdrTitle">—</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
               <span class="pill gold" id="hdrRank">—</span>
               <span class="pill" id="hdrSector">—</span>
               <span class="pill off" id="hdrDuty">خارج الخدمة</span>
+              <span class="pill" id="hdrSyncMode">وضع محلي تجريبي</span>
             </div>
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-ghost" type="button" onclick="resetDemoData()">إعادة ضبط التجربة</button>
-          <button class="btn-ghost" type="button" onclick="logout()">تسجيل خروج</button>
+          <button class="btn-ghost" type="button" onclick="syncWithBackendNow()">مزامنة البيانات</button>
+          <button class="btn-ghost" type="button" onclick="resetLocalData()">إعادة ضبط</button>
+          <button class="btn-ghost" type="button" onclick="logoutPortal()">خروج</button>
         </div>
       </div>
     </header>
 
-    <main class="wrap">
-      <!-- شريط التبويبات المقسم بوضوح -->
-      <div class="nav-groups">
+    <main class="container">
+      <div class="nav-wrap">
         <div class="nav-row">
-          <span class="nav-label">العامة:</span>
-          <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">1. القائمة الرئيسية</button>
-          <button class="tab-btn" data-tab="laws" onclick="switchTab('laws')">2. القوانين</button>
-          <button class="tab-btn" data-tab="command" onclick="switchTab('command')">3. القيادات ورتبهم</button>
-          <button class="tab-btn" data-tab="roster" onclick="switchTab('roster')">4. القائمة العسكرية</button>
-          <button class="tab-btn" data-tab="duty" onclick="switchTab('duty')">5. تسجيل دخول وخروج</button>
-          <button class="tab-btn" data-tab="points" onclick="switchTab('points')">6. النقاط</button>
-          <button class="tab-btn" data-tab="protocols" onclick="switchTab('protocols')">7. البروتوكولات</button>
+          <span class="nav-tag">العامة:</span>
+          <button class="tab-btn active" data-tab="home" onclick="openTab('home')">1. القائمة الرئيسية</button>
+          <button class="tab-btn" data-tab="laws" onclick="openTab('laws')">2. القوانين</button>
+          <button class="tab-btn" data-tab="command" onclick="openTab('command')">3. القيادات ورتبهم</button>
+          <button class="tab-btn" data-tab="roster" onclick="openTab('roster')">4. القائمة العسكرية</button>
+          <button class="tab-btn" data-tab="duty" onclick="openTab('duty')">5. تسجيل دخول وخروج</button>
+          <button class="tab-btn" data-tab="points" onclick="openTab('points')">6. النقاط</button>
+          <button class="tab-btn" data-tab="protocols" onclick="openTab('protocols')">7. البروتوكولات</button>
         </div>
 
         <div class="nav-row">
-          <span class="nav-label">القطاعات:</span>
-          <button class="tab-btn sector-tab" data-tab="sec-doryat" onclick="switchTab('sec-doryat')">🚓 الدوريات الأمنية</button>
-          <button class="tab-btn sector-tab" data-tab="sec-investigations" onclick="switchTab('sec-investigations')">🔍 البحث والتحري</button>
-          <button class="tab-btn sector-tab" data-tab="sec-special" onclick="switchTab('sec-special')">⚡ العمليات الخاصة</button>
+          <span class="nav-tag">القطاعات:</span>
+          <button class="tab-btn sec" data-tab="sec-doryat" onclick="openTab('sec-doryat')">🚓 الدوريات الأمنية</button>
+          <button class="tab-btn sec" data-tab="sec-investigations" onclick="openTab('sec-investigations')">🔍 البحث والتحري</button>
+          <button class="tab-btn sec" data-tab="sec-special" onclick="openTab('sec-special')">⚡ العمليات الخاصة</button>
         </div>
       </div>
 
@@ -532,90 +506,90 @@
       <section id="tab-home" class="panel">
         <div class="panel-head">
           <h2>القائمة الرئيسية</h2>
-          <span class="pill">نسخة تجريبية تفاعلية</span>
+          <span class="pill">النظام العسكري الموحد</span>
         </div>
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="muted">إجمالي القوة العسكرية</div>
-            <div class="kpi-num" id="kpiTotal">0</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="muted">إجمالي العساكر</div>
+            <div class="stat-val" id="statTotal">0</div>
           </div>
-          <div class="kpi-card">
-            <div class="muted">المتواجدون في الخدمة الآن</div>
-            <div class="kpi-num" id="kpiOnDuty">0</div>
+          <div class="stat-box">
+            <div class="muted">في الخدمة حالياً</div>
+            <div class="stat-val" id="statOnDuty">0</div>
           </div>
-          <div class="kpi-card">
-            <div class="muted">رصيد نقاطي</div>
-            <div class="kpi-num" id="kpiPoints">0</div>
+          <div class="stat-box">
+            <div class="muted">نقاطي</div>
+            <div class="stat-val" id="statPoints">0</div>
           </div>
-          <div class="kpi-card">
-            <div class="muted">رموز القطاعات للتجربة</div>
-            <div style="font-size:0.86rem; margin-top:8px; line-height:1.6;">
+          <div class="stat-box">
+            <div class="muted">رموز القطاعات</div>
+            <div style="font-size:0.84rem; margin-top:8px; line-height:1.65;">
               الدوريات: <strong>1111</strong> | التحري: <strong>2222</strong> | الخاصة: <strong>3333</strong>
             </div>
           </div>
         </div>
-        <div class="item-card">
+        <div class="row-card">
           <div>
-            <strong>توجيهات القيادة العامة</strong>
-            <p class="muted" style="margin:6px 0 0;">التزم بتسجيل الدخول والخروج من الخدمة، وادخل تبويب قطاعك بالرمز السري لمتابعة المهام والبلاغات الخاصة بقسمك.</p>
+            <strong>تعليمات القيادة</strong>
+            <p class="muted" style="margin:6px 0 0;">سجّل دخول الخدمة عند بدء الدوام، وتابع تبويب قطاعك بالرمز السري لإدارة المهام والبلاغات والنقاط.</p>
           </div>
-          <span class="pill gold">تعميم عام</span>
+          <span class="pill gold">معتمد</span>
         </div>
       </section>
 
       <!-- 2. القوانين -->
       <section id="tab-laws" class="panel" style="display:none;">
-        <div class="panel-head"><h2>القوانين واللوائح العسكرية</h2></div>
-        <div id="lawsList" class="stack"></div>
+        <div class="panel-head"><h2>القوانين</h2></div>
+        <div id="lawsBox" class="stack"></div>
       </section>
 
       <!-- 3. القيادات ورتبهم -->
       <section id="tab-command" class="panel" style="display:none;">
-        <div class="panel-head"><h2>القيادات ورتبهم (من جندي إلى فريق أول)</h2></div>
-        <div id="leadersActiveList" class="stack" style="margin-bottom:16px;"></div>
-        <h3 style="margin:0 0 10px; font-size:0.98rem;">سلم الرتب العسكرية المعتمد</h3>
-        <div id="ranksLadderList" class="stack"></div>
+        <div class="panel-head"><h2>القيادات ورتبهم</h2></div>
+        <div id="commandLeadersBox" class="stack" style="margin-bottom:16px;"></div>
+        <h3 style="margin:0 0 10px; font-size:0.98rem;">سلم الرتب العسكرية (من جندي إلى فريق أول)</h3>
+        <div id="ranksLadderBox" class="stack"></div>
       </section>
 
       <!-- 4. القائمة العسكرية -->
       <section id="tab-roster" class="panel" style="display:none;">
         <div class="panel-head">
           <h2>القائمة العسكرية</h2>
-          <span class="muted">مرتبة تلقائياً من أعلى رتبة إلى أقل رتبة</span>
+          <span class="muted">مرتبة تلقائياً من فريق أول إلى جندي</span>
         </div>
-        <div id="rosterList" class="stack"></div>
+        <div id="rosterBox" class="stack"></div>
       </section>
 
       <!-- 5. تسجيل دخول وخروج -->
       <section id="tab-duty" class="panel" style="display:none;">
-        <div class="panel-head"><h2>تسجيل دخول وخروج الخدمة</h2></div>
-        <div class="item-card" style="margin-bottom:14px;">
+        <div class="panel-head"><h2>تسجيل دخول وخروج</h2></div>
+        <div class="row-card" style="margin-bottom:14px;">
           <div>
-            <div>حالتك الحالية: <strong id="dutyStateLabel">خارج الخدمة</strong></div>
-            <div class="muted" id="dutyTimeLabel">آخر تحديث: —</div>
+            <div>حالة الخدمة: <strong id="dutyStatusText">خارج الخدمة</strong></div>
+            <div class="muted" id="dutyLastText">آخر تحديث: —</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-emerald" type="button" onclick="setDuty(true)">تسجيل دخول الخدمة</button>
-            <button class="btn btn-rose" type="button" onclick="setDuty(false)">تسجيل خروج الخدمة</button>
+            <button class="btn btn-ok" type="button" onclick="toggleDuty(true)">تسجيل دخول الخدمة</button>
+            <button class="btn btn-err" type="button" onclick="toggleDuty(false)">تسجيل خروج الخدمة</button>
           </div>
         </div>
-        <div id="dutyLogList" class="stack"></div>
+        <div id="dutyLogsBox" class="stack"></div>
       </section>
 
       <!-- 6. النقاط -->
       <section id="tab-points" class="panel" style="display:none;">
-        <div class="panel-head"><h2>النقاط وسجل التقييم</h2></div>
-        <div class="kpi-card" style="margin-bottom:14px;">
-          <div class="muted">إجمالي نقاطك</div>
-          <div class="kpi-num" id="pointsBigNum">0</div>
+        <div class="panel-head"><h2>النقاط</h2></div>
+        <div class="stat-box" style="margin-bottom:14px;">
+          <div class="muted">رصيد نقاطك الحالي</div>
+          <div class="stat-val" id="pointsTotalText">0</div>
         </div>
-        <div id="pointsLogList" class="stack"></div>
+        <div id="pointsLogsBox" class="stack"></div>
       </section>
 
       <!-- 7. البروتوكولات -->
       <section id="tab-protocols" class="panel" style="display:none;">
-        <div class="panel-head"><h2>البروتوكولات المعتمدة</h2></div>
-        <div id="protocolsList" class="stack"></div>
+        <div class="panel-head"><h2>البروتوكولات</h2></div>
+        <div id="protocolsBox" class="stack"></div>
       </section>
 
       <!-- 8. تبويبات القطاعات المستقلة -->
@@ -626,36 +600,41 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "police_demo_portal_v2";
+    // إعدادات الربط النهائية (فعّل apiEnabled: true عند ربط السيرفر/البوت)
+    const PORTAL_CONFIG = {
+      apiEnabled: false,
+      apiBaseUrl: "",
+      storageKey: "police_final_portal_v1"
+    };
 
-    const MILITARY_RANKS = [
-      { level: 1,  name: "جندي",       category: "أفراد" },
-      { level: 2,  name: "جندي أول",   category: "أفراد" },
-      { level: 3,  name: "عريف",       category: "أفراد" },
-      { level: 4,  name: "وكيل رقيب",  category: "ضباط صف" },
-      { level: 5,  name: "رقيب",       category: "ضباط صف" },
-      { level: 6,  name: "رقيب أول",   category: "ضباط صف" },
-      { level: 7,  name: "رئيس رقباء", category: "ضباط صف" },
-      { level: 8,  name: "ملازم",      category: "ضباط" },
-      { level: 9,  name: "ملازم أول",  category: "ضباط" },
-      { level: 10, name: "نقيب",       category: "ضباط" },
-      { level: 11, name: "رائد",       category: "ضباط قادة" },
-      { level: 12, name: "مقدم",       category: "ضباط قادة" },
-      { level: 13, name: "عقيد",       category: "ضباط قادة" },
-      { level: 14, name: "عميد",       category: "ضباط قادة" },
-      { level: 15, name: "لواء",       category: "قيادة عليا" },
-      { level: 16, name: "فريق",       category: "قيادة عليا" },
-      { level: 17, name: "فريق أول",   category: "قيادة عليا" }
+    const RANKS_LADDER = [
+      { level: 1,  name: "جندي",       group: "أفراد" },
+      { level: 2,  name: "جندي أول",   group: "أفراد" },
+      { level: 3,  name: "عريف",       group: "أفراد" },
+      { level: 4,  name: "وكيل رقيب",  group: "ضباط صف" },
+      { level: 5,  name: "رقيب",       group: "ضباط صف" },
+      { level: 6,  name: "رقيب أول",   group: "ضباط صف" },
+      { level: 7,  name: "رئيس رقباء", group: "ضباط صف" },
+      { level: 8,  name: "ملازم",      group: "ضباط" },
+      { level: 9,  name: "ملازم أول",  group: "ضباط" },
+      { level: 10, name: "نقيب",       group: "ضباط" },
+      { level: 11, name: "رائد",       group: "ضباط قادة" },
+      { level: 12, name: "مقدم",       group: "ضباط قادة" },
+      { level: 13, name: "عقيد",       group: "ضباط قادة" },
+      { level: 14, name: "عميد",       group: "ضباط قادة" },
+      { level: 15, name: "لواء",       group: "قيادة عليا" },
+      { level: 16, name: "فريق",       group: "قيادة عليا" },
+      { level: 17, name: "فريق أول",   group: "قيادة عليا" }
     ];
 
-    const SECTOR_META = {
+    const SECTORS_CONFIG = {
       doryat: {
         key: "doryat",
         title: "قطاع الدوريات الأمنية",
         desc: "البلاغات الميدانية، نقاط التفتيش، وتوزيع الدوريات",
-        defaultPin: "1111",
-        itemTitleLabel: "البلاغات الميدانية ونقاط التفتيش",
-        itemPlaceholder: "مثال: نقطة تفتيش طريق الملك — قطاع شمال",
+        pin: "1111",
+        recordLabel: "البلاغات الميدانية ونقاط التفتيش",
+        recordPlaceholder: "مثال: نقطة تفتيش طريق الملك — قطاع شمال",
         metaPlaceholder: "رقم الدورية أو الموقع",
         statuses: ["مباشر", "مستقر", "مغلق"]
       },
@@ -663,25 +642,25 @@
         key: "investigations",
         title: "قطاع البحث والتحري",
         desc: "ملفات القضايا الجنائية، الأدلة، والمتابعة السرية",
-        defaultPin: "2222",
-        itemTitleLabel: "ملفات القضايا والأدلة",
-        itemPlaceholder: "مثال: قضية #412 — تحليل كاميرات وإفادات",
-        metaPlaceholder: "المحقق المسؤول / تصنيف الدليل",
+        pin: "2222",
+        recordLabel: "ملفات القضايا والأدلة",
+        recordPlaceholder: "مثال: قضية #501 — فحص أدلة وإفادات",
+        metaPlaceholder: "المحقق المسؤول / نوع الدليل",
         statuses: ["قيد التحقيق", "بانتظار إفادة", "مغلقة"]
       },
       special: {
         key: "special",
         title: "قطاع العمليات الخاصة",
         desc: "المهام التكتيكية، المداهمات، ورفع الجاهزية",
-        defaultPin: "3333",
-        itemTitleLabel: "المهام والعمليات التكتيكية",
-        itemPlaceholder: "مثال: تأمين موقع حساس — فرقة ألفا",
+        pin: "3333",
+        recordLabel: "المهام والعمليات التكتيكية",
+        recordPlaceholder: "مثال: تأمين موقع حساس — فرقة ألفا",
         metaPlaceholder: "قائد الفرقة / مستوى الجاهزية",
         statuses: ["جاهز", "قيد التنفيذ", "مكتمل"]
       }
     };
 
-    const defaultState = {
+    const initialState = {
       users: [
         {
           id: "u1",
@@ -694,11 +673,8 @@
           sectorAccess: "head",
           onDuty: true,
           lastDutyChange: "بداية الوردية",
-          points: 85,
-          pointsLog: [
-            { title: "قيادة العمليات الميدانية", delta: 50 },
-            { title: "ضبط وتنظيم الدوريات", delta: 35 }
-          ]
+          points: 90,
+          pointsLog: [{ title: "قيادة العمليات الميدانية", delta: 90 }]
         },
         {
           id: "u2",
@@ -711,8 +687,8 @@
           sectorAccess: "head",
           onDuty: true,
           lastDutyChange: "اليوم",
-          points: 60,
-          pointsLog: [{ title: "إغلاق ملف تحقيق جنائي", delta: 60 }]
+          points: 65,
+          pointsLog: [{ title: "إدارة ملفات التحقيق", delta: 65 }]
         },
         {
           id: "u3",
@@ -725,8 +701,8 @@
           sectorAccess: "head",
           onDuty: false,
           lastDutyChange: "—",
-          points: 50,
-          pointsLog: [{ title: "تنفيذ مهمة تكتيكية", delta: 50 }]
+          points: 55,
+          pointsLog: [{ title: "جاهزية العمليات الخاصة", delta: 55 }]
         },
         {
           id: "u4",
@@ -739,132 +715,170 @@
           sectorAccess: "member",
           onDuty: false,
           lastDutyChange: "—",
-          points: 25,
-          pointsLog: [{ title: "مباشرة بلاغ مروري", delta: 25 }]
+          points: 30,
+          pointsLog: [{ title: "مباشرة بلاغ ميداني", delta: 30 }]
         }
       ],
       sectors: {
         doryat: {
           pin: "1111",
-          notices: ["الانتشار على المحاور الرئيسية وتحديث حالة البلاغات فوراً."],
-          records: [
-            { id: 1, title: "نقطة ضبط وتفتيش — الدائري الشمالي", meta: "دورية 02", status: "مباشر" }
-          ]
+          notices: ["الالتزام بالتمركز الميداني وتحديث حالة البلاغات فوراً."],
+          records: [{ id: 1, title: "نقطة ضبط وتفتيش — القطاع الشمالي", meta: "دورية 02", status: "مباشر" }]
         },
         investigations: {
           pin: "2222",
-          notices: ["توثيق كافة الأدلة في ملف القضية قبل الإغلاق."],
-          records: [
-            { id: 2, title: "ملف تحقيق #412 — اشتباه مركبة", meta: "عقيد / طارق — أدلة رقمية", status: "قيد التحقيق" }
-          ]
+          notices: ["توثيق كافة الأدلة والإفادات في ملف القضية قبل الإغلاق."],
+          records: [{ id: 2, title: "ملف تحقيق #501 — فحص أدلة", meta: "عقيد / طارق", status: "قيد التحقيق" }]
         },
         special: {
           pin: "3333",
-          notices: ["الجاهزية القصوى والاستجابة الفورية لنداء العمليات."],
-          records: [
-            { id: 3, title: "مهمة إسناد وتأمين محيط", meta: "فرقة ألفا — جاهزية عالية", status: "جاهز" }
-          ]
+          notices: ["الجاهزية القصوى والاستجابة الفورية لأوامر العمليات."],
+          records: [{ id: 3, title: "مهمة تأمين وإسناد تكتيكي", meta: "فرقة ألفا", status: "جاهز" }]
         }
       },
       laws: [
         { title: "الالتزام بالتسلسل القيادي", desc: "يُمنع تجاوز الرتبة الأعلى أو التصرف الفردي خارج الأوامر المعتمدة." },
-        { title: "الانضباط الميداني والتوثيق", desc: "يجب توثيق كل بلاغ أو إجراء ضبط في النظام بدقة وحياد." },
-        { title: "سرية البيانات والقطاعات", desc: "رموز القطاعات وملفات التحقيق سرية ويُمنع مشاركتها خارج نطاق الصلاحية." }
+        { title: "الانضباط الميداني والتوثيق", desc: "توثيق كل بلاغ أو إجراء ضبط في النظام بدقة ووضوح." },
+        { title: "سرية البيانات والقطاعات", desc: "رموز القطاعات وملفات التحقيق سرية ولا تُشارك خارج أصحاب الصلاحية." }
       ],
       protocols: [
-        { title: "بروتوكول استلام ومباشرة البلاغ", desc: "تأكيد الاستلام، تحديد الموقع، تقييم الخطورة، وتحديث الحالة حتى الإغلاق." },
-        { title: "بروتوكول التحقيق وجمع الأدلة", desc: "تأمين الموقع، حصر الشهود، حفظ الأدلة، وفتح ملف قضية في قسم التحري." },
-        { title: "بروتوكول طلب الإسناد والعمليات", desc: "تحديد نوع التهديد، طلب إسناد الدوريات أو العمليات الخاصة، وتأمين المحيط." }
+        { title: "بروتوكول استلام ومباشرة البلاغ", desc: "تحديد الموقع، تقييم الحالة، إسناد القطاع، وتحديث الحالة حتى الإغلاق." },
+        { title: "بروتوكول التحقيق وجمع الأدلة", desc: "تأمين الموقع، حصر الشهود، حفظ الأدلة، ومتابعة الملف في البحث والتحري." },
+        { title: "بروتوكول الإسناد والعمليات", desc: "تحديد نوع الموقف، طلب إسناد الدوريات أو العمليات الخاصة، وتأمين النطاق." }
       ],
       dutyLogs: []
     };
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        const raw = localStorage.getItem(PORTAL_CONFIG.storageKey);
+        if (!raw) return structuredClone(initialState);
+        return { ...structuredClone(initialState), ...JSON.parse(raw) };
       } catch {
-        return structuredClone(defaultState);
+        return structuredClone(initialState);
       }
     }
 
-    let state = loadState();
-    let currentUserId = null;
-    const unlockedSectors = { doryat: false, investigations: false, special: false };
+    let db = loadState();
+    let activeUserId = null;
+    const sectorUnlocked = { doryat: false, investigations: false, special: false };
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveLocal() {
+      localStorage.setItem(PORTAL_CONFIG.storageKey, JSON.stringify(db));
     }
 
-    function resetDemoData() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = structuredClone(defaultState);
-      unlockedSectors.doryat = false;
-      unlockedSectors.investigations = false;
-      unlockedSectors.special = false;
-      if (currentUserId && !state.users.some((u) => u.id === currentUserId)) {
-        currentUserId = state.users[0].id;
+    async function apiRequest(path, options = {}) {
+      if (!PORTAL_CONFIG.apiEnabled) return null;
+      const url = `${PORTAL_CONFIG.apiBaseUrl}${path}`;
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function syncWithBackendNow() {
+      if (!PORTAL_CONFIG.apiEnabled) {
+        renderAll();
+        return;
       }
+      try {
+        const remote = await apiRequest("/api/police/state");
+        if (remote && remote.users && remote.sectors) {
+          db = { ...db, ...remote };
+          saveLocal();
+          renderAll();
+        }
+      } catch (err) {
+        console.warn("[Sync fallback to local]:", err);
+      }
+    }
+
+    function resetLocalData() {
+      localStorage.removeItem(PORTAL_CONFIG.storageKey);
+      db = structuredClone(initialState);
+      sectorUnlocked.doryat = false;
+      sectorUnlocked.investigations = false;
+      sectorUnlocked.special = false;
       renderAll();
     }
 
     function getRankInfo(rankName) {
-      return MILITARY_RANKS.find((r) => r.name === rankName) || MILITARY_RANKS[0];
+      return RANKS_LADDER.find((r) => r.name === rankName) || RANKS_LADDER[0];
     }
 
     function getCurrentUser() {
-      return state.users.find((u) => u.id === currentUserId) || null;
+      return db.users.find((u) => u.id === activeUserId) || null;
     }
 
-    function showAuthAlert(msg, isOk = false) {
-      const box = document.getElementById("authAlert");
-      box.textContent = msg;
-      box.className = `alert ${isOk ? "ok" : "err"}`;
-      box.style.display = "block";
+    function showNotice(msg, isOk = false) {
+      const el = document.getElementById("authNotice");
+      el.textContent = msg;
+      el.className = `notice ${isOk ? "ok" : "err"}`;
+      el.style.display = "block";
     }
 
-    function toggleRegisterBox() {
-      const form = document.getElementById("registerForm");
-      form.style.display = form.style.display === "none" ? "block" : "none";
+    function toggleLinkSignupForm() {
+      const f = document.getElementById("linkSignupForm");
+      f.style.display = f.style.display === "none" ? "block" : "none";
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
-      const u = document.getElementById("loginUser").value.trim().toLowerCase();
-      const p = document.getElementById("loginPass").value;
-      const found = state.users.find(
-        (item) => item.username.toLowerCase() === u && item.password === p
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      if (PORTAL_CONFIG.apiEnabled) {
+        try {
+          const res = await apiRequest("/api/police/login", {
+            method: "POST",
+            body: JSON.stringify({ username, password })
+          });
+          if (res?.ok && res.user) {
+            const exists = db.users.find((u) => u.id === res.user.id);
+            if (!exists) db.users.push(res.user);
+            saveLocal();
+            enterPortal(res.user.id);
+            return;
+          }
+          showNotice(res?.message || "بيانات الدخول غير صحيحة.");
+          return;
+        } catch {
+          showNotice("تعذر الاتصال بالسيرفر، جاري التحقق محلياً.");
+        }
+      }
+
+      const user = db.users.find(
+        (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password
       );
-
-      if (!found) {
-        showAuthAlert("اسم المستخدم أو كلمة السر غير صحيحة.");
+      if (!user) {
+        showNotice("اسم المستخدم أو كلمة السر غير صحيحة.");
         return;
       }
-
-      enterPortal(found.id);
+      enterPortal(user.id);
     }
 
-    function quickLogin(username) {
-      const found = state.users.find((u) => u.username === username);
-      if (found) enterPortal(found.id);
+    function quickDemoLogin(username) {
+      const u = db.users.find((item) => item.username === username);
+      if (u) enterPortal(u.id);
     }
 
-    function handleSimulatedDiscordRegister(e) {
+    async function handleCreateLinkedAccount(e) {
       e.preventDefault();
-      const discordTag = document.getElementById("regDiscord").value.trim();
-      const name = document.getElementById("regName").value.trim();
-      const username = document.getElementById("regUser").value.trim();
-      const password = document.getElementById("regPass").value;
-      const rank = document.getElementById("regRank").value;
-      const sector = document.getElementById("regSector").value;
+      const discordTag = document.getElementById("linkDiscordTag").value.trim();
+      const name = document.getElementById("linkOfficerName").value.trim();
+      const username = document.getElementById("linkUsername").value.trim();
+      const password = document.getElementById("linkPassword").value;
+      const rank = document.getElementById("linkRankSelect").value;
+      const sector = document.getElementById("linkSectorSelect").value;
 
-      if (state.users.some((u) => u.username.toLowerCase() === username.toLowerCase())) {
-        showAuthAlert("اسم الدخول مستخدم مسبقاً، اختر اسماً آخر.");
+      if (db.users.some((u) => u.username.toLowerCase() === username.toLowerCase())) {
+        showNotice("اسم المستخدم مستخدم مسبقاً.");
         return;
       }
 
-      const newUser = {
+      const created = {
         id: `u_${Date.now()}`,
         username,
         password,
@@ -876,66 +890,82 @@
         onDuty: false,
         lastDutyChange: "—",
         points: 10,
-        pointsLog: [{ title: "مكافأة ربط الحساب العسكري", delta: 10 }]
+        pointsLog: [{ title: "ربط الحساب العسكري", delta: 10 }]
       };
 
-      state.users.push(newUser);
-      saveState();
+      db.users.push(created);
+      saveLocal();
+
+      if (PORTAL_CONFIG.apiEnabled) {
+        await apiRequest("/api/police/register-linked", {
+          method: "POST",
+          body: JSON.stringify(created)
+        }).catch(() => {});
+      }
+
       e.target.reset();
-      document.getElementById("registerForm").style.display = "none";
-      showAuthAlert(`تم التحقق من ديسكورد (${discordTag}) وإنشاء حسابك بنجاح!`, true);
-      enterPortal(newUser.id);
+      document.getElementById("linkSignupForm").style.display = "none";
+      showNotice(`تم ربط الحساب (${discordTag}) وإنشاء حسابك بنجاح.`, true);
+      enterPortal(created.id);
     }
 
     function enterPortal(userId) {
-      currentUserId = userId;
-      document.getElementById("authAlert").style.display = "none";
+      activeUserId = userId;
+      document.getElementById("authNotice").style.display = "none";
       document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("appScreen").style.display = "block";
+      document.getElementById("portalScreen").style.display = "block";
       renderAll();
     }
 
-    function logout() {
-      currentUserId = null;
-      unlockedSectors.doryat = false;
-      unlockedSectors.investigations = false;
-      unlockedSectors.special = false;
-      document.getElementById("appScreen").style.display = "none";
+    function logoutPortal() {
+      activeUserId = null;
+      sectorUnlocked.doryat = false;
+      sectorUnlocked.investigations = false;
+      sectorUnlocked.special = false;
+      document.getElementById("portalScreen").style.display = "none";
       document.getElementById("loginScreen").style.display = "grid";
-      document.getElementById("loginPass").value = "";
+      document.getElementById("loginPassword").value = "";
     }
 
-    function switchTab(tabKey) {
+    function openTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabKey);
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
       document.querySelectorAll("main section").forEach((sec) => {
-        sec.style.display = sec.id === `tab-${tabKey}` ? "block" : "none";
+        sec.style.display = sec.id === `tab-${tabName}` ? "block" : "none";
       });
     }
 
-    function setDuty(onDuty) {
+    async function toggleDuty(goOnDuty) {
       const user = getCurrentUser();
       if (!user) return;
       const now = new Date().toLocaleString("ar-SA");
-      user.onDuty = onDuty;
+      user.onDuty = goOnDuty;
       user.lastDutyChange = now;
-      state.dutyLogs.unshift({
+      const logEntry = {
         name: user.name,
         rank: user.rank,
-        sector: SECTOR_META[user.sector]?.title || "عام",
-        action: onDuty ? "دخول الخدمة" : "خروج الخدمة",
+        sector: SECTORS_CONFIG[user.sector]?.title || "عام",
+        action: goOnDuty ? "دخول الخدمة" : "خروج الخدمة",
         time: now
-      });
-      saveState();
+      };
+      db.dutyLogs.unshift(logEntry);
+      saveLocal();
+
+      if (PORTAL_CONFIG.apiEnabled) {
+        await apiRequest("/api/police/duty", {
+          method: "POST",
+          body: JSON.stringify({ userId: user.id, onDuty: goOnDuty, log: logEntry })
+        }).catch(() => {});
+      }
       renderAll();
     }
 
     function unlockSector(e, key) {
       e.preventDefault();
-      const input = document.getElementById(`pin-${key}`);
-      const err = document.getElementById(`err-${key}`);
-      const sec = state.sectors[key];
+      const input = document.getElementById(`sec-pin-${key}`);
+      const err = document.getElementById(`sec-err-${key}`);
+      const sec = db.sectors[key];
 
       if (!sec || String(sec.pin) !== String(input.value).trim()) {
         err.textContent = "الرمز السري للقطاع غير صحيح.";
@@ -944,182 +974,174 @@
       }
 
       err.style.display = "none";
-      unlockedSectors[key] = true;
+      sectorUnlocked[key] = true;
       input.value = "";
       renderSectorTabs();
     }
 
     function lockSector(key) {
-      unlockedSectors[key] = false;
+      sectorUnlocked[key] = false;
       renderSectorTabs();
     }
 
-    function hasSectorManageRight(user, key) {
+    function canManageSector(user, key) {
       if (!user || user.sector !== key) return false;
       return user.sectorAccess === "head" || user.sectorAccess === "lead";
     }
 
-    function addSectorItem(e, key) {
+    function addSectorRecord(e, key) {
       e.preventDefault();
       const user = getCurrentUser();
-      if (!unlockedSectors[key] || !hasSectorManageRight(user, key)) return;
+      if (!sectorUnlocked[key] || !canManageSector(user, key)) return;
 
-      const tEl = document.getElementById(`title-${key}`);
-      const mEl = document.getElementById(`meta-${key}`);
+      const tEl = document.getElementById(`sec-rec-title-${key}`);
+      const mEl = document.getElementById(`sec-rec-meta-${key}`);
       const title = tEl.value.trim();
       const meta = mEl.value.trim();
       if (!title) return;
 
-      state.sectors[key].records.unshift({
+      db.sectors[key].records.unshift({
         id: Date.now(),
         title,
-        meta: meta || "مسجل من قيادة القطاع",
-        status: SECTOR_META[key].statuses[0]
+        meta: meta || "محدد من قيادة القطاع",
+        status: SECTORS_CONFIG[key].statuses[0]
       });
 
       tEl.value = "";
       mEl.value = "";
-      saveState();
+      saveLocal();
       renderSectorTabs();
     }
 
-    function cycleSectorItemStatus(key, itemId) {
+    function cycleSectorRecordStatus(key, recId) {
       const user = getCurrentUser();
-      if (!unlockedSectors[key] || !hasSectorManageRight(user, key)) return;
-
-      const statuses = SECTOR_META[key].statuses;
-      const item = state.sectors[key].records.find((r) => r.id === itemId);
+      if (!sectorUnlocked[key] || !canManageSector(user, key)) return;
+      const list = SECTORS_CONFIG[key].statuses;
+      const item = db.sectors[key].records.find((r) => r.id === recId);
       if (!item) return;
-
-      item.status = statuses[(statuses.indexOf(item.status) + 1) % statuses.length];
-      saveState();
+      item.status = list[(list.indexOf(item.status) + 1) % list.length];
+      saveLocal();
       renderSectorTabs();
     }
 
     function addSectorNotice(e, key) {
       e.preventDefault();
       const user = getCurrentUser();
-      if (!unlockedSectors[key] || !hasSectorManageRight(user, key)) return;
-
-      const inp = document.getElementById(`notice-${key}`);
+      if (!sectorUnlocked[key] || !canManageSector(user, key)) return;
+      const inp = document.getElementById(`sec-notice-inp-${key}`);
       const txt = inp.value.trim();
       if (!txt) return;
-
-      state.sectors[key].notices.unshift(txt);
+      db.sectors[key].notices.unshift(txt);
       inp.value = "";
-      saveState();
+      saveLocal();
       renderSectorTabs();
     }
 
-    function updateSectorMemberPoints(e, key) {
+    function applySectorPoints(e, key) {
       e.preventDefault();
       const user = getCurrentUser();
-      if (!unlockedSectors[key] || !hasSectorManageRight(user, key)) return;
-
-      const targetId = document.getElementById(`member-${key}`).value;
-      const delta = Number(document.getElementById(`delta-${key}`).value);
+      if (!sectorUnlocked[key] || !canManageSector(user, key)) return;
+      const targetId = document.getElementById(`sec-pts-member-${key}`).value;
+      const delta = Number(document.getElementById(`sec-pts-delta-${key}`).value);
       if (!targetId || Number.isNaN(delta) || delta === 0) return;
 
-      const target = state.users.find((u) => u.id === targetId);
+      const target = db.users.find((u) => u.id === targetId);
       if (!target) return;
 
       target.points = Number(target.points || 0) + delta;
       target.pointsLog.unshift({
-        title: `تقييم ${SECTOR_META[key].title} (${user.name})`,
+        title: `نقاط ${SECTORS_CONFIG[key].title} (${user.name})`,
         delta
       });
 
-      document.getElementById(`delta-${key}`).value = "";
-      saveState();
+      document.getElementById(`sec-pts-delta-${key}`).value = "";
+      saveLocal();
       renderAll();
     }
 
     function renderSectorTabs() {
       const user = getCurrentUser();
 
-      for (const [key, meta] of Object.entries(SECTOR_META)) {
-        const secEl = document.getElementById(`tab-sec-${key}`);
-        if (!secEl) continue;
+      for (const [key, cfg] of Object.entries(SECTORS_CONFIG)) {
+        const container = document.getElementById(`tab-sec-${key}`);
+        if (!container) continue;
 
-        const isOpen = unlockedSectors[key];
-        const secData = state.sectors[key];
-        const canManage = hasSectorManageRight(user, key);
-        const members = state.users
+        const isOpen = sectorUnlocked[key];
+        const secData = db.sectors[key];
+        const isManager = canManageSector(user, key);
+        const members = db.users
           .filter((u) => u.sector === key)
           .sort((a, b) => getRankInfo(b.rank).level - getRankInfo(a.rank).level);
 
         if (!isOpen) {
-          secEl.innerHTML = `
+          container.innerHTML = `
             <div class="panel-head">
-              <h2>${meta.title}</h2>
+              <h2>${cfg.title}</h2>
               <span class="pill gold">رمز التجربة: ${secData.pin}</span>
             </div>
-            <p class="muted">${meta.desc}</p>
-            <form class="form-row" onsubmit="unlockSector(event, '${key}')">
-              <input id="pin-${key}" type="password" placeholder="أدخل الرمز السري للقطاع (${secData.pin})" required />
-              <button class="btn btn-gold" type="submit">دخول نظام القطاع</button>
+            <p class="muted">${cfg.desc}</p>
+            <form class="form-grid" onsubmit="unlockSector(event, '${key}')">
+              <input id="sec-pin-${key}" type="password" placeholder="أدخل الرمز السري للقطاع (${secData.pin})" required />
+              <button class="btn btn-gold" type="submit">دخول القطاع</button>
             </form>
-            <div id="err-${key}" class="alert err"></div>
+            <div id="sec-err-${key}" class="notice err"></div>
           `;
           continue;
         }
 
-        const roleLabel = !user
+        const roleDesc = !user
           ? "اطلاع"
           : user.sector !== key
           ? "اطلاع فقط (خارج قطاعك)"
           : user.sectorAccess === "head"
-          ? "رئيس القطاع — صلاحية تحكم كاملة"
+          ? "رئيس القطاع — صلاحية إدارة كاملة"
           : user.sectorAccess === "lead"
-          ? "مسؤول في القطاع — صلاحية إدارة"
+          ? "مسؤول قطاع — صلاحية إدارة"
           : "فرد في القطاع";
 
-        secEl.innerHTML = `
-          <div class="sector-hero">
+        container.innerHTML = `
+          <div class="sec-banner">
             <div>
-              <strong style="font-size:1.05rem;">${meta.title}</strong>
-              <div class="muted">${meta.desc} — <strong>${roleLabel}</strong></div>
+              <strong>${cfg.title}</strong>
+              <div class="muted">${cfg.desc} — <strong>${roleDesc}</strong></div>
             </div>
             <button class="btn-ghost" type="button" onclick="lockSector('${key}')">قفل القطاع</button>
           </div>
 
           ${
-            canManage
+            isManager
               ? `
-            <div class="admin-zone">
-              <strong style="display:block; margin-bottom:10px; color:#fcd34d;">لوحة تحكم رئيس القطاع والمسؤولين</strong>
-
-              <form class="form-row" onsubmit="addSectorItem(event, '${key}')">
-                <input id="title-${key}" type="text" placeholder="${meta.itemPlaceholder}" required />
-                <input id="meta-${key}" type="text" placeholder="${meta.metaPlaceholder}" />
-                <button class="btn btn-gold" type="submit">+ إضافة إلى ${meta.itemTitleLabel}</button>
+            <div class="sec-admin-box">
+              <strong style="display:block; margin-bottom:10px; color:#fcd34d;">إدارة القطاع (رئيس القطاع والمسؤولون)</strong>
+              <form class="form-grid" onsubmit="addSectorRecord(event, '${key}')">
+                <input id="sec-rec-title-${key}" type="text" placeholder="${cfg.recordPlaceholder}" required />
+                <input id="sec-rec-meta-${key}" type="text" placeholder="${cfg.metaPlaceholder}" />
+                <button class="btn btn-gold" type="submit">+ إضافة إلى ${cfg.recordLabel}</button>
               </form>
-
-              <form class="form-row" onsubmit="updateSectorMemberPoints(event, '${key}')">
-                <select id="member-${key}">
+              <form class="form-grid" onsubmit="applySectorPoints(event, '${key}')">
+                <select id="sec-pts-member-${key}">
                   ${members.map((m) => `<option value="${m.id}">${m.rank} / ${m.name}</option>`).join("")}
                 </select>
-                <input id="delta-${key}" type="number" placeholder="نقاط (مثال: 10 أو -5)" required />
+                <input id="sec-pts-delta-${key}" type="number" placeholder="نقاط (مثال: 10 أو -5)" required />
                 <button class="btn" type="submit">تطبيق النقاط</button>
               </form>
-
-              <form class="form-row" onsubmit="addSectorNotice(event, '${key}')" style="margin-bottom:0;">
-                <input id="notice-${key}" type="text" placeholder="نشر تعميم أو توجيه خاص بالقطاع..." required />
-                <button class="btn" type="submit">نشر للقطاع</button>
+              <form class="form-grid" onsubmit="addSectorNotice(event, '${key}')" style="margin-bottom:0;">
+                <input id="sec-notice-inp-${key}" type="text" placeholder="نشر تعميم أو توجيه خاص بالقطاع..." required />
+                <button class="btn" type="submit">نشر التعميم</button>
               </form>
             </div>
           `
               : ""
           }
 
-          <h3 style="margin:0 0 8px; font-size:0.98rem;">${meta.itemTitleLabel}</h3>
+          <h3 style="margin:0 0 8px; font-size:0.98rem;">${cfg.recordLabel}</h3>
           <div class="stack" style="margin-bottom:14px;">
             ${
               secData.records.length
                 ? secData.records
                     .map(
                       (r) => `
-                    <div class="item-card">
+                    <div class="row-card">
                       <div>
                         <strong>${r.title}</strong>
                         <div class="muted">${r.meta}</div>
@@ -1127,8 +1149,8 @@
                       <div style="display:flex; gap:6px; align-items:center;">
                         <span class="pill">${r.status}</span>
                         ${
-                          canManage
-                            ? `<button class="btn-ghost" type="button" onclick="cycleSectorItemStatus('${key}', ${r.id})">تبديل الحالة</button>`
+                          isManager
+                            ? `<button class="btn-ghost" type="button" onclick="cycleSectorRecordStatus('${key}', ${r.id})">تغيير الحالة</button>`
                             : ""
                         }
                       </div>
@@ -1136,7 +1158,7 @@
                   `
                     )
                     .join("")
-                : `<div class="muted">لا توجد سجلات في هذا القسم حالياً.</div>`
+                : `<div class="muted">لا توجد سجلات حالياً.</div>`
             }
           </div>
 
@@ -1145,10 +1167,10 @@
             ${members
               .map(
                 (m) => `
-                <div class="item-card">
+                <div class="row-card">
                   <div>
                     <strong>${m.rank} / ${m.name}</strong>
-                    <div class="muted">النقاط: ${m.points} — ${m.sectorAccess === "head" ? "رئيس القطاع" : m.sectorAccess === "lead" ? "مسؤول" : "فرد"}</div>
+                    <div class="muted">النقاط: ${m.points} — ${m.sectorAccess === "head" ? "رئيس قطاع" : m.sectorAccess === "lead" ? "مسؤول" : "فرد"}</div>
                   </div>
                   <span class="pill ${m.onDuty ? "on" : "off"}">${m.onDuty ? "في الخدمة" : "خارج الخدمة"}</span>
                 </div>
@@ -1159,7 +1181,7 @@
 
           <h3 style="margin:0 0 8px; font-size:0.98rem;">تعاميم القطاع</h3>
           <div class="stack">
-            ${secData.notices.map((n) => `<div class="item-card">${n}</div>`).join("")}
+            ${secData.notices.map((n) => `<div class="row-card">${n}</div>`).join("")}
           </div>
         `;
       }
@@ -1170,34 +1192,35 @@
       if (!user) return;
 
       document.getElementById("hdrInitial").textContent = user.name.charAt(0);
-      document.getElementById("hdrName").textContent = `${user.name} (${user.discordTag || "مربوط"})`;
+      document.getElementById("hdrTitle").textContent = `${user.name} (${user.discordTag || "حساب مرتبط"})`;
       document.getElementById("hdrRank").textContent = user.rank;
-      document.getElementById("hdrSector").textContent = SECTOR_META[user.sector]?.title || "عام";
+      document.getElementById("hdrSector").textContent = SECTORS_CONFIG[user.sector]?.title || "عام";
+      document.getElementById("hdrSyncMode").textContent = PORTAL_CONFIG.apiEnabled
+        ? "مرتبط بالسيرفر والبوت"
+        : "وضع محلي تجريبي";
 
-      const hdrDuty = document.getElementById("hdrDuty");
-      hdrDuty.textContent = user.onDuty ? "في الخدمة" : "خارج الخدمة";
-      hdrDuty.className = `pill ${user.onDuty ? "on" : "off"}`;
+      const dutyPill = document.getElementById("hdrDuty");
+      dutyPill.textContent = user.onDuty ? "في الخدمة" : "خارج الخدمة";
+      dutyPill.className = `pill ${user.onDuty ? "on" : "off"}`;
 
-      document.getElementById("kpiTotal").textContent = state.users.length;
-      document.getElementById("kpiOnDuty").textContent = state.users.filter((u) => u.onDuty).length;
-      document.getElementById("kpiPoints").textContent = user.points;
+      document.getElementById("statTotal").textContent = db.users.length;
+      document.getElementById("statOnDuty").textContent = db.users.filter((u) => u.onDuty).length;
+      document.getElementById("statPoints").textContent = user.points;
 
-      document.getElementById("lawsList").innerHTML = state.laws
-        .map((l) => `<div class="item-card"><div><strong>${l.title}</strong><p class="muted" style="margin:5px 0 0;">${l.desc}</p></div></div>`)
+      document.getElementById("lawsBox").innerHTML = db.laws
+        .map((l) => `<div class="row-card"><div><strong>${l.title}</strong><p class="muted" style="margin:5px 0 0;">${l.desc}</p></div></div>`)
         .join("");
 
-      const sortedUsers = [...state.users].sort(
-        (a, b) => getRankInfo(b.rank).level - getRankInfo(a.rank).level
-      );
+      const ordered = [...db.users].sort((a, b) => getRankInfo(b.rank).level - getRankInfo(a.rank).level);
 
-      const leaders = sortedUsers.filter((u) => getRankInfo(u.rank).level >= 11);
-      document.getElementById("leadersActiveList").innerHTML = leaders
+      document.getElementById("commandLeadersBox").innerHTML = ordered
+        .filter((u) => getRankInfo(u.rank).level >= 11)
         .map(
           (l) => `
-          <div class="item-card">
+          <div class="row-card">
             <div>
               <strong>${l.rank} / ${l.name}</strong>
-              <div class="muted">${getRankInfo(l.rank).category} — ${SECTOR_META[l.sector]?.title || "القيادة العامة"}</div>
+              <div class="muted">${getRankInfo(l.rank).group} — ${SECTORS_CONFIG[l.sector]?.title || "القيادة"}</div>
             </div>
             <span class="pill gold">${l.rank}</span>
           </div>
@@ -1205,53 +1228,52 @@
         )
         .join("");
 
-      document.getElementById("ranksLadderList").innerHTML = [...MILITARY_RANKS]
+      document.getElementById("ranksLadderBox").innerHTML = [...RANKS_LADDER]
         .reverse()
         .map(
           (r) => `
-          <div class="item-card">
+          <div class="row-card">
             <div><strong>${r.level}. ${r.name}</strong></div>
-            <span class="pill">${r.category}</span>
+            <span class="pill">${r.group}</span>
           </div>
         `
         )
         .join("");
 
-      document.getElementById("rosterList").innerHTML = sortedUsers
-        .map((u) => {
-          const rInfo = getRankInfo(u.rank);
-          return `
-            <div class="item-card">
-              <div>
-                <strong>${u.rank} / ${u.name}</strong>
-                <div class="muted">${rInfo.category} — ${SECTOR_META[u.sector]?.title || "عام"} — النقاط: ${u.points}</div>
-              </div>
-              <span class="pill ${u.onDuty ? "on" : "off"}">${u.onDuty ? "في الخدمة" : "خارج الخدمة"}</span>
+      document.getElementById("rosterBox").innerHTML = ordered
+        .map(
+          (u) => `
+          <div class="row-card">
+            <div>
+              <strong>${u.rank} / ${u.name}</strong>
+              <div class="muted">${getRankInfo(u.rank).group} — ${SECTORS_CONFIG[u.sector]?.title || "عام"} — النقاط: ${u.points}</div>
             </div>
-          `;
-        })
+            <span class="pill ${u.onDuty ? "on" : "off"}">${u.onDuty ? "في الخدمة" : "خارج الخدمة"}</span>
+          </div>
+        `
+        )
         .join("");
 
-      document.getElementById("dutyStateLabel").textContent = user.onDuty ? "في الخدمة" : "خارج الخدمة";
-      document.getElementById("dutyTimeLabel").textContent = `آخر تحديث: ${user.lastDutyChange}`;
-      document.getElementById("dutyLogList").innerHTML = state.dutyLogs.length
-        ? state.dutyLogs
+      document.getElementById("dutyStatusText").textContent = user.onDuty ? "في الخدمة" : "خارج الخدمة";
+      document.getElementById("dutyLastText").textContent = `آخر تحديث: ${user.lastDutyChange}`;
+      document.getElementById("dutyLogsBox").innerHTML = db.dutyLogs.length
+        ? db.dutyLogs
             .map(
               (d) => `
-              <div class="item-card">
+              <div class="row-card">
                 <div><strong>${d.rank} / ${d.name}</strong> (${d.sector}) — ${d.action}</div>
                 <span class="muted">${d.time}</span>
               </div>
             `
             )
             .join("")
-        : `<div class="muted">لا توجد سجلات دخول وخروج بعد — جرّب الضغط على أزرار الخدمة بالأعلى.</div>`;
+        : `<div class="muted">لا توجد سجلات دخول وخروج بعد.</div>`;
 
-      document.getElementById("pointsBigNum").textContent = user.points;
-      document.getElementById("pointsLogList").innerHTML = (user.pointsLog || [])
+      document.getElementById("pointsTotalText").textContent = user.points;
+      document.getElementById("pointsLogsBox").innerHTML = (user.pointsLog || [])
         .map(
           (p) => `
-          <div class="item-card">
+          <div class="row-card">
             <span>${p.title}</span>
             <span class="pill ${p.delta >= 0 ? "on" : "off"}">${p.delta > 0 ? `+${p.delta}` : p.delta}</span>
           </div>
@@ -1259,17 +1281,18 @@
         )
         .join("");
 
-      document.getElementById("protocolsList").innerHTML = state.protocols
-        .map((pr) => `<div class="item-card"><div><strong>${pr.title}</strong><p class="muted" style="margin:5px 0 0;">${pr.desc}</p></div></div>`)
+      document.getElementById("protocolsBox").innerHTML = db.protocols
+        .map((pr) => `<div class="row-card"><div><strong>${pr.title}</strong><p class="muted" style="margin:5px 0 0;">${pr.desc}</p></div></div>`)
         .join("");
 
       renderSectorTabs();
     }
 
-    (function fillRegisterRanks() {
-      const sel = document.getElementById("regRank");
-      if (!sel) return;
-      sel.innerHTML = MILITARY_RANKS.map((r) => `<option value="${r.name}">${r.name} (${r.category})</option>`).join("");
+    (function initSelects() {
+      const sel = document.getElementById("linkRankSelect");
+      if (sel) {
+        sel.innerHTML = RANKS_LADDER.map((r) => `<option value="${r.name}">${r.name} (${r.group})</option>`).join("");
+      }
     })();
   </script>
 </body>
