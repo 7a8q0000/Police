@@ -359,10 +359,10 @@ footer{text-align:center;color:#687487;padding:24px;font-size:.76rem}
         </form>
       </div>
 
-      <!-- تأكيد اسم المستخدم وكلمة المرور في كل دخول لاحق بعد ربط ديسكورد -->
+      <!-- تأكيد اسم المستخدم وكلمة المرور في كل دخول لاحق بعد ربط ديسكورد + استعادة النسيان -->
       <div id="dcVerifyPanel" class="hide" style="margin-top:15px">
         <div id="dcVerifySummary" class="dc-badge warn"></div>
-        <form onsubmit="completeDiscordVerifyLogin(event)">
+        <form id="dcVerifyForm" onsubmit="completeDiscordVerifyLogin(event)">
           <div class="field">
             <label>تأكيد اسم المستخدم</label>
             <input id="verUsername" placeholder="أدخل اسم المستخدم المسجل" required>
@@ -372,6 +372,24 @@ footer{text-align:center;color:#687487;padding:24px;font-size:.76rem}
             <input id="verPassword" type="password" placeholder="أدخل كلمة المرور الخاصة بك" required>
           </div>
           <button class="btn" style="width:100%">تأكيد الهوية والدخول للبوابة</button>
+          <button type="button" class="ghost" style="width:100%;margin-top:9px" onclick="toggleResetMode(true)">
+            نسيت اسم المستخدم أو كلمة المرور؟
+          </button>
+        </form>
+
+        <form id="dcResetForm" class="hide" onsubmit="completeDiscordResetCredentials(event)">
+          <div class="field">
+            <label>اسم المستخدم الجديد</label>
+            <input id="resetUsername" placeholder="اختر اسم مستخدم جديد" required>
+          </div>
+          <div class="field">
+            <label>كلمة المرور الجديدة</label>
+            <input id="resetPassword" type="password" placeholder="اختر كلمة مرور جديدة (4 أحرف فأكثر)" required>
+          </div>
+          <button class="btn" style="width:100%">حفظ البيانات الجديدة والدخول</button>
+          <button type="button" class="ghost" style="width:100%;margin-top:9px" onclick="toggleResetMode(false)">
+            العودة لتأكيد الدخول
+          </button>
         </form>
       </div>
     </div>
@@ -514,6 +532,12 @@ function hideNotice() {
   n.textContent = '';
 }
 
+function toggleResetMode(showReset) {
+  hideNotice();
+  document.getElementById('dcVerifyForm').classList.toggle('hide', showReset);
+  document.getElementById('dcResetForm').classList.toggle('hide', !showReset);
+}
+
 function startDiscordAuth() {
   hideNotice();
   const returnTo = encodeURIComponent(window.location.href.split('?')[0]);
@@ -621,6 +645,7 @@ async function handleDiscordCallback() {
 
     document.getElementById('dcRegisterPanel').classList.add('hide');
     document.getElementById('dcVerifyPanel').classList.add('hide');
+    toggleResetMode(false);
 
     if (dcStage === 'register') {
       document.getElementById('dcRegisterPanel').classList.remove('hide');
@@ -638,7 +663,6 @@ async function handleDiscordCallback() {
     return;
   }
 
-  // استعادة الجلسة إذا كانت محفوظة
   try {
     const saved = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || 'null');
     if (saved && saved.id) {
@@ -721,6 +745,41 @@ async function completeDiscordVerifyLogin(e) {
   }
 }
 
+async function completeDiscordResetCredentials(e) {
+  e.preventDefault();
+  if (!activeChallenge) return;
+  hideNotice();
+
+  const newUsername = document.getElementById('resetUsername').value.trim();
+  const newPassword = document.getElementById('resetPassword').value;
+
+  try {
+    const res = await fetch(`${BOT_API_URL}/api/portal/reset-credentials`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        challenge: activeChallenge.challenge,
+        newUsername,
+        newPassword
+      })
+    });
+    const data = await res.json();
+    if (!data || !data.ok || !data.user) {
+      showNotice(data?.error || 'تعذر تحديث اسم المستخدم أو كلمة المرور');
+      return;
+    }
+
+    current = data.user;
+    activeChallenge = null;
+    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ id: current.id, discordId: current.discordId }));
+    await fetchPortalState();
+    enterApp(true);
+    showToast('تم تحديث اسم المستخدم وكلمة المرور والدخول بنجاح');
+  } catch (err) {
+    showNotice('تعذر الاتصال بالبوت لإتمام الاستعادة');
+  }
+}
+
 function enterApp(resetTab) {
   hideNotice();
   document.getElementById('login').classList.add('hide');
@@ -747,10 +806,13 @@ function logout() {
   localStorage.removeItem(SESSION_STORAGE_KEY);
   document.getElementById('dcRegisterPanel').classList.add('hide');
   document.getElementById('dcVerifyPanel').classList.add('hide');
+  toggleResetMode(false);
   document.getElementById('regUsername').value = '';
   document.getElementById('regPassword').value = '';
   document.getElementById('verUsername').value = '';
   document.getElementById('verPassword').value = '';
+  document.getElementById('resetUsername').value = '';
+  document.getElementById('resetPassword').value = '';
   document.getElementById('app').classList.add('hide');
   document.getElementById('login').classList.remove('hide');
   showToast('تم تسجيل الخروج من البوابة');
@@ -933,7 +995,6 @@ function renderSectorWorkspace(sectorKey, container) {
 
   let bodyHtml = '';
 
-  // 1) قائمة الأفراد داخل القطاع
   if (activeSectorSubTab === 'members') {
     const secMembers = users
       .filter((u) => u.sector === sectorKey)
@@ -970,7 +1031,6 @@ function renderSectorWorkspace(sectorKey, container) {
     `;
   }
 
-  // 2) المهام داخل القطاع
   if (activeSectorSubTab === 'tasks') {
     const taskStatuses = ['قيد التنفيذ', 'قيد التحقيق', 'جاهز', 'مكتمل'];
     bodyHtml = `
@@ -1013,7 +1073,6 @@ function renderSectorWorkspace(sectorKey, container) {
     `;
   }
 
-  // 3) التقارير داخل القطاع
   if (activeSectorSubTab === 'reports') {
     bodyHtml = `
       <div class="admin">
@@ -1057,7 +1116,6 @@ function renderSectorWorkspace(sectorKey, container) {
     `;
   }
 
-  // 4) الأسلحة والسيارات المسموحة
   if (activeSectorSubTab === 'gear') {
     const vehicles = s.gear?.vehicles || [];
     const weapons = s.gear?.weapons || [];
@@ -1131,7 +1189,6 @@ function renderSectorWorkspace(sectorKey, container) {
     `;
   }
 
-  // 5) نظام الإجازات
   if (activeSectorSubTab === 'leaves') {
     bodyHtml = `
       <div class="admin">
