@@ -10,55 +10,73 @@
 *{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--text);min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(202,163,89,.14),transparent 45%),linear-gradient(145deg,#0b1019,#05070b 58%,#080b11);background-attachment:fixed}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:-1;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:34px 34px}
 button,input,select,textarea{font:inherit}button{cursor:pointer}input,select,textarea{width:100%;background:#080e17;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #caa35918}label{display:block;color:#b7a47f;font-size:.83rem;margin:0 0 7px}.field{margin-bottom:13px}
-.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;background:linear-gradient(135deg,#e0bd76,#a77a36);color:#171107;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.ghost{background:#121b29;color:#d8deea;border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-weight:700}.ghost:hover{border-color:var(--gold);color:var(--gold)}.danger{background:#ed65751b;color:#ff9aa7;border:1px solid #ed657755}
-.auth{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:100%;max-width:500px;padding:34px;background:linear-gradient(145deg,#131b29f7,#070b12fa);border:1px solid #caa35977;border-radius:24px;box-shadow:0 35px 100px #000,0 0 55px #caa35912}.emblem{width:76px;height:76px;margin:0 auto 20px;border-radius:22px;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(145deg,#3a2d18,#17130d);border:1px solid #b89554;color:var(--gold);box-shadow:0 0 28px #caa3591f}.auth h1{text-align:center;margin:0 0 8px;font-size:1.55rem}.sub{text-align:center;color:var(--muted);line-height:1.8;font-size:.9rem;margin:0 0 24px}.notice{display:none;padding:11px 13px;border-radius:11px;margin-bottom:13px;background:#ed65751b;border:1px solid #ed657755;color:#ff9aa7}.demo{margin-top:20px;padding-top:16px;border-top:1px solid #caa35922}.demo small{color:var(--muted)}.demogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:linear-gradient(135deg,#e0bd76,#a77a36);color:#171107;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.ghost{background:#121b29;color:#d8deea;border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-weight:700}.ghost:hover{border-color:var(--gold);color:var(--gold)}.danger{background:#ed65751b;color:#ff9aa7;border:1px solid #ed657755}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:100%;max-width:480px;padding:34px;background:linear-gradient(145deg,#131b29f7,#070b12fa);border:1px solid #caa35977;border-radius:24px;box-shadow:0 35px 100px #000,0 0 55px #caa35912}.emblem{width:76px;height:76px;margin:0 auto 20px;border-radius:22px;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(145deg,#3a2d18,#17130d);border:1px solid #b89554;color:var(--gold);box-shadow:0 0 28px #caa3591f}.auth h1{text-align:center;margin:0 0 8px;font-size:1.55rem}.sub{text-align:center;color:var(--muted);line-height:1.8;font-size:.9rem;margin:0 0 22px}.notice{display:none;padding:11px 13px;border-radius:11px;margin-bottom:14px;background:#ed65751b;border:1px solid #ed657755;color:#ff9aa7;font-size:.85rem;line-height:1.6}.dc-box{padding:16px;border-radius:16px;background:#09101a;border:1px solid #caa35944}.dc-badge{padding:10px 12px;border-radius:11px;background:#35c99118;border:1px solid #35c99155;color:#8be8c2;font-size:.82rem;line-height:1.7;margin-bottom:12px}
 header{position:sticky;top:0;z-index:5;background:#05080df0;backdrop-filter:blur(14px);border-bottom:1px solid #caa35940;padding:13px 18px;box-shadow:0 10px 35px #0004}.top{max-width:1450px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.profile{display:flex;align-items:center;gap:12px}.avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#3b2d18,#17130d);border:1px solid #b89554;color:var(--gold);font-weight:900;font-size:1.2rem}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.pill{display:inline-flex;padding:4px 10px;border-radius:99px;background:#caa35918;color:#d8b873;border:1px solid #caa3593b;font-size:.73rem;font-weight:700}.pill.green{background:#35c9911c;color:#72e0b4;border-color:#35c99155}.pill.gray{background:#94a3b812;color:#9aa5b5;border-color:#94a3b82e}
 main{max-width:1450px;margin:auto;padding:24px 18px 50px}.nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#0a0f17b8;border:1px solid #ffffff0a;border-radius:16px;margin-bottom:20px}.tab{background:#0d1420;color:#a2adbc;border:1px solid #202b3b;border-radius:10px;padding:10px 14px;font-size:.82rem;font-weight:700}.tab.active{background:linear-gradient(135deg,#e0bd76,#a77a36);color:#171107;border-color:transparent}.panel{background:linear-gradient(145deg,#0f1622f5,#080c13f5);border:1px solid #caa3592a;border-radius:20px;padding:23px;box-shadow:0 20px 55px #0003;animation:in .3s ease}.panel h2{margin:0;font-size:1.2rem}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid #caa35920;margin-bottom:18px}.head h2:before{content:"";display:inline-block;width:4px;height:21px;background:var(--gold);border-radius:4px;margin-left:10px;vertical-align:-5px}.muted{color:var(--muted);font-size:.84rem;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-bottom:17px}.stat,.item{background:linear-gradient(145deg,#141e2d,#0b111b);border:1px solid #263244;border-radius:15px;padding:17px}.stat strong{display:block;font:700 2rem Rajdhani,sans-serif;color:var(--gold);margin-top:6px}.stack{display:grid;gap:11px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.item b{display:block}.item .muted{margin-top:4px}.sectorBanner{padding:17px;background:linear-gradient(110deg,#caa3591e,#13233780);border:1px solid #caa35955;border-radius:16px;margin-bottom:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.admin{padding:17px;background:#05090fb8;border:1px dashed #caa35966;border-radius:16px;margin:15px 0}.admin h3{color:var(--gold);margin:0 0 10px}.hide{display:none!important}footer{text-align:center;color:#687487;padding:24px;font-size:.75rem}
 .toast-msg{position:fixed;bottom:18px;left:18px;z-index:50;padding:11px 16px;border-radius:12px;background:#0d1420;border:1px solid #caa35977;color:#f3f0e8;font-size:.83rem;font-weight:700;box-shadow:0 12px 30px #0009;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 .toast-msg.show{opacity:1;transform:none}
 @keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@media(max-width:650px){header{padding:11px}.top{align-items:flex-start}.profile{align-items:flex-start}main{padding:13px 9px 35px}.panel{padding:15px}.grid{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:1.6rem}.tab{font-size:.75rem;padding:8px 10px}.demogrid{grid-template-columns:1fr}.item{padding:13px}}
+@media(max-width:650px){header{padding:11px}.top{align-items:flex-start}.profile{align-items:flex-start}main{padding:13px 9px 35px}.panel{padding:15px}.grid{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:1.6rem}.tab{font-size:.75rem;padding:8px 10px}.item{padding:13px}}
 @media(max-width:370px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="toastBox" class="toast-msg"></div>
+
 <section id="login" class="auth">
  <div class="auth-card">
   <div class="emblem">🛡</div>
   <h1>بوابة القيادة الأمنية</h1>
-  <p class="sub">POLICE COMMAND<br>منظومة الإدارة والعمليات الشرطية — مرتبطة بالبوت</p>
+  <p class="sub">POLICE COMMAND<br>الدخول والربط عبر حساب ديسكورد المعتمد في سيرفر الشرطة</p>
   <div id="notice" class="notice"></div>
-  <form onsubmit="login(event)">
-   <div class="field"><label>اسم المستخدم</label><input id="username" autocomplete="username" placeholder="مثال: raed" required></div>
-   <div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••" required></div>
-   <button class="btn" style="width:100%">دخول إلى المنظومة</button>
-  </form>
-  <div class="demo"><small>حسابات عرض تجريبية</small>
-   <div class="demogrid">
-    <button class="ghost" onclick="demo('raed')">رائد — قيادة</button><button class="ghost" onclick="demo('tariq')">طارق — التحري</button>
-    <button class="ghost" onclick="demo('sultan')">سلطان — الخاصة</button><button class="ghost" onclick="demo('osama')">أسامة — فرد</button>
+
+  <div class="dc-box">
+   <button type="button" class="btn" style="width:100%" onclick="startDiscordAuth()">متابعة عبر ديسكورد</button>
+   <p class="muted" style="margin:10px 0 0;text-align:center;font-size:.78rem">يتم التحقق تلقائياً من وجودك في السيرفر العسكري والتعرف على اسمك ورتبتك.</p>
+
+   <div id="dcSetupPanel" class="hide" style="margin-top:14px">
+    <div id="dcSummary" class="dc-badge"></div>
+    <form onsubmit="completeDiscordSetup(event)">
+     <div class="field"><label>اسم المستخدم للبوابة</label><input id="setupUsername" placeholder="مثال: raed_cmd" required></div>
+     <div class="field"><label>كلمة المرور للبوابة</label><input id="setupPassword" type="password" placeholder="اختر كلمة مرور" required></div>
+     <button class="btn" style="width:100%">حفظ الحساب والدخول</button>
+    </form>
    </div>
   </div>
  </div>
 </section>
+
 <div id="app" class="hide">
 <header><div class="top">
- <div class="profile"><div class="avatar" id="initial">ش</div><div><b id="name">—</b><div class="tags"><span class="pill" id="rank">—</span><span class="pill" id="sector">—</span><span class="pill gray" id="duty">خارج الخدمة</span><span class="pill">مرتبط بالبوت</span></div></div></div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="render()">تحديث الواجهة</button><button class="ghost danger" onclick="logout()">خروج</button></div>
+ <div class="profile"><div class="avatar" id="initial">م</div><div><b id="name">—</b><div class="tags"><span class="pill" id="rank">—</span><span class="pill" id="sector">—</span><span class="pill gray" id="duty">خارج الخدمة</span><span class="pill" id="dcPill">—</span></div></div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="refreshFromBot()">مزامنة البوت</button><button class="ghost danger" onclick="logout()">خروج</button></div>
 </div></header>
 <main>
  <nav class="nav" id="nav"></nav>
  <section id="content" class="panel"></section>
 </main>
-<footer>POLICE COMMAND • بوابة القيادة الأمنية • مرتبط ببوت ديسكورد</footer>
+<footer>POLICE COMMAND • بوابة القيادة الأمنية</footer>
 </div>
+
 <script>
-// ==========================================
-// إعدادات الربط مع سيرفر البوت
-// ==========================================
-const BOT_API_URL = 'https://de4.bot-hosting.cloud:25867'; // استبدله برابط استضافة البوت بدون / في النهاية
-const BOT_BRIDGE_KEY = 'RickTown1122'; // نفس قيمة PORTAL_BRIDGE_KEY في ملف .env للبوت
+const BOT_API_URL = 'https://addorb4ywr.apps.bot-hosting.cloud';
+
+const ranks=['جندي','جندي أول','عريف','وكيل رقيب','رقيب','رقيب أول','رئيس رقباء','ملازم','ملازم أول','نقيب','رائد','مقدم','عقيد','عميد','لواء','فريق','فريق أول'];
+const sectors={
+  doryat:{name:'الدوريات الأمنية',desc:'البلاغات الميدانية ونقاط التفتيش',records:[],notices:[],statuses:['مباشر','مستقر','مغلق']},
+  investigations:{name:'البحث والتحري',desc:'ملفات القضايا والأدلة والمتابعة السرية',records:[],notices:[],statuses:['قيد التحقيق','بانتظار إفادة','مغلقة']},
+  special:{name:'العمليات الخاصة',desc:'المهام التكتيكية والمداهمات ورفع الجاهزية',records:[],notices:[],statuses:['جاهز','قيد التنفيذ','مكتمل']}
+};
+
+let users = [];
+let current = null;
+let pendingDiscord = null;
+let active = 'home';
+
+const tabs=[['home','الرئيسية'],['laws','القوانين'],['command','القيادات والرتب'],['roster','القائمة العسكرية'],['duty','الخدمة'],['points','النقاط'],['protocols','البروتوكولات'],['doryat','🚓 الدوريات'],['investigations','🔍 التحري'],['special','⚡ العمليات الخاصة']];
+const laws=[['التسلسل القيادي','يُمنع تجاوز الرتبة الأعلى أو التصرف خارج الأوامر المعتمدة.'],['الانضباط والتوثيق','توثيق البلاغات والإجراءات بدقة ووضوح.'],['سرية البيانات','ملفات التحقيق وبيانات القطاعات لا تُشارك خارج أصحاب الصلاحية.']];
+const protocols=[['استلام ومباشرة البلاغ','تحديد الموقع، تقييم الحالة، إسناد القطاع وتحديث الحالة حتى الإغلاق.'],['التحقيق وجمع الأدلة','تأمين الموقع، حصر الشهود، حفظ الأدلة ومتابعة الملف.'],['الإسناد والعمليات','تحديد الموقف وطلب الإسناد وتأمين النطاق.']];
 
 function showToast(msg) {
   const box = document.getElementById('toastBox');
@@ -69,19 +87,39 @@ function showToast(msg) {
   showToast._t = setTimeout(() => box.classList.remove('show'), 2800);
 }
 
+function showNotice(msg) {
+  const n = document.getElementById('notice');
+  if (!n) return;
+  n.textContent = msg;
+  n.style.display = 'block';
+}
+
+function startDiscordAuth() {
+  const returnTo = encodeURIComponent(window.location.href.split('?')[0]);
+  window.location.href = `${BOT_API_URL}/api/discord/login?returnTo=${returnTo}`;
+}
+
+async function fetchPortalUsers() {
+  try {
+    const res = await fetch(`${BOT_API_URL}/api/portal/users`);
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.users)) {
+      users = data.users;
+    }
+  } catch (err) {
+    console.warn('تعذر جلب البيانات من البوت حالياً');
+  }
+}
+
 async function sendCallToBot({ sender, sectorName, messageText, channelId }) {
   try {
     const res = await fetch(`${BOT_API_URL}/api/portal/call`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-bridge-key': BOT_BRIDGE_KEY
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ sender, sectorName, messageText, channelId })
     });
     return await res.json();
   } catch (err) {
-    console.error('تعذر إرسال النداء للبوت:', err);
     return { ok: false };
   }
 }
@@ -90,116 +128,247 @@ async function syncActionToBot(payload) {
   try {
     const res = await fetch(`${BOT_API_URL}/api/portal/sync`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-bridge-key': BOT_BRIDGE_KEY
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
     return await res.json();
   } catch (err) {
-    console.error('تعذر مزامنة الإجراء مع البوت:', err);
     return { ok: false };
   }
 }
 
-const ranks=['جندي','جندي أول','عريف','وكيل رقيب','رقيب','رقيب أول','رئيس رقباء','ملازم','ملازم أول','نقيب','رائد','مقدم','عقيد','عميد','لواء','فريق','فريق أول'];
-const sectors={doryat:{name:'الدوريات الأمنية',desc:'البلاغات الميدانية ونقاط التفتيش',pin:'1111',records:[['نقطة ضبط وتفتيش — القطاع الشمالي','دورية 02','مباشر']],notices:['الالتزام بالتمركز الميداني وتحديث حالة البلاغات فوراً.'],statuses:['مباشر','مستقر','مغلق']},investigations:{name:'البحث والتحري',desc:'ملفات القضايا والأدلة والمتابعة السرية',pin:'2222',records:[['ملف تحقيق #501 — فحص أدلة','عقيد / طارق','قيد التحقيق']],notices:['توثيق الأدلة والإفادات قبل إغلاق القضية.'],statuses:['قيد التحقيق','بانتظار إفادة','مغلقة']},special:{name:'العمليات الخاصة',desc:'المهام التكتيكية والمداهمات ورفع الجاهزية',pin:'3333',records:[['مهمة تأمين وإسناد تكتيكي','فرقة ألفا','جاهز']],notices:['الجاهزية والاستجابة لأوامر العمليات.'],statuses:['جاهز','قيد التنفيذ','مكتمل']}};
-let users=[
-{id:'u1',username:'raed',discordId:'',discord:'raed',password:'1234',name:'رائد',rank:'فريق أول',sector:'doryat',access:'head',duty:true,points:90,log:['قيادة العمليات الميدانية +90']},
-{id:'u2',username:'tariq',discordId:'',discord:'tariq',password:'1234',name:'طارق الحربي',rank:'عقيد',sector:'investigations',access:'head',duty:true,points:65,log:['إدارة ملفات التحقيق +65']},
-{id:'u3',username:'sultan',discordId:'',discord:'sultan',password:'1234',name:'سلطان القحطاني',rank:'مقدم',sector:'special',access:'head',duty:false,points:55,log:['جاهزية العمليات الخاصة +55']},
-{id:'u4',username:'osama',discordId:'',discord:'osama',password:'1234',name:'أسامة العتيبي',rank:'رقيب',sector:'doryat',access:'member',duty:false,points:30,log:['مباشرة بلاغ ميداني +30']}
-];
-let current=null,unlocked={};
-const tabs=[['home','الرئيسية'],['laws','القوانين'],['command','القيادات والرتب'],['roster','القائمة العسكرية'],['duty','الخدمة'],['points','النقاط'],['protocols','البروتوكولات'],['doryat','🚓 الدوريات'],['investigations','🔍 التحري'],['special','⚡ العمليات الخاصة']];
-const laws=[['التسلسل القيادي','يُمنع تجاوز الرتبة الأعلى أو التصرف خارج الأوامر المعتمدة.'],['الانضباط والتوثيق','توثيق البلاغات والإجراءات بدقة ووضوح.'],['سرية البيانات','ملفات التحقيق وبيانات القطاعات لا تُشارك خارج أصحاب الصلاحية.']];
-const protocols=[['استلام ومباشرة البلاغ','تحديد الموقع، تقييم الحالة، إسناد القطاع وتحديث الحالة حتى الإغلاق.'],['التحقيق وجمع الأدلة','تأمين الموقع، حصر الشهود، حفظ الأدلة ومتابعة الملف.'],['الإسناد والعمليات','تحديد الموقف وطلب الإسناد وتأمين النطاق.']];
-function login(e){e.preventDefault();let u=users.find(x=>x.username.toLowerCase()===username.value.trim().toLowerCase()&&x.password===password.value);if(!u){notice.textContent='اسم المستخدم أو كلمة المرور غير صحيحة.';notice.style.display='block';return}current=u;document.getElementById('login').classList.add('hide');app.classList.remove('hide');render()}
-function demo(id){username.value=id;password.value='1234';login({preventDefault(){}})}
-function logout(){current=null;unlocked={};app.classList.add('hide');document.getElementById('login').classList.remove('hide');password.value=''}
-function render(){if(!current)return;initial.textContent=current.name[0];name.textContent=current.name;rank.textContent=current.rank;sector.textContent=sectors[current.sector].name;duty.textContent=current.duty?'في الخدمة':'خارج الخدمة';duty.className='pill '+(current.duty?'green':'gray');nav.innerHTML=tabs.map(t=>`<button class="tab ${active===t[0]?'active':''}" onclick="openTab('${t[0]}')">${t[1]}</button>`).join('');openTab(active||'home')}
-let active='home';
-function openTab(t){active=t;nav.innerHTML=tabs.map(x=>`<button class="tab ${t===x[0]?'active':''}" onclick="openTab('${x[0]}')">${x[1]}</button>`).join('');let c=document.getElementById('content');if(t==='home'){c.innerHTML=`<div class="head"><h2>مركز القيادة والسيطرة</h2><span class="pill">النظام العسكري الموحد</span></div><div class="grid"><div class="stat">إجمالي الأفراد<strong>${users.length}</strong></div><div class="stat">في الخدمة<strong>${users.filter(x=>x.duty).length}</strong></div><div class="stat">نقاطي<strong>${current.points}</strong></div><div class="stat">القطاعات النشطة<strong>03</strong></div></div><div class="item"><div><b>توجيه القيادة</b><div class="muted">سجّل دخول الخدمة وتابع قطاعك والمهام والتعاميم.</div></div><span class="pill">جاهز</span></div>`}
-else if(t==='laws'||t==='protocols'){let arr=t==='laws'?laws:protocols;c.innerHTML=`<div class="head"><h2>${t==='laws'?'القوانين والانضباط':'البروتوكولات التشغيلية'}</h2></div><div class="stack">${arr.map(x=>`<div class="item"><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div><span class="pill">معتمد</span></div>`).join('')}</div>`}
-else if(t==='command'){c.innerHTML=`<div class="head"><h2>القيادات ورتبهم</h2></div><div class="stack">${users.filter(x=>ranks.indexOf(x.rank)>=10).sort((a,b)=>ranks.indexOf(b.rank)-ranks.indexOf(a.rank)).map(x=>item(x)).join('')}</div><h3>سلم الرتب العسكرية</h3><div class="stack">${ranks.slice().reverse().map((x,i)=>`<div class="item"><b>${ranks.length-i}. ${x}</b><span class="pill">${i<2?'قيادة عليا':i<7?'ضباط قادة':i<10?'ضباط':'أفراد / صف'}</span></div>`).join('')}</div>`}
-else if(t==='roster'){c.innerHTML=`<div class="head"><h2>القائمة العسكرية</h2><span class="muted">مرتبة من الأعلى إلى الأدنى</span></div><div class="stack">${users.slice().sort((a,b)=>ranks.indexOf(b.rank)-ranks.indexOf(a.rank)).map(x=>item(x)).join('')}</div>`}
-else if(t==='duty'){c.innerHTML=`<div class="head"><h2>إدارة حالة الخدمة والنداء</h2></div><div class="item"><div><b>حالتك الحالية: ${current.duty?'في الخدمة':'خارج الخدمة'}</b><div class="muted">تحديث الحالة يزامن مباشرة مع البوت في ديسكورد.</div></div><div><button class="btn" onclick="setDuty(true)">دخول الخدمة</button> <button class="ghost danger" onclick="setDuty(false)">خروج الخدمة</button></div></div><div class="admin"><h3>إرسال نداء مباشر لقناة البوت</h3><div class="formgrid"><input id="quickCallInput" placeholder="اكتب نص النداء الميداني..."><button class="btn" onclick="sendQuickCall()">إرسال النداء للبوت</button></div></div><h3>سجل الخدمة</h3><div class="stack">${(current.dutyLog||[]).map(x=>`<div class="item">${x}<span class="pill">سجل</span></div>`).join('')||'<p class="muted">لا توجد حركات مسجلة.</p>'}</div>`}
-else if(t==='points'){c.innerHTML=`<div class="head"><h2>رصيد النقاط</h2></div><div class="stat">رصيدك الحالي<strong>${current.points}</strong></div><div class="stack" style="margin-top:14px">${current.log.map(x=>`<div class="item">${x}<span class="pill">سجل نقاط</span></div>`).join('')}</div>`}
-else{let s=sectors[t],isOpen=unlocked[t],manager=current.sector===t&&['head','lead'].includes(current.access);if(!isOpen){c.innerHTML=`<div class="head"><h2>${s.name}</h2><span class="pill">بوابة قطاع</span></div><p class="muted">${s.desc}</p><div class="formgrid"><input id="pin" type="password" placeholder="الرمز السري للقطاع"><button class="btn" onclick="unlock('${t}')">فتح القطاع</button></div><p class="muted">ملاحظة: الرموز المعروضة هنا للتجربة فقط وليست حماية فعلية.</p>`;return}
-c.innerHTML=`<div class="sectorBanner"><div><b>${s.name}</b><div class="muted">${s.desc} • ${manager?'إدارة قطاع':'اطلاع'}</div></div><button class="ghost" onclick="unlocked['${t}']=false;openTab('${t}')">قفل القطاع</button></div>${manager?`<div class="admin"><h3>إدارة القطاع</h3><form onsubmit="addRecord(event,'${t}')"><div class="formgrid"><input id="recTitle" placeholder="عنوان المهمة أو السجل" required><input id="recMeta" placeholder="الموقع / المسؤول / التفاصيل"><button class="btn">إضافة سجل</button></div></form><form onsubmit="addNotice(event,'${t}')"><div class="formgrid"><input id="noticeText" placeholder="تعميم أو توجيه للقطاع" required><button class="btn">نشر تعميم</button></div></form><form onsubmit="points(event,'${t}')"><div class="formgrid"><select id="target">${users.filter(x=>x.sector===t).map(x=>`<option value="${x.id}">${x.rank} / ${x.name}</option>`).join('')}</select><input id="delta" type="number" placeholder="نقاط + أو -" required><button class="btn">تطبيق النقاط</button></div></form></div>`:''}<h3>السجلات والمهام</h3><div class="stack">${s.records.map((r,i)=>`<div class="item"><div><b>${r[0]}</b><div class="muted">${r[1]}</div></div><div><span class="pill">${r[2]}</span>${manager?` <button class="ghost" onclick="cycle('${t}',${i})">تغيير الحالة</button>`:''}</div></div>`).join('')}</div><h3>أفراد القطاع (${users.filter(x=>x.sector===t).length})</h3><div class="stack">${users.filter(x=>x.sector===t).map(x=>item(x)).join('')}</div><h3>تعاميم القطاع</h3><div class="stack">${s.notices.map(x=>`<div class="item">${x}<span class="pill">تعميم</span></div>`).join('')}</div>`}}
-function item(u){return `<div class="item"><div><b>${u.rank} / ${u.name}</b><div class="muted">${sectors[u.sector].name} • النقاط ${u.points} • ${u.access==='head'?'رئيس قطاع':u.access==='lead'?'مسؤول':'فرد'}</div></div><span class="pill ${u.duty?'green':'gray'}">${u.duty?'في الخدمة':'خارج الخدمة'}</span></div>`}
-function unlock(t){if(pin.value===sectors[t].pin){unlocked[t]=true;openTab(t)}else alert('الرمز غير صحيح')}
-async function setDuty(v){
-  current.duty=v;
-  current.dutyLog=current.dutyLog||[];
+async function handleDiscordCallback() {
+  const params = new URLSearchParams(window.location.search);
+  const dcError = params.get('dcError');
+  const dcVerified = params.get('dcVerified');
+
+  if (dcError) {
+    showNotice(dcError);
+    window.history.replaceState({}, '', window.location.pathname);
+    return;
+  }
+
+  if (dcVerified === '1') {
+    await fetchPortalUsers();
+    const dcInfo = {
+      discordId: params.get('discordId') || '',
+      discordTag: params.get('discordTag') || '',
+      name: params.get('name') || '',
+      rank: params.get('rank') || 'جندي',
+      sector: params.get('sector') || 'doryat',
+      access: params.get('access') || 'member'
+    };
+    window.history.replaceState({}, '', window.location.pathname);
+
+    const existing = users.find(
+      (u) =>
+        String(u.discordId || '') === String(dcInfo.discordId) ||
+        String(u.discord || '').toLowerCase() === String(dcInfo.discordTag).toLowerCase()
+    );
+
+    if (existing) {
+      existing.name = dcInfo.name || existing.name;
+      existing.rank = dcInfo.rank || existing.rank;
+      existing.sector = dcInfo.sector || existing.sector;
+      existing.access = dcInfo.access || existing.access;
+      existing.discordId = dcInfo.discordId;
+      existing.discord = dcInfo.discordTag;
+      current = existing;
+      enterApp();
+      showToast(`أهلاً ${current.rank} / ${current.name}`);
+      return;
+    }
+
+    pendingDiscord = dcInfo;
+    document.getElementById('dcSetupPanel').classList.remove('hide');
+    document.getElementById('dcSummary').innerHTML =
+      `تم التحقق من وجودك في سيرفر الشرطة:<br>` +
+      `<b>الاسم:</b> ${dcInfo.name} • <b>الرتبة:</b> ${dcInfo.rank} • <b>ديسكورد:</b> ${dcInfo.discordTag}`;
+  }
+}
+
+async function completeDiscordSetup(e) {
+  e.preventDefault();
+  if (!pendingDiscord) return;
+  const setupUsername = document.getElementById('setupUsername').value.trim();
+  const setupPassword = document.getElementById('setupPassword').value;
+
+  try {
+    const res = await fetch(`${BOT_API_URL}/api/portal/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...pendingDiscord,
+        username: setupUsername,
+        password: setupPassword
+      })
+    });
+    const data = await res.json();
+    if (!data || !data.ok || !data.user) {
+      showNotice(data?.error || 'تعذر حفظ الحساب');
+      return;
+    }
+    if (!users.some((u) => u.id === data.user.id)) {
+      users.push(data.user);
+    }
+    current = data.user;
+    pendingDiscord = null;
+    enterApp();
+    showToast('تم إنشاء حسابك وربطه بديسكورد');
+  } catch (err) {
+    showNotice('تعذر الاتصال بالبوت لإتمام الربط');
+  }
+}
+
+function enterApp() {
+  document.getElementById('notice').style.display = 'none';
+  document.getElementById('login').classList.add('hide');
+  document.getElementById('app').classList.remove('hide');
+  render();
+}
+
+async function refreshFromBot() {
+  await fetchPortalUsers();
+  if (current) {
+    const updated = users.find((u) => u.id === current.id || (current.discordId && u.discordId === current.discordId));
+    if (updated) current = updated;
+  }
+  render();
+  showToast('تمت المزامنة مع البوت');
+}
+
+function logout() {
+  current = null;
+  document.getElementById('app').classList.add('hide');
+  document.getElementById('login').classList.remove('hide');
+}
+
+function render() {
+  if (!current) return;
+  initial.textContent = (current.name || 'م')[0];
+  name.textContent = current.name;
+  rank.textContent = current.rank;
+  sector.textContent = (sectors[current.sector] && sectors[current.sector].name) || current.sector;
+  duty.textContent = current.duty ? 'في الخدمة' : 'خارج الخدمة';
+  duty.className = 'pill ' + (current.duty ? 'green' : 'gray');
+  dcPill.textContent = current.discord ? `ديسكورد: ${current.discord}` : 'مربوط بديسكورد';
+  nav.innerHTML = tabs.map(t => `<button class="tab ${active===t[0]?'active':''}" onclick="openTab('${t[0]}')">${t[1]}</button>`).join('');
+  openTab(active || 'home');
+}
+
+function openTab(t) {
+  active = t;
+  nav.innerHTML = tabs.map(x => `<button class="tab ${t===x[0]?'active':''}" onclick="openTab('${x[0]}')">${x[1]}</button>`).join('');
+  const c = document.getElementById('content');
+  if (t === 'home') {
+    c.innerHTML = `<div class="head"><h2>مركز القيادة والسيطرة</h2><span class="pill">النظام العسكري الموحد</span></div><div class="grid"><div class="stat">إجمالي الأفراد<strong>${users.length}</strong></div><div class="stat">في الخدمة<strong>${users.filter(x=>x.duty).length}</strong></div><div class="stat">نقاطي<strong>${current.points||0}</strong></div><div class="stat">القطاعات النشطة<strong>03</strong></div></div><div class="item"><div><b>توجيه القيادة</b><div class="muted">سجّل دخول الخدمة وتابع قطاعك والمهام والتعاميم.</div></div><span class="pill">جاهز</span></div>`;
+  } else if (t === 'laws' || t === 'protocols') {
+    const arr = t === 'laws' ? laws : protocols;
+    c.innerHTML = `<div class="head"><h2>${t==='laws'?'القوانين والانضباط':'البروتوكولات التشغيلية'}</h2></div><div class="stack">${arr.map(x=>`<div class="item"><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div><span class="pill">معتمد</span></div>`).join('')}</div>`;
+  } else if (t === 'command') {
+    c.innerHTML = `<div class="head"><h2>القيادات ورتبهم</h2></div><div class="stack">${users.filter(x=>ranks.indexOf(x.rank)>=10).sort((a,b)=>ranks.indexOf(b.rank)-ranks.indexOf(a.rank)).map(x=>item(x)).join('')||'<p class="muted">لا توجد قيادات مسجلة حالياً.</p>'}</div><h3>سلم الرتب العسكرية</h3><div class="stack">${ranks.slice().reverse().map((x,i)=>`<div class="item"><b>${ranks.length-i}. ${x}</b><span class="pill">${i<2?'قيادة عليا':i<7?'ضباط قادة':i<10?'ضباط':'أفراد / صف'}</span></div>`).join('')}</div>`;
+  } else if (t === 'roster') {
+    c.innerHTML = `<div class="head"><h2>القائمة العسكرية</h2><span class="muted">مرتبة من الأعلى إلى الأدنى</span></div><div class="stack">${users.slice().sort((a,b)=>ranks.indexOf(b.rank)-ranks.indexOf(a.rank)).map(x=>item(x)).join('')||'<p class="muted">لا يوجد أفراد مسجلون حالياً.</p>'}</div>`;
+  } else if (t === 'duty') {
+    c.innerHTML = `<div class="head"><h2>إدارة حالة الخدمة والنداء</h2></div><div class="item"><div><b>حالتك الحالية: ${current.duty?'في الخدمة':'خارج الخدمة'}</b><div class="muted">تحديث الحالة يزامن مباشرة مع البوت في ديسكورد.</div></div><div><button class="btn" onclick="setDuty(true)">دخول الخدمة</button> <button class="ghost danger" onclick="setDuty(false)">خروج الخدمة</button></div></div><div class="admin"><h3>إرسال نداء مباشر لقناة البوت</h3><div class="formgrid"><input id="quickCallInput" placeholder="اكتب نص النداء الميداني..."><button class="btn" onclick="sendQuickCall()">إرسال النداء للبوت</button></div></div><h3>سجل الخدمة</h3><div class="stack">${(current.dutyLog||[]).map(x=>`<div class="item">${x}<span class="pill">سجل</span></div>`).join('')||'<p class="muted">لا توجد حركات مسجلة.</p>'}</div>`;
+  } else if (t === 'points') {
+    c.innerHTML = `<div class="head"><h2>رصيد النقاط</h2></div><div class="stat">رصيدك الحالي<strong>${current.points||0}</strong></div><div class="stack" style="margin-top:14px">${(current.log||[]).map(x=>`<div class="item">${x}<span class="pill">سجل نقاط</span></div>`).join('')||'<p class="muted">لا يوجد سجل نقاط.</p>'}</div>`;
+  } else {
+    const s = sectors[t];
+    const manager = current.sector === t && ['head', 'lead'].includes(current.access);
+    c.innerHTML = `<div class="sectorBanner"><div><b>${s.name}</b><div class="muted">${s.desc} • ${manager?'إدارة قطاع':'اطلاع'}</div></div></div>${manager?`<div class="admin"><h3>إدارة القطاع</h3><form onsubmit="addRecord(event,'${t}')"><div class="formgrid"><input id="recTitle" placeholder="عنوان المهمة أو السجل" required><input id="recMeta" placeholder="الموقع / المسؤول / التفاصيل"><button class="btn">إضافة سجل</button></div></form><form onsubmit="addNotice(event,'${t}')"><div class="formgrid"><input id="noticeText" placeholder="تعميم أو توجيه للقطاع" required><button class="btn">نشر تعميم</button></div></form><form onsubmit="points(event,'${t}')"><div class="formgrid"><select id="target">${users.filter(x=>x.sector===t).map(x=>`<option value="${x.id}">${x.rank} / ${x.name}</option>`).join('')}</select><input id="delta" type="number" placeholder="نقاط + أو -" required><button class="btn">تطبيق النقاط</button></div></form></div>`:''}<h3>السجلات والمهام</h3><div class="stack">${s.records.map((r,i)=>`<div class="item"><div><b>${r[0]}</b><div class="muted">${r[1]}</div></div><div><span class="pill">${r[2]}</span>${manager?` <button class="ghost" onclick="cycle('${t}',${i})">تغيير الحالة</button>`:''}</div></div>`).join('')||'<p class="muted">لا توجد سجلات أو مهام حالياً.</p>'}</div><h3>أفراد القطاع (${users.filter(x=>x.sector===t).length})</h3><div class="stack">${users.filter(x=>x.sector===t).map(x=>item(x)).join('')||'<p class="muted">لا يوجد أفراد مسجلون في هذا القطاع.</p>'}</div><h3>تعاميم القطاع</h3><div class="stack">${s.notices.map(x=>`<div class="item">${x}<span class="pill">تعميم</span></div>`).join('')||'<p class="muted">لا توجد تعاميم حالياً.</p>'}</div>`;
+  }
+}
+
+function item(u) {
+  const secName = (sectors[u.sector] && sectors[u.sector].name) || u.sector || '—';
+  return `<div class="item"><div><b>${u.rank} / ${u.name}</b><div class="muted">${secName} • النقاط ${u.points||0} • ${u.access==='head'?'رئيس قطاع':u.access==='lead'?'مسؤول':'فرد'}</div></div><span class="pill ${u.duty?'green':'gray'}">${u.duty?'في الخدمة':'خارج الخدمة'}</span></div>`;
+}
+
+async function setDuty(v) {
+  current.duty = v;
+  current.dutyLog = current.dutyLog || [];
   current.dutyLog.unshift(`${v?'دخول':'خروج'} الخدمة — ${new Date().toLocaleString('ar-SA')}`);
   render();
-  const r=await syncActionToBot({
-    discordId:current.discordId||'',
-    username:current.discord||current.username,
-    duty:v?'في الخدمة':'خارج الخدمة',
-    points:current.points,
-    logTitle:`${v?'دخول':'خروج'} الخدمة (${current.name})`,
-    logDetail:`الرتبة: ${current.rank} • النقاط: ${current.points}`
+  const r = await syncActionToBot({
+    discordId: current.discordId || '',
+    username: current.discord || current.username,
+    duty: v ? 'في الخدمة' : 'خارج الخدمة',
+    points: current.points || 0,
+    logTitle: `${v?'دخول':'خروج'} الخدمة (${current.name})`,
+    logDetail: `الرتبة: ${current.rank} • النقاط: ${current.points||0}`
   });
-  showToast(r&&r.ok?'تم تحديث الحالة ومزامنتها مع البوت':'تم تحديث الحالة محلياً');
+  showToast(r && r.ok ? 'تم تحديث الحالة ومزامنتها مع البوت' : 'تم تحديث الحالة محلياً');
 }
-async function sendQuickCall(){
-  const inp=document.getElementById('quickCallInput');
-  const msg=(inp?inp.value:'').trim();
-  if(!msg){showToast('اكتب نص النداء أولاً');return}
-  if(inp)inp.value='';
-  const res=await sendCallToBot({
-    sender:`${current.rank} / ${current.name}`,
-    sectorName:sectors[current.sector]?.name||'العمليات',
-    messageText:msg
+
+async function sendQuickCall() {
+  const inp = document.getElementById('quickCallInput');
+  const msg = (inp ? inp.value : '').trim();
+  if (!msg) { showToast('اكتب نص النداء أولاً'); return; }
+  if (inp) inp.value = '';
+  const res = await sendCallToBot({
+    sender: `${current.rank} / ${current.name}`,
+    sectorName: sectors[current.sector]?.name || 'العمليات',
+    messageText: msg
   });
-  showToast(res&&res.ok?'تم إرسال النداء لقناة البوت بنجاح':'تعذر إرسال النداء للبوت (تحقق من الرابط والمفتاح)');
+  showToast(res && res.ok ? 'تم إرسال النداء لقناة البوت بنجاح' : 'تعذر إرسال النداء للبوت');
 }
-async function addRecord(e,t){
+
+async function addRecord(e, t) {
   e.preventDefault();
-  const title=recTitle.value.trim();
-  const meta=recMeta.value.trim()||'بواسطة قيادة القطاع';
-  sectors[t].records.unshift([title,meta,sectors[t].statuses[0]]);
+  const title = recTitle.value.trim();
+  const meta = recMeta.value.trim() || 'بواسطة قيادة القطاع';
+  sectors[t].records.unshift([title, meta, sectors[t].statuses[0]]);
   openTab(t);
   await syncActionToBot({
-    discordId:current.discordId||'',
-    username:current.discord||current.username,
-    logTitle:`مهمة/سجل جديد في ${sectors[t].name}: ${title}`,
-    logDetail:meta
+    discordId: current.discordId || '',
+    username: current.discord || current.username,
+    logTitle: `مهمة/سجل جديد في ${sectors[t].name}: ${title}`,
+    logDetail: meta
   });
   showToast('تمت إضافة السجل ومزامنته');
 }
-async function addNotice(e,t){
+
+async function addNotice(e, t) {
   e.preventDefault();
-  const txt=noticeText.value.trim();
+  const txt = noticeText.value.trim();
   sectors[t].notices.unshift(txt);
   openTab(t);
   await sendCallToBot({
-    sender:`${current.rank} / ${current.name}`,
-    sectorName:sectors[t].name,
-    messageText:`تعميم جديد: ${txt}`
+    sender: `${current.rank} / ${current.name}`,
+    sectorName: sectors[t].name,
+    messageText: `تعميم جديد: ${txt}`
   });
   showToast('تم نشر التعميم وإرساله للبوت');
 }
-async function points(e,t){
+
+async function points(e, t) {
   e.preventDefault();
-  let u=users.find(x=>x.id===target.value),d=Number(delta.value);
-  if(!u||!d)return;
-  u.points+=d;
+  const u = users.find(x => x.id === target.value);
+  const d = Number(delta.value);
+  if (!u || !d) return;
+  u.points = (u.points || 0) + d;
+  u.log = u.log || [];
   u.log.unshift(`تعديل نقاط من ${current.name}: ${d>0?'+':''}${d}`);
   openTab(t);
   await syncActionToBot({
-    discordId:u.discordId||'',
-    username:u.discord||u.username,
-    points:u.points,
-    logTitle:`تعديل نقاط ${u.name} (${d>0?'+':''}${d})`,
-    logDetail:`بواسطة: ${current.rank} / ${current.name}`
+    discordId: u.discordId || '',
+    username: u.discord || u.username,
+    points: u.points,
+    logTitle: `تعديل نقاط ${u.name} (${d>0?'+':''}${d})`,
+    logDetail: `بواسطة: ${current.rank} / ${current.name}`
   });
   showToast('تم تطبيق النقاط ومزامنتها');
 }
-function cycle(t,i){let a=sectors[t].statuses,r=sectors[t].records[i];r[2]=a[(a.indexOf(r[2])+1)%a.length];openTab(t)}
+
+function cycle(t, i) {
+  const a = sectors[t].statuses;
+  const r = sectors[t].records[i];
+  r[2] = a[(a.indexOf(r[2]) + 1) % a.length];
+  openTab(t);
+}
+
+fetchPortalUsers().then(handleDiscordCallback);
 </script>
 </body>
 </html>
