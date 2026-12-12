@@ -1,308 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بوابة القيادة والعمليات الشرطية</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لورد تاون | القيادة والعمليات الشرطية</title>
 <style>
-  :root {
-    --bg: #070b14;
-    --panel: #0d1424;
-    --panel-2: #111b30;
-    --line: rgba(255, 255, 255, 0.08);
-    --text: #eef3fb;
-    --muted: #8b9bb4;
-    --accent: #3b82f6;
-    --accent-2: #d4af37;
-    --ok: #22c55e;
-    --warn: #f59e0b;
-    --err: #ef4444;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-  body {
-    margin: 0;
-    background: radial-gradient(circle at top, #111d36 0%, var(--bg) 60%);
-    color: var(--text);
-    min-height: 100vh;
-  }
-  .app { display: flex; min-height: 100vh; }
-  .sidebar {
-    width: 265px;
-    background: var(--panel);
-    border-left: 1px solid var(--line);
-    padding: 18px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px 16px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 6px;
-  }
-  .brand-badge {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center; font-weight: 800; color: #060911;
-  }
-  .nav-btn {
-    width: 100%; border: 1px solid transparent; background: transparent;
-    color: var(--muted); padding: 10px 12px; border-radius: 10px;
-    text-align: right; cursor: pointer; display: flex; align-items: center; gap: 10px;
-    font-size: 14px; transition: .15s;
-  }
-  .nav-btn:hover { background: var(--panel-2); color: var(--text); }
-  .nav-btn.active { background: rgba(59,130,246,.16); border-color: rgba(59,130,246,.35); color: #fff; font-weight: 600; }
-  .main { flex: 1; padding: 22px 26px; max-width: 1400px; width: 100%; }
-  .topbar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
-  }
-  .topbar h1 { margin: 0; font-size: 22px; }
-  .topbar p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-  .userchip {
-    display: flex; align-items: center; gap: 10px; background: var(--panel);
-    border: 1px solid var(--line); padding: 8px 12px; border-radius: 12px; font-size: 13px;
-  }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .stat small { color: var(--muted); display: block; margin-bottom: 6px; }
-  .stat b { font-size: 24px; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-  .headrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .headrow h2 { margin: 0; font-size: 17px; }
-  .headrow small { color: var(--muted); display: block; margin-top: 2px; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  input, select, textarea {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
-    border-radius: 10px; padding: 9px 12px; font-size: 13px; outline: none;
-  }
-  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-  .btn {
-    background: var(--accent); color: #fff; border: 0; border-radius: 10px;
-    padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
-  }
-  .btn:hover { opacity: .92; }
-  .btn.danger, .ghost.danger { background: rgba(239,68,68,.16); color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
-  .ghost {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
-    border-radius: 10px; padding: 8px 12px; font-size: 13px; cursor: pointer;
-  }
-  .smallbtn { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
-  .stack { display: flex; flex-direction: column; gap: 10px; }
-  .listrow {
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between;
-    align-items: center; gap: 10px;
-  }
-  .listrow small { display: block; color: var(--muted); margin-top: 4px; }
-  .tiny { font-size: 12px; color: var(--muted); }
-  .pill {
-    display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px;
-    background: rgba(255,255,255,.08); color: var(--text);
-  }
-  .pill.green { background: rgba(34,197,94,.16); color: #86efac; }
-  .pill.blue { background: rgba(59,130,246,.18); color: #93c5fd; }
-  .pill.red { background: rgba(239,68,68,.18); color: #fca5a5; }
-  .subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .subnav button {
-    background: var(--panel-2); color: var(--muted); border: 1px solid var(--line);
-    border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 13px;
-  }
-  .subnav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .tablewrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; }
-  th { color: var(--muted); font-weight: 600; }
-  .empty { text-align: center; color: var(--muted); padding: 24px; background: var(--panel-2); border-radius: 12px; }
-  .noticebox { background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.25); padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.6; }
-  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-  .field label { font-size: 13px; color: var(--muted); }
-  .formgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none;
-    align-items: center; justify-content: center; padding: 16px; z-index: 999;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-    width: 100%; max-width: 520px; padding: 20px; max-height: 90vh; overflow-y: auto;
-  }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .modal-head h3 { margin: 0; font-size: 16px; }
-  .toast {
-    position: fixed; bottom: 18px; left: 18px; background: var(--panel-2);
-    border: 1px solid var(--accent); color: #fff; padding: 10px 16px; border-radius: 12px;
-    font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; z-index: 1000;
-  }
-  .toast.show { opacity: 1; }
-  @media (max-width: 820px) {
-    .app { flex-direction: column; }
-    .sidebar { width: 100%; height: auto; position: static; }
-  }
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--bg:#070b12;--panel:#0d1521;--panel2:#111d2c;--line:#243349;--gold:#d8b36b;--gold2:#a47b3e;--text:#eef2f7;--muted:#8e9bad;--green:#3acb98;--red:#f0717e;--blue:#73a9e8;--shadow:0 22px 60px #0007}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#80602b25,transparent 36%),radial-gradient(ellipse at 0% 50%,#16304a35,transparent 40%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}input,select,textarea{background:#080f19;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b36b18}textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;color:#171107;background:linear-gradient(135deg,#ebd092,#a77a38);box-shadow:0 7px 22px #b58b4430}.btn:hover,.ghost:hover{transform:translateY(-1px);filter:brightness(1.08)}.ghost{border:1px solid var(--line);border-radius:10px;background:#111c2a;color:#dce4ee;padding:9px 13px;font-weight:600}.danger{color:#ff9ba4;border-color:#803b49;background:#371923}.success{color:#7be0b8;border-color:#286c58;background:#102d27}.muted{color:var(--muted);font-size:.84rem;line-height:1.8}.tiny{font-size:.72rem;color:var(--muted)}.hide{display:none!important}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{max-width:470px;width:100%;padding:34px;border:1px solid #d8b36b66;border-radius:25px;background:linear-gradient(145deg,#142033f5,#080d15f7);box-shadow:var(--shadow);text-align:center}.crest{height:78px;width:78px;border:1px solid var(--gold);border-radius:23px;display:grid;place-items:center;margin:0 auto 18px;background:linear-gradient(145deg,#48381e,#17150f);font-size:35px;color:var(--gold)}.login h1{margin:0;font-size:1.55rem}.login p{color:var(--muted);line-height:1.8}.field{margin:12px 0;text-align:right}.field label{display:block;color:#c8b17f;font-size:.8rem;margin:0 0 6px}.login .btn{width:100%;margin-top:8px}.demo-note{margin-top:18px;padding:12px;background:#d8b36b0c;border:1px dashed #d8b36b55;border-radius:12px;text-align:right}.shell{min-height:100vh}.topbar{height:76px;position:sticky;top:0;z-index:20;background:#080d15ed;backdrop-filter:blur(18px);border-bottom:1px solid #d8b36b35;display:flex;align-items:center;justify-content:space-between;padding:0 25px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#4a391d,#17130d);border:1px solid var(--gold);color:var(--gold);font-size:22px}.brand strong{letter-spacing:.04em}.brand small{display:block;color:var(--muted);font:600 .7rem Rajdhani,sans-serif;letter-spacing:.13em}.userbar{display:flex;align-items:center;gap:10px}.avatar{width:39px;height:39px;border-radius:12px;background:#27364b;border:1px solid #52637b;display:grid;place-items:center;font-weight:800}.user-meta b{display:block;font-size:.85rem}.user-meta small{color:var(--muted)}.layout{max-width:1600px;margin:auto;display:grid;grid-template-columns:255px minmax(0,1fr);gap:20px;padding:20px}.sidebar{align-self:start;position:sticky;top:95px;background:linear-gradient(180deg,#101b2a,#0b121d);border:1px solid var(--line);border-radius:18px;padding:13px;max-height:calc(100vh - 115px);overflow:auto}.nav-label{font-size:.68rem;color:#927d55;padding:13px 10px 7px;font-weight:700;letter-spacing:.08em}.navbtn{width:100%;text-align:right;border:1px solid transparent;border-radius:10px;padding:10px 11px;background:transparent;color:#aeb9c9;display:flex;align-items:center;gap:10px;margin:2px 0;font-size:.84rem}.navbtn:hover{background:#ffffff08;color:#fff}.navbtn.active{background:linear-gradient(100deg,#d8b36b24,#d8b36b08);border-color:#d8b36b55;color:#f1d69b}.navicon{width:24px;text-align:center;font-size:1rem}.main{min-width:0}.welcome{border:1px solid #d8b36b45;border-radius:19px;padding:22px 24px;background:linear-gradient(110deg,#19283b,#101a28 62%,#302619);position:relative;overflow:hidden;margin-bottom:17px}.welcome:after{content:'LT';position:absolute;left:25px;top:-30px;font:700 155px Rajdhani;color:#fff08;opacity:.09}.welcome h1{margin:0 0 5px;font-size:1.35rem}.welcome p{margin:0;color:#aeb9c9;font-size:.85rem}.eyebrow{color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.12em;margin-bottom:7px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.card,.panel{background:linear-gradient(145deg,#111d2c,#0b121d);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 10px 30px #0002}.stat{min-height:112px;position:relative;overflow:hidden}.stat:after{content:'';position:absolute;width:75px;height:75px;border-radius:50%;background:#d8b36b0b;left:-15px;bottom:-24px}.stat label{color:var(--muted);font-size:.78rem}.stat strong{display:block;font:700 2rem Rajdhani,sans-serif;color:var(--gold);margin-top:7px}.stat .delta{font-size:.7rem;color:var(--green)}.section-title{font-size:1rem;margin:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel-head h2{font-size:1rem;margin:0}.panel-head h2:before{content:'';display:inline-block;width:3px;height:18px;background:var(--gold);border-radius:5px;margin-left:9px;vertical-align:-4px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:13px}.stack{display:grid;gap:9px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #26364b;background:#0a121d;border-radius:12px}.listrow b{font-size:.85rem}.listrow small{display:block;color:var(--muted);font-size:.74rem;margin-top:3px}.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:50px;border:1px solid #d8b36b44;background:#d8b36b12;color:#e5c988;font-size:.7rem;white-space:nowrap}.pill.green{border-color:#3acb9855;background:#3acb9814;color:#78e0b7}.pill.red{border-color:#f0717e55;background:#f0717e14;color:#ff9da6}.pill.blue{border-color:#73a9e855;background:#73a9e814;color:#9bc6fa}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar>*{width:auto}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formgrid .wide{grid-column:1/-1}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:600px;font-size:.8rem}th,td{text-align:right;padding:12px;border-bottom:1px solid #26364b}th{color:#d7c18f;background:#172438;font-weight:700}td{color:#dce3ed}tr:last-child td{border-bottom:0}.sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.sector-card{padding:18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#142338,#0b121d);cursor:pointer;transition:.2s}.sector-card:hover{border-color:var(--gold);transform:translateY(-3px)}.sector-symbol{font-size:1.7rem;margin-bottom:12px}.sector-card h3{margin:0 0 5px;font-size:1rem}.sector-card p{margin:0;color:var(--muted);font-size:.77rem;line-height:1.7}.sector-card .pill{margin-top:13px}.subnav{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.subnav button{border:1px solid var(--line);background:#0a121d;color:#aeb9c9;padding:8px 12px;border-radius:9px;font-size:.78rem}.subnav button.active{background:#d8b36b1c;border-color:#d8b36b66;color:#f0d79f}.noticebox{padding:12px;border-radius:12px;background:#d8b36b0c;border:1px solid #d8b36b3a;color:#d9c18d;font-size:.8rem;line-height:1.8}.progress{height:7px;background:#263449;border-radius:20px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#a77a38,#ebd092);border-radius:20px}.empty{text-align:center;color:var(--muted);padding:25px}.footer{text-align:center;color:#66758a;font-size:.7rem;padding:18px}.modal{position:fixed;inset:0;z-index:50;background:#02050bd9;display:grid;place-items:center;padding:15px}.modalbox{width:min(600px,100%);max-height:90vh;overflow:auto;background:#101b2a;border:1px solid #d8b36b66;border-radius:18px;padding:20px;box-shadow:var(--shadow)}.modalbox h3{margin:0 0 14px}.toast{position:fixed;bottom:20px;left:20px;z-index:80;background:#17283b;border:1px solid #d8b36b77;border-radius:12px;padding:12px 17px;box-shadow:var(--shadow);display:none}.smallbtn{padding:6px 9px;font-size:.72rem}.disclaimer{font-size:.72rem;color:#c9a86b;margin-top:12px;line-height:1.8}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sector-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:220px minmax(0,1fr)}}@media(max-width:760px){.topbar{padding:0 12px;height:68px}.brand small{display:none}.user-meta{display:none}.layout{display:block;padding:12px}.sidebar{position:static;max-height:none;display:flex;overflow:auto;gap:4px;margin-bottom:12px;padding:7px}.nav-label{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px}.navicon{display:none}.welcome{padding:18px}.grid{gap:8px}.card{padding:13px}.two{grid-template-columns:1fr}.sector-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.panel{padding:13px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:1.6rem}}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
+<section id="login" class="login">
+  <div class="login-card">
+    <div class="crest">♜</div>
+    <div class="eyebrow">LORD TOWN • POLICE DEPARTMENT</div>
+    <h1>بوابة القيادة والعمليات</h1>
+    <p>منظومة الشرطة الرقمية<br>إدارة القطاعات • شؤون الأفراد • العمليات</p>
+    <div class="field">
+      <label>Discord ID أو اسم المستخدم</label>
+      <input id="loginName" placeholder="أدخل معرف الديسكورد أو الاسم" value="raed">
+    </div>
+    <div class="field">
+      <label>رمز الوصول (إن وجد)</label>
+      <input id="loginPass" type="password" placeholder="••••••">
+    </div>
+    <button class="btn" onclick="signIn()">دخول إلى المنظومة ←</button>
+    <div class="demo-note">
+      <b>ربط الديسكورد والقطاعات</b>
+      <div class="tiny">يتم التحقق من الرتب والقطاع والصلاحيات عبر البوت وقاعدة البيانات مع إمكانية المعاينة المحلية عند عدم توفر الخادم.</div>
+    </div>
+  </div>
+</section>
+
+<div id="shell" class="shell hide">
+  <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">ق</div>
+      <div class="brand-mark">♜</div>
       <div>
-        <div style="font-weight:700;font-size:15px">بوابة القيادة</div>
-        <div class="tiny">إدارة القطاعات والعمليات</div>
+        <strong>لورد تاون | الشرطة</strong>
+        <small>POLICE COMMAND & OPERATIONS</small>
       </div>
     </div>
-    <div id="menu"></div>
-  </aside>
-
-  <main class="main">
-    <div class="topbar">
-      <div>
-        <h1 id="welcomeTitle">الرئيسية</h1>
-        <p id="welcomeDesc">لوحة العمليات والقيادة المتصلة بسيرفر الديسكورد</p>
+    <div class="userbar">
+      <div class="avatar" id="avatar">ر</div>
+      <div class="user-meta">
+        <b id="userName">رائد</b>
+        <small id="userRole">القيادة العليا</small>
       </div>
-      <div class="userchip" id="topUserBar">
-        <span>غير مسجل دخول</span>
-        <button class="btn smallbtn" onclick="openShell(true)">تسجيل الدخول</button>
-      </div>
+      <button class="ghost smallbtn" onclick="syncDiscordRoles()">مزامنة</button>
+      <button class="ghost" onclick="signOut()">خروج</button>
     </div>
-    <div id="view"></div>
-  </main>
-</div>
-
-<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="modalTitle">نافذة</h3>
-      <button class="ghost smallbtn" onclick="closeModal()">✕</button>
-    </div>
-    <div id="modalBody"></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <section class="welcome">
+        <div class="eyebrow">COMMAND CENTER / 2026</div>
+        <h1 id="welcomeTitle">مرحباً بك في مركز القيادة</h1>
+        <p id="welcomeDesc">منصة موحدة لإدارة القطاعات والأفراد والعمليات الأمنية.</p>
+      </section>
+      <div id="view"></div>
+      <div class="footer">LORD TOWN POLICE • نظام القيادة والعمليات الشرطية</div>
+    </main>
   </div>
 </div>
 
-<div class="toast" id="toastBox"></div>
+<div id="modal" class="modal hide" onclick="if(event.target===this)closeModal()"><div class="modalbox" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
 const BOT_API_URL = window.BOT_API_URL || '';
-let sessionToken = localStorage.getItem('portal_session_token') || '';
-let current = null;
-let active = 'dashboard';
-let currentSector = 'doryat';
-let sectorTab = 'overview';
-let unlockedSectors = new Set();
-let sectorCodes = { doryat: '', investigations: '', special: '' };
-
-let personSearchQuery = '';
-let personFilterSector = 'all';
-let arrestSearchQuery = '';
-let arrestFilterStatus = 'all';
-let logSearchQuery = '';
-let logFilterCat = 'all';
-
-let people = [];
-let data = {
-  records: { doryat: [], investigations: [], special: [] },
-  arrests: [],
-  leaves: [],
-  notices: [],
-  transactions: [],
-  academy: [],
-  audit: [],
-  logs: []
-};
-
+const ranks = ['جندي','جندي أول','عريف','وكيل رقيب','رقيب','رقيب أول','رئيس رقباء','ملازم','ملازم أول','نقيب','رائد','مقدم','عقيد','عميد','لواء','فريق','فريق أول'];
 const sectorData = {
   doryat: {
-    name: 'الدوريات الأمنية',
-    icon: '🚓',
-    desc: 'إدارة البلاغات، الفرق الميدانية، والمخالفات',
-    tabs: [
-      ['overview', 'نظرة عامة'],
-      ['reports', 'البلاغات والمحاضر'],
-      ['units', 'الوحدات الميدانية'],
-      ['members', 'أفراد القطاع']
-    ]
+    name: 'الدوريات الأمنية', icon: '🚓', desc: 'الاستجابة الميدانية والبلاغات وتنظيم الوحدات', color: 'gold',
+    tabs: [['overview','نظرة عامة'],['dispatch','البلاغات والتوزيع'],['patrols','الوحدات الميدانية'],['violations','المحاضر والمخالفات'],['vehicles','المركبات'],['members','أفراد القطاع'],['leadership','إدارة القطاع']]
   },
   investigations: {
-    name: 'البحث والتحري',
-    icon: '🕵️',
-    desc: 'ملفات القضايا، التحقيقات، والأدلة',
-    tabs: [
-      ['overview', 'نظرة عامة'],
-      ['cases', 'ملفات القضايا'],
-      ['evidence', 'الأدلة والإفادات'],
-      ['members', 'المحققون']
-    ]
+    name: 'البحث والتحري', icon: '🔎', desc: 'إدارة القضايا والتحقيقات والأدلة بسرية', color: 'gold',
+    tabs: [['overview','نظرة عامة'],['cases','ملفات القضايا'],['suspects','الأشخاص محل البحث'],['evidence','الأدلة والمرفقات'],['interviews','الإفادات والاستجواب'],['members','المحققون'],['leadership','إدارة القطاع']]
   },
   special: {
-    name: 'العمليات الخاصة',
-    icon: '⚡',
-    desc: 'المهام الحرجة، التدريب، والتدخل السريع',
-    tabs: [
-      ['overview', 'نظرة عامة'],
-      ['ops', 'المهام الخاصة'],
-      ['readiness', 'الجاهزية والتدريب'],
-      ['members', 'أفراد القطاع']
-    ]
+    name: 'العمليات الخاصة', icon: '⚡', desc: 'إدارة الفرق والمهام والتأهيل والجاهزية', color: 'gold',
+    tabs: [['overview','نظرة عامة'],['missions','المهام الخاصة'],['teams','الفرق والوحدات'],['training','التدريب والجاهزية'],['equipment','التجهيزات والتصاريح'],['members','أفراد القطاع'],['leadership','إدارة القطاع']]
   }
 };
 
-const titles = {
-  dashboard: 'الرئيسية',
-  command: 'القيادة العليا',
-  personnel: 'الملف العسكري الموحد',
-  transactions: 'المعاملات والطلبات',
-  circulars: 'التعاميم والقرارات العليا',
-  arrests: 'أوامر القبض والمطلوبين',
-  leaves: 'الإجازات والتنقلات',
-  academy: 'أكاديمية الشرطة والتأهيل',
-  logs: 'السجل الحي للعمليات',
-  audit: 'الرقابة والتدقيق'
+let people = [
+  {id:1,name:'رائد بن هادي',rank:'فريق أول',sector:'doryat',role:'commander',access:'head',duty:true,points:90,score:96,joined:'2026/01/10',logs:['اعتماد خطة الدوريات','قيادة مناوبة ميدانية']},
+  {id:2,name:'طارق الحربي',rank:'عقيد',sector:'investigations',role:'commander',access:'lead',duty:true,points:65,score:92,joined:'2026/02/14',logs:['إدارة ملف تحقيق']},
+  {id:3,name:'سلطان القحطاني',rank:'مقدم',sector:'special',role:'commander',access:'lead',duty:false,points:55,score:88,joined:'2026/03/01',logs:['تجهيز فريق العمليات']},
+  {id:4,name:'أسامة العتيبي',rank:'رقيب',sector:'doryat',role:'member',access:'member',duty:false,points:30,score:80,joined:'2026/04/02',logs:['مباشرة بلاغ ميداني']},
+  {id:5,name:'محمد الدوسري',rank:'ملازم',sector:'doryat',role:'deputy',access:'lead',duty:true,points:48,score:90,joined:'2026/02/20',logs:['إدارة توزيع الدوريات']},
+  {id:6,name:'فهد المطيري',rank:'نقيب',sector:'investigations',role:'member',access:'member',duty:true,points:44,score:87,joined:'2026/04/10',logs:['تحديث ملف قضية']},
+  {id:7,name:'خالد الشمري',rank:'رائد',sector:'special',role:'deputy',access:'lead',duty:true,points:70,score:94,joined:'2026/01/22',logs:['إشراف على تدريب']}
+];
+
+let data = {
+  records: {
+    doryat: [{title:'بلاغ متابعة مركبة', meta:'الوحدة 02 • القطاع الشمالي', status:'قيد المتابعة'}],
+    investigations: [{title:'ملف قضية LT-501', meta:'المحقق: طارق الحربي', status:'قيد التحقيق'}],
+    special: [{title:'مهمة تأمين خاصة', meta:'الفريق ألفا', status:'جاهزية'}]
+  },
+  notices: [{title:'تعميم الانضباط الميداني', body:'الالتزام بتحديث حالة المهام وتوثيق الإجراءات.', date:'اليوم', sector:'all'}],
+  transactions: [{type:'طلب ترقية', person:'أسامة العتيبي', sector:'doryat', status:'بانتظار الاعتماد'}],
+  academy: [{name:'أساسيات الإجراءات الشرطية', type:'دورة', status:'متاحة'}],
+  audit: [],
+  logs: [],
+  cases: [],
+  alerts: []
 };
+
+let sessionToken = localStorage.getItem('lt_portal_token') || '';
+let current = null, active = 'dashboard', sectorTab = 'overview', currentSector = 'doryat';
+let unlockedSectors = new Set();
+let sectorCodes = { doryat: '', investigations: '', special: '' };
+let personSearch = '', personSectorFilter = 'all';
+
+const menu = [
+  ['الرئيسية','dashboard','⌂'],
+  ['لوحة القيادة العليا','command','♛'],
+  ['إدارة القطاعات','sectors','▦'],
+  ['الملف العسكري الموحد','personnel','◉'],
+  ['مركز العمليات المباشر','operations','⌁'],
+  ['المعاملات والاعتمادات','transactions','▤'],
+  ['أكاديمية الشرطة','academy','✦'],
+  ['الرقابة والتفتيش','audit','◎'],
+  ['التعاميم والقرارات','circulars','▣'],
+  ['الإشعارات الفورية','notifications','◌']
+];
 
 function authHeaders() {
   const h = { 'Content-Type': 'application/json' };
   if (sessionToken) h['Authorization'] = 'Bearer ' + sessionToken;
   return h;
-}
-
-function hasValidAccess() {
-  return Boolean(current && sessionToken);
-}
-
-function toast(msg) {
-  const el = document.getElementById('toastBox');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
-}
-
-function showModal(title, html) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = html;
-  document.getElementById('modalBackdrop').classList.add('open');
-}
-
-function closeModal() {
-  document.getElementById('modalBackdrop').classList.remove('open');
-}
-
-function roleName(r) {
-  return ({
-    commander: 'قائد القطاع / قيادة',
-    deputy: 'نائب رئيس القطاع',
-    officer: 'ضابط',
-    manager: 'مسؤول قيادة',
-    member: 'فرد'
-  })[r] || r || 'فرد';
 }
 
 function isHighCommand() {
@@ -315,148 +147,115 @@ function isHighCommand() {
   );
 }
 
-function canManageSector(sectorKey) {
-  if (!current || !sectorKey) return false;
+function canManageSector(sec) {
+  if (!current || !sec) return false;
   if (isHighCommand()) return true;
-  if (current.role === 'commander' && current.sector === sectorKey) return true;
-  if (current.role === 'deputy' && current.sector === sectorKey) return true;
+  if (current.role === 'commander' && current.sector === sec) return true;
+  if (current.role === 'deputy' && current.sector === sec) return true;
   return false;
 }
 
-function stats(items) {
-  return `<div class="stats">${items.map(([k, v]) => `<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+function roleName(r) {
+  return ({ commander: 'رئيس قطاع', deputy: 'نائب رئيس القطاع', officer: 'ضابط', manager: 'مسؤول قيادة', member: 'فرد' })[r] || r || 'فرد';
 }
 
-function head(title, sub, rightHtml = '') {
-  return `<div class="headrow"><div><h2>${title}</h2><small>${sub}</small></div><div>${rightHtml}</div></div>`;
+function applyUserHeader() {
+  if (!current) return;
+  document.getElementById('userName').textContent = current.name;
+  document.getElementById('userRole').textContent = `${current.rank || 'جندي'} • ${isHighCommand() ? 'القيادة العليا' : roleName(current.role) + ' • ' + (sectorData[current.sector]?.name || '')}`;
+  document.getElementById('avatar').textContent = (current.name || 'ر')[0];
 }
 
-function updateTopUserBar() {
-  const bar = document.getElementById('topUserBar');
-  if (!hasValidAccess()) {
-    bar.innerHTML = `<span>غير مسجل دخول</span><button class="btn smallbtn" onclick="openShell(true)">دخول ديسكورد</button>`;
-    return;
-  }
-  bar.innerHTML = `
-    <span><b>${current.rank || 'جندي'}</b> / ${current.name} <span class="pill blue">${roleName(current.role)}</span></span>
-    <button class="ghost smallbtn" onclick="syncDiscordRoles()">مزامنة الرتب</button>
-    <button class="ghost danger smallbtn" onclick="logoutPortal()">خروج</button>
-  `;
-}
+async function signIn() {
+  const n = document.getElementById('loginName').value.trim();
+  const secret = document.getElementById('loginPass').value.trim();
+  if (!n) { toast('أدخل اسم المستخدم أو معرف الديسكورد'); return; }
 
-function openShell(showLogin = false) {
-  if (!showLogin && hasValidAccess()) return;
-  showModal(
-    'تسجيل الدخول عبر الديسكورد',
-    `<form onsubmit="submitDiscordLogin(event)">
-      <div class="noticebox" style="margin-bottom:12px">
-        أدخل معرف الديسكورد (Discord ID) أو اسم المستخدم للمطابقة مع السيرفر وتحديد رتبتك وقطاعك.
-      </div>
-      <div class="field">
-        <label>Discord ID أو اسم المستخدم</label>
-        <input id="loginIdentifier" required placeholder="مثال: 123456789012345678">
-      </div>
-      <div class="field">
-        <label>رمز الوصول (اختياري إن لم يكن مفعلاً)</label>
-        <input id="loginSecret" type="password" placeholder="رمز الوصول">
-      </div>
-      <button class="btn">دخول إلى البوابة</button>
-    </form>`
-  );
-}
-
-async function submitDiscordLogin(e) {
-  e.preventDefault();
-  const identifier = document.getElementById('loginIdentifier').value.trim();
-  const secret = document.getElementById('loginSecret').value.trim();
   try {
     const res = await fetch(`${BOT_API_URL}/api/portal/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identifier, secret })
+      body: JSON.stringify({ identifier: n, secret })
     });
-    const json = await res.json();
-    if (!json || !json.ok) {
-      toast(json?.error || 'تعذر تسجيل الدخول');
-      return;
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.ok && json.user) {
+        sessionToken = json.token || '';
+        current = json.user;
+        if (sessionToken) localStorage.setItem('lt_portal_token', sessionToken);
+        unlockedSectors.clear();
+        enterShell();
+        await fetchPortalState();
+        go('dashboard');
+        toast(`مرحباً ${current.rank} / ${current.name}`);
+        return;
+      }
     }
-    sessionToken = json.token || sessionToken;
-    current = json.user;
-    if (sessionToken) localStorage.setItem('portal_session_token', sessionToken);
-    unlockedSectors.clear();
-    closeModal();
-    updateTopUserBar();
-    renderMenu();
-    await fetchPortalState();
-    go('dashboard');
-    toast(`مرحباً ${current.rank} / ${current.name}`);
-  } catch (err) {
-    toast('تعذر الاتصال بالخادم');
-  }
+  } catch (_) {}
+
+  current = people.find(p => p.name.includes(n) || n.toLowerCase() === 'raed') || people[0];
+  enterShell();
+  go('dashboard');
+  toast('تم الدخول في وضع المعاينة المحلية');
+}
+
+function enterShell() {
+  document.getElementById('login').classList.add('hide');
+  document.getElementById('shell').classList.remove('hide');
+  applyUserHeader();
+  renderMenu();
+}
+
+function signOut() {
+  current = null;
+  sessionToken = '';
+  unlockedSectors.clear();
+  localStorage.removeItem('lt_portal_token');
+  document.getElementById('shell').classList.add('hide');
+  document.getElementById('login').classList.remove('hide');
 }
 
 async function syncDiscordRoles() {
-  if (!hasValidAccess()) return;
+  if (!sessionToken) { toast('المزامنة الحية متاحة عند الاتصال بالخادم'); return; }
   try {
     const res = await fetch(`${BOT_API_URL}/api/portal/auth/me`, { headers: authHeaders() });
     const json = await res.json();
     if (json && json.ok && json.user) {
       current = json.user;
-      updateTopUserBar();
-      renderMenu();
+      applyUserHeader();
       await fetchPortalState();
       go(active);
-      toast('تمت مزامنة الرتب والقطاع من الديسكورد');
+      toast('تمت مزامنة الرتبة والقطاع من الديسكورد');
     }
-  } catch (err) {
-    toast('تعذر المزامنة حالياً');
-  }
-}
-
-function logoutPortal() {
-  sessionToken = '';
-  current = null;
-  unlockedSectors.clear();
-  localStorage.removeItem('portal_session_token');
-  updateTopUserBar();
-  renderMenu();
-  go('dashboard');
-  toast('تم تسجيل الخروج');
+  } catch (_) { toast('تعذر المزامنة حالياً'); }
 }
 
 async function fetchPortalState() {
-  if (!hasValidAccess()) return;
+  if (!sessionToken) return;
   try {
     const res = await fetch(`${BOT_API_URL}/api/portal/state`, { headers: authHeaders() });
     const json = await res.json();
     if (!json || !json.ok) return;
-    if (json.user) current = json.user;
-    if (Array.isArray(json.people)) people = json.people;
+    if (json.user) { current = json.user; applyUserHeader(); }
+    if (Array.isArray(json.people) && json.people.length) people = json.people;
     if (json.sectorCodes) sectorCodes = json.sectorCodes;
-    data.records = json.records || { doryat: [], investigations: [], special: [] };
-    data.arrests = Array.isArray(json.arrests) ? json.arrests : [];
-    data.leaves = Array.isArray(json.leaves) ? json.leaves : [];
-    data.notices = Array.isArray(json.notices) ? json.notices : [];
-    data.transactions = Array.isArray(json.transactions) ? json.transactions : [];
-    data.academy = Array.isArray(json.academy) ? json.academy : [];
-    data.audit = Array.isArray(json.audit) ? json.audit : [];
-    data.logs = Array.isArray(json.logs) ? json.logs : [];
-    updateTopUserBar();
-  } catch (err) {
-    console.error(err);
-  }
+    data.records = json.records || data.records;
+    data.notices = Array.isArray(json.notices) ? json.notices : data.notices;
+    data.transactions = Array.isArray(json.transactions) ? json.transactions : data.transactions;
+    data.academy = Array.isArray(json.academy) ? json.academy : data.academy;
+    data.audit = Array.isArray(json.audit) ? json.audit : data.audit;
+    data.logs = Array.isArray(json.logs) ? json.logs : data.logs;
+  } catch (_) {}
 }
 
 async function savePortalState(extra = {}) {
-  if (!hasValidAccess()) return;
+  if (!sessionToken) return;
   try {
     const res = await fetch(`${BOT_API_URL}/api/portal/state/save`, {
       method: 'POST',
       headers: authHeaders(),
       body: JSON.stringify({
         records: data.records,
-        arrests: data.arrests,
-        leaves: data.leaves,
         notices: data.notices,
         transactions: data.transactions,
         academy: data.academy,
@@ -464,801 +263,427 @@ async function savePortalState(extra = {}) {
       })
     });
     const json = await res.json();
-    if (!json || !json.ok) {
-      toast(json?.error || 'تعذر حفظ التغييرات');
-      return false;
+    if (json && json.ok) {
+      if (Array.isArray(json.audit)) data.audit = json.audit;
+      if (Array.isArray(json.logs)) data.logs = json.logs;
     }
-    if (Array.isArray(json.audit)) data.audit = json.audit;
-    if (Array.isArray(json.logs)) data.logs = json.logs;
-    return true;
-  } catch (err) {
-    toast('تعذر الاتصال بالخادم أثناء الحفظ');
-    return false;
-  }
+  } catch (_) {}
 }
 
 function renderMenu() {
-  const m = document.getElementById('menu');
-  const mainMenu = [
-    ['الرئيسية', 'dashboard', '⌂'],
-    ['القيادة العليا', 'command', '★'],
-    ['الملف العسكري الموحد', 'personnel', '🪪'],
-    ['المعاملات والطلبات', 'transactions', '📄'],
-    ['التعاميم والقرارات العليا', 'circulars', '📢'],
-    ['أوامر القبض والمطلوبين', 'arrests', '⚔'],
-    ['الإجازات والتنقلات', 'leaves', '◷'],
-    ['أكاديمية الشرطة والتأهيل', 'academy', '🎓'],
-    ['السجل الحي للعمليات', 'logs', '▤'],
-    ['الرقابة والتدقيق', 'audit', '🛡']
-  ];
-  const secMenu = Object.entries(sectorData).map(([k, s]) => [s.icon + ' ' + s.name, 'sector:' + k, '']);
-
-  m.innerHTML =
-    mainMenu
-      .map(([label, id, ic]) => `<button class="nav-btn ${active === id ? 'active' : ''}" onclick="go('${id}')"><span>${ic}</span><span>${label}</span></button>`)
-      .join('') +
-    `<div class="tiny" style="padding:10px 12px 4px">القطاعات</div>` +
-    secMenu
-      .map(([label, id]) => `<button class="nav-btn ${active === id ? 'active' : ''}" onclick="openSector('${id.split(':')[1]}')"><span>${label}</span></button>`)
-      .join('');
+  document.getElementById('sidebar').innerHTML =
+    '<div class="nav-label">القائمة الرئيسية</div>' +
+    menu.slice(0,3).map(m => navItem(m)).join('') +
+    '<div class="nav-label">الأنظمة المركزية</div>' +
+    menu.slice(3).map(m => navItem(m)).join('') +
+    '<div class="nav-label">قطاعات الشرطة</div>' +
+    Object.entries(sectorData).map(([k,s]) => `<button class="navbtn ${active==='sector:'+k?'active':''}" onclick="openSector('${k}')"><span class="navicon">${s.icon}</span>${s.name}</button>`).join('') +
+    '<div class="disclaimer">لورد تاون • التحقق من الرتب والقطاعات عبر البوت وقاعدة البيانات.</div>';
 }
 
-function openSector(k) {
-  if (!hasValidAccess()) {
-    openShell(true);
-    return;
-  }
-  const highCmd = isHighCommand();
-  if (!highCmd && current.sector && current.sector !== k) {
-    toast(`هذا التبويب مخصص لقطاع ${sectorData[k]?.name} والقيادة العليا فقط.`);
-    return;
-  }
-  if (unlockedSectors.has(k)) {
-    enterUnlockedSector(k);
-    return;
-  }
-  showModal(
-    `رمز دخول تبويب • ${sectorData[k]?.name || k}`,
-    `<form onsubmit="submitSectorTabCode(event,'${k}')">
-      <div class="noticebox" style="margin-bottom:12px">
-        أدخل رمز التبويب ليتحقق البوت من رتبتك العسكرية ورتبة القطاع في سيرفر الديسكورد.
-      </div>
-      <div class="field">
-        <label>رمز دخول التبويب</label>
-        <input id="sectorTabCodeInput" type="password" placeholder="أدخل رمز التبويب" required>
-      </div>
-      <button class="btn">تحقق وفتح التبويب</button>
-    </form>`
-  );
-}
-
-async function submitSectorTabCode(e, k) {
-  e.preventDefault();
-  const codeVal = document.getElementById('sectorTabCodeInput').value.trim();
-  try {
-    const res = await fetch(`${BOT_API_URL}/api/portal/sector/verify-entry`, {
-      method: 'POST',
-      headers: authHeaders(),
-      body: JSON.stringify({ sectorKey: k, tabCode: codeVal })
-    });
-    const json = await res.json();
-    if (!json || !json.ok) {
-      toast(json?.error || 'تعذر فتح التبويب');
-      return;
-    }
-    if (json.user) current = json.user;
-    unlockedSectors.add(k);
-    closeModal();
-    enterUnlockedSector(k, json.permissionLevel);
-    toast(`تم التحقق (${json.permissionLevel || ''}) • رتبتك: ${current.rank}`);
-  } catch (err) {
-    toast('تعذر الاتصال بالبوت للتحقق من التبويب');
-  }
-}
-
-function enterUnlockedSector(k, permLabel = '') {
-  currentSector = k;
-  sectorTab = 'overview';
-  active = 'sector:' + k;
-  renderMenu();
-  updateTopUserBar();
-  document.getElementById('welcomeTitle').textContent = sectorData[k].name;
-  document.getElementById('welcomeDesc').textContent =
-    `${sectorData[k].desc} • الرتبة: ${current?.rank || 'جندي'}${permLabel ? ` • الصفة: ${permLabel}` : ''}`;
-  sectorPage(document.getElementById('view'));
+function navItem(m) {
+  return `<button class="navbtn ${active===m[1]?'active':''}" onclick="go('${m[1]}')"><span class="navicon">${m[2]}</span>${m[0]}</button>`;
 }
 
 function go(id) {
   active = id;
   renderMenu();
-  document.getElementById('welcomeTitle').textContent = titles[id] || 'البوابة';
-  const v = document.getElementById('view');
-  const routes = {
-    dashboard: dashboardPage,
-    command: commandPage,
-    personnel: personnelPage,
-    transactions: transactionsPage,
-    circulars: circularsPage,
-    arrests: arrestsPage,
-    leaves: leavesPage,
-    academy: academyPage,
-    logs: logsPage,
-    audit: auditPage
+  const titles = {
+    dashboard:'مرحباً بك في مركز القيادة',
+    command:'لوحة القيادة العليا',
+    sectors:'إدارة قطاعات الشرطة',
+    personnel:'الملف العسكري الموحد',
+    operations:'مركز العمليات المباشر',
+    transactions:'المعاملات والاعتمادات',
+    academy:'أكاديمية الشرطة',
+    audit:'الرقابة والتفتيش',
+    circulars:'التعاميم والقرارات العليا',
+    notifications:'مركز الإشعارات'
   };
-  (routes[id] || dashboardPage)(v);
+  document.getElementById('welcomeTitle').textContent = titles[id] || 'بوابة الشرطة';
+  document.getElementById('welcomeDesc').textContent = 'لورد تاون • منظومة القيادة والإدارة الأمنية';
+  const v = document.getElementById('view');
+  ({dashboard,command:commandPage,sectors:sectorsPage,personnel:personnelPage,operations:operationsPage,transactions:transactionsPage,academy:academyPage,audit:auditPage,circulars:circularsPage,notifications:notificationsPage}[id]||dashboard)(v);
 }
 
-function dashboardPage(v) {
-  const totalRecs = Object.values(data.records).reduce((acc, arr) => acc + (arr?.length || 0), 0);
+function stats(arr) {
+  return `<div class="grid">${arr.map(x => `<div class="card stat"><label>${x[0]}</label><strong>${x[1]}</strong><span class="delta">${x[2]||'ضمن المنظومة'}</span></div>`).join('')}</div>`;
+}
+
+function head(title, sub='', action='') {
+  return `<div class="panel-head"><div><h2>${title}</h2>${sub?`<div class="muted">${sub}</div>`:''}</div>${action}</div>`;
+}
+
+function dashboard(v) {
   v.innerHTML =
     stats([
-      ['إجمالي الأفراد', people.length],
-      ['سجلات القطاعات', totalRecs],
-      ['أوامر القبض النشطة', data.arrests.filter((a) => a.status === 'مطلوب').length],
-      ['المعاملات المعلقة', data.transactions.filter((t) => t.status === 'قيد المراجعة').length]
+      ['إجمالي العسكريين', people.length],
+      ['على رأس العمل', people.filter(p => p.duty).length],
+      ['المعاملات المعلقة', data.transactions.filter(x => x.status.includes('انتظار') || x.status.includes('مراجعة')).length],
+      ['القطاعات النشطة', '03']
     ]) +
-    `<div class="panel">
-      ${head('أحدث المعاملات', 'متابعة سريعة للطلبات المقدمة', '<button class="ghost smallbtn" onclick="go(\'transactions\')">عرض الكل</button>')}
-      ${transactionRows()}
-    </div>`;
+    `<div class="two">
+      <div class="panel">${head('حالة القطاعات','ملخص الجاهزية والأفراد')}<div class="stack">${Object.entries(sectorData).map(([k,s]) => `<div class="listrow"><div><b>${s.icon} ${s.name}</b><small>${people.filter(p => p.sector===k).length} أفراد • ${people.filter(p => p.sector===k && p.duty).length} في الخدمة</small></div><button class="ghost smallbtn" onclick="openSector('${k}')">فتح القطاع</button></div>`).join('')}</div></div>
+      <div class="panel">${head('آخر التحديثات')}<div class="stack">${data.notices.slice(0,4).map(n => `<div class="listrow"><div><b>${n.title}</b><small>${n.body}</small></div><span class="pill">تعميم</span></div>`).join('')}</div></div>
+    </div>
+    <div class="panel" style="margin-top:13px">${head('المعاملات التي تحتاج إجراء','متابعة طلبات الأفراد')} ${transactionRows()}</div>`;
 }
 
 function commandPage(v) {
-  const codesBtn = isHighCommand()
-    ? `<button class="ghost" onclick="openSectorCodesModal()">🔐 تحديد رموز القطاعات</button>`
-    : '';
-  v.innerHTML = `<div class="panel">
-    ${head(
-      'القيادة العليا وإدارة القطاعات',
-      'إدارة الصلاحيات، رموز الدخول، والقرارات العامة',
-      `<div class="toolbar" style="margin:0">${codesBtn}<button class="btn" onclick="newCircular('all')">+ تعميم عام</button></div>`
-    )}
-    <div class="noticebox">
-      المرجع الأساسي للرتب والقطاعات هو سيرفر الديسكورد. يمكن للقيادة العليا تعيين رموز دخول مستقلة لكل تبويب قطاع وحذف التعاميم والمعاملات.
-    </div>
-  </div>`;
+  const avgScore = people.length ? Math.round(people.reduce((a,p) => a + (p.score || 0), 0) / people.length) : 0;
+  const codesBtn = isHighCommand() ? `<button class="ghost" onclick="openSectorCodesModal()">🔐 رموز القطاعات</button>` : '';
+  v.innerHTML =
+    stats([
+      ['القوة البشرية', people.length],
+      ['القادة', people.filter(p => p.role==='commander').length],
+      ['نواب القطاعات', people.filter(p => p.role==='deputy').length],
+      ['معدل التقييم', avgScore + '%']
+    ]) +
+    `<div class="panel">${head('التحكم المركزي','إدارة القادة والقطاعات والصلاحيات',`<div class="toolbar" style="margin:0">${codesBtn}<button class="btn" onclick="newPerson()">+ إضافة عسكري</button></div>`)}<div class="tablewrap"><table><thead><tr><th>العسكري</th><th>الرتبة</th><th>القطاع</th><th>المنصب</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>${people.map(p => `<tr><td>${p.name}</td><td>${p.rank}</td><td>${sectorData[p.sector]?.name || p.sector}</td><td>${roleName(p.role)}</td><td><span class="pill ${p.duty?'green':''}">${p.duty?'في الخدمة':'خارج الخدمة'}</span></td><td><button class="ghost smallbtn" onclick="editPerson(${p.id})">إدارة الملف</button></td></tr>`).join('')}</tbody></table></div></div>`;
 }
 
 function openSectorCodesModal() {
-  if (!hasValidAccess()) return;
-  if (!isHighCommand()) {
-    toast('هذه الميزة مخصصة للقيادة العليا / الأدمن فقط.');
-    return;
-  }
-  showModal(
-    'تحديد رموز دخول تبويبات القطاعات',
-    `<form onsubmit="saveSectorCodes(event)">
-      <div class="noticebox" style="margin-bottom:12px">
-        أي رمز تحدده هنا يُحفظ فوراً ويُطلب عند محاولة دخول تبويب القطاع.
-      </div>
-      <div class="field">
-        <label>رمز تبويب الدوريات الأمنية</label>
-        <input id="codeDoryat" type="text" value="${(sectorCodes.doryat || '').replace(/"/g, '&quot;')}" required>
-      </div>
-      <div class="field">
-        <label>رمز تبويب البحث والتحري</label>
-        <input id="codeInvestigations" type="text" value="${(sectorCodes.investigations || '').replace(/"/g, '&quot;')}" required>
-      </div>
-      <div class="field">
-        <label>رمز تبويب العمليات الخاصة</label>
-        <input id="codeSpecial" type="text" value="${(sectorCodes.special || '').replace(/"/g, '&quot;')}" required>
-      </div>
-      <button class="btn">حفظ واعتماد الرموز</button>
-    </form>`
-  );
+  if (!isHighCommand()) { toast('تحديد رموز القطاعات مقتصر على القيادة العليا'); return; }
+  showModal('تحديد رموز دخول تبويبات القطاعات', `
+    <form onsubmit="saveSectorCodes(event)">
+      <div class="noticebox" style="margin-bottom:12px">يُطلب هذا الرمز عند محاولة فتح تبويب القطاع.</div>
+      <div class="field"><label>رمز الدوريات الأمنية</label><input id="scDoryat" value="${(sectorCodes.doryat||'').replace(/"/g,'&quot;')}" required></div>
+      <div class="field"><label>رمز البحث والتحري</label><input id="scInv" value="${(sectorCodes.investigations||'').replace(/"/g,'&quot;')}" required></div>
+      <div class="field"><label>رمز العمليات الخاصة</label><input id="scSpec" value="${(sectorCodes.special||'').replace(/"/g,'&quot;')}" required></div>
+      <button class="btn">حفظ الرموز</button>
+    </form>
+  `);
 }
 
 async function saveSectorCodes(e) {
   e.preventDefault();
-  if (!hasValidAccess() || !isHighCommand()) return;
-  const payload = {
-    doryat: document.getElementById('codeDoryat').value.trim(),
-    investigations: document.getElementById('codeInvestigations').value.trim(),
-    special: document.getElementById('codeSpecial').value.trim()
+  const next = {
+    doryat: document.getElementById('scDoryat').value.trim(),
+    investigations: document.getElementById('scInv').value.trim(),
+    special: document.getElementById('scSpec').value.trim()
   };
+  if (sessionToken) {
+    try {
+      const res = await fetch(`${BOT_API_URL}/api/portal/sector-codes/set`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify(next)
+      });
+      const json = await res.json();
+      if (!json || !json.ok) { toast(json?.error || 'تعذر حفظ الرموز'); return; }
+      sectorCodes = json.sectorCodes || next;
+    } catch (_) { toast('تعذر الاتصال بالخادم'); return; }
+  } else {
+    sectorCodes = next;
+  }
+  unlockedSectors.clear();
+  closeModal();
+  toast('تم تحديث رموز القطاعات');
+}
+
+function sectorsPage(v) {
+  v.innerHTML = `${head('القطاعات الأمنية','كل قطاع له لوحة وأنظمة وإدارة مستقلة')}<div class="sector-grid">${Object.entries(sectorData).map(([k,s]) => `<div class="sector-card" onclick="openSector('${k}')"><div class="sector-symbol">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><span class="pill">${people.filter(p => p.sector===k).length} أفراد • فتح النظام ←</span></div>`).join('')}</div>`;
+}
+
+function openSector(k) {
+  if (!isHighCommand() && current?.sector && current.sector !== k) {
+    toast(`هذا التبويب مخصص لقطاع ${sectorData[k]?.name} والقيادة العليا فقط`);
+    return;
+  }
+  if (!sessionToken || unlockedSectors.has(k)) {
+    enterSectorView(k);
+    return;
+  }
+  showModal(`رمز دخول • ${sectorData[k]?.name}`, `
+    <form onsubmit="verifySectorCode(event,'${k}')">
+      <div class="field"><label>أدخل رمز دخول التبويب</label><input id="tabCodeField" type="password" required placeholder="رمز التبويب"></div>
+      <button class="btn">تحقق وفتح القطاع</button>
+    </form>
+  `);
+}
+
+async function verifySectorCode(e, k) {
+  e.preventDefault();
+  const tabCode = document.getElementById('tabCodeField').value.trim();
   try {
-    const res = await fetch(`${BOT_API_URL}/api/portal/sector-codes/set`, {
+    const res = await fetch(`${BOT_API_URL}/api/portal/sector/verify-entry`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ sectorKey: k, tabCode })
     });
     const json = await res.json();
-    if (!json || !json.ok) {
-      toast(json?.error || 'تعذر حفظ الرموز');
-      return;
-    }
-    sectorCodes = json.sectorCodes || payload;
-    unlockedSectors.clear();
+    if (!json || !json.ok) { toast(json?.error || 'رمز الدخول غير صحيح'); return; }
+    if (json.user) { current = json.user; applyUserHeader(); }
+    unlockedSectors.add(k);
     closeModal();
-    await fetchPortalState();
-    toast('تم تحديث رموز القطاعات وإعادة قفل التبويبات للتحقق بالرمز الجديد');
-  } catch (err) {
-    toast('تعذر الاتصال بالخادم');
-  }
+    enterSectorView(k, json.permissionLevel);
+    toast(`تم التحقق (${json.permissionLevel || ''})`);
+  } catch (_) { toast('تعذر التحقق من الخادم'); }
+}
+
+function enterSectorView(k, permLabel = '') {
+  currentSector = k;
+  sectorTab = 'overview';
+  active = 'sector:' + k;
+  renderMenu();
+  document.getElementById('welcomeTitle').textContent = sectorData[k].name;
+  document.getElementById('welcomeDesc').textContent = `${sectorData[k].desc}${permLabel ? ' • ' + permLabel : ''}`;
+  sectorPage(document.getElementById('view'));
 }
 
 function sectorPage(v) {
-  if (!hasValidAccess()) {
-    openShell(true);
-    return;
-  }
   const s = sectorData[currentSector];
-  const tabs = s.tabs;
   const allowed = canManageSector(currentSector);
-  const activeRecordsCount = (data.records[currentSector] || []).length;
-  const activeMembersCount = people.filter((p) => p.sector === currentSector).length;
-
-  v.innerHTML = `<div class="panel">
-    ${head(
-      s.icon + ' ' + s.name,
-      'لوحة القطاع المستقلة • متزامنة مع قاعدة البيانات',
-      `<span class="pill ${allowed ? 'green' : ''}">${allowed ? 'صلاحية تعديل وإدارة' : 'استعراض فقط'}</span>`
-    )}
-    <div class="listrow" style="margin-bottom:12px">
-      <div>
-        <b>ملخص الجاهزية والهوية</b>
-        <small>الرتبة العسكرية: ${current?.rank || 'جندي'} • الصفة: ${roleName(current?.role)} • أفراد القطاع: ${activeMembersCount} • السجلات النشطة: ${activeRecordsCount}</small>
-      </div>
-      <span class="pill ${allowed ? 'green' : 'blue'}">${allowed ? 'مخوّل بالتعديل' : 'عرض فقط'}</span>
-    </div>
-    <div class="subnav">
-      ${tabs.map((t) => `<button class="${sectorTab === t[0] ? 'active' : ''}" onclick="sectorTab='${t[0]}';sectorPage(document.getElementById('view'))">${t[1]}</button>`).join('')}
-    </div>
-    ${sectorContent(currentSector, sectorTab)}
-  </div>`;
+  v.innerHTML = `<div class="panel">${head(s.icon+' '+s.name,'لوحة القطاع المستقلة',`<span class="pill ${allowed?'green':''}">${allowed?'صلاحية إدارة':'استعراض'}</span>`)}<div class="subnav">${s.tabs.map(t => `<button class="${sectorTab===t[0]?'active':''}" onclick="sectorTab='${t[0]}';sectorPage(document.getElementById('view'))">${t[1]}</button>`).join('')}</div>${sectorContent(currentSector,sectorTab)}</div>`;
 }
 
-function sectorContent(sec, tab) {
-  if (tab === 'members') {
-    const list = people.filter((p) => p.sector === sec);
-    return `<div class="stack">${list.map((p) => `<div class="listrow"><div><b>${p.name}</b><small>${p.rank} • النقاط: ${p.points || 0}</small></div><span class="pill">${p.duty ? 'مناوب' : 'خارج الخدمة'}</span></div>`).join('') || '<div class="empty">لا يوجد أفراد مسجلون في هذا القطاع</div>'}</div>`;
+function sectorContent(k, t) {
+  const s = sectorData[k], members = people.filter(p => p.sector===k), records = data.records[k] || [];
+  if (t === 'overview') {
+    const avg = members.length ? Math.round(members.reduce((a,p) => a + (p.score||0), 0) / members.length) : 0;
+    return stats([['أفراد القطاع', members.length],['في الخدمة', members.filter(p => p.duty).length],['المهام / الملفات', records.length],['متوسط التقييم', avg + '%']]) +
+      `<div class="two"><div class="card">${head('آخر سجلات القطاع')}<div class="stack">${records.map(r => row(r.title, r.meta, r.status)).join('')}</div></div><div class="card">${head('توجيهات القطاع')}<div class="noticebox">الالتزام بالتسلسل القيادي وتوثيق جميع الأعمال والقرارات داخل النظام.</div><div class="toolbar"><button class="ghost" onclick="newRecord('${k}')">+ إضافة سجل</button><button class="ghost" onclick="newCircular('${k}')">إصدار تعميم</button></div></div></div>`;
   }
-  const recs = data.records[sec] || [];
-  return `
-    <div class="toolbar">
-      ${canManageSector(sec) ? `<button class="btn" onclick="newSectorRecord('${sec}')">+ إضافة سجل للقطاع</button>` : '<span class="tiny">وضع الاستعراض فقط: التعديل متاح للقائد والنائب والقيادة العليا</span>'}
-    </div>
-    <div class="stack">
-      ${recs.map((r, idx) => `<div class="listrow"><div><b>${r.title}</b><small>${r.detail || ''} • ${r.date || ''}</small></div><div>${canManageSector(sec) ? `<button class="ghost danger smallbtn" onclick="deleteSectorRecord('${sec}', ${idx})">حذف</button>` : ''}</div></div>`).join('') || '<div class="empty">لا توجد سجلات في هذا التبويب</div>'}
-    </div>
-  `;
-}
-
-function newSectorRecord(sec) {
-  if (!canManageSector(sec)) {
-    toast('غير مصرح لك بالإضافة في هذا القطاع');
-    return;
+  if (t === 'members') {
+    return `${head('قائمة أفراد القطاع','ملفات الأفراد والتقييم والحالة','<button class="btn" onclick="newPerson(\''+k+'\')">+ إضافة فرد</button>')}<div class="stack">${members.map(p => `<div class="listrow"><div><b>${p.rank} / ${p.name}</b><small>${roleName(p.role)} • ${p.points} نقطة • تقييم ${p.score}%</small></div><div><span class="pill ${p.duty?'green':''}">${p.duty?'مناوب':'خارج الخدمة'}</span> <button class="ghost smallbtn" onclick="editPerson(${p.id})">الملف</button></div></div>`).join('')}</div>`;
   }
-  showModal(
-    `إضافة سجل • ${sectorData[sec]?.name}`,
-    `<form onsubmit="saveSectorRecord(event, '${sec}')">
-      <div class="field"><label>العنوان</label><input id="recTitle" required></div>
-      <div class="field"><label>التفاصيل</label><textarea id="recDetail" rows="3"></textarea></div>
-      <button class="btn">حفظ السجل</button>
-    </form>`
-  );
-}
-
-async function saveSectorRecord(e, sec) {
-  e.preventDefault();
-  if (!canManageSector(sec)) return;
-  const title = document.getElementById('recTitle').value.trim();
-  const detail = document.getElementById('recDetail').value.trim();
-  data.records[sec] = Array.isArray(data.records[sec]) ? data.records[sec] : [];
-  data.records[sec].unshift({ title, detail, date: new Date().toLocaleDateString('ar-SA') });
-  closeModal();
-  sectorPage(document.getElementById('view'));
-  await savePortalState({
-    targetSector: sec,
-    auditEntry: { title: 'إضافة سجل قطاع', meta: `${sectorData[sec]?.name} • ${title}` },
-    logEntry: { category: 'sector', sectorKey: sec, title, detail }
-  });
-  toast('تم حفظ سجل القطاع');
-}
-
-async function deleteSectorRecord(sec, idx) {
-  if (!canManageSector(sec) || !data.records[sec]?.[idx]) return;
-  const item = data.records[sec][idx];
-  data.records[sec].splice(idx, 1);
-  sectorPage(document.getElementById('view'));
-  await savePortalState({
-    targetSector: sec,
-    auditEntry: { title: 'حذف سجل قطاع', meta: `${sectorData[sec]?.name} • ${item.title}` },
-    logEntry: { category: 'admin', sectorKey: sec, title: `حذف: ${item.title}`, detail: item.detail || '' }
-  });
-  toast('تم حذف السجل');
+  if (t === 'leadership') {
+    return `${head('إدارة وقيادة القطاع','إدارة المسؤولين وتوزيع الصلاحيات','<button class="btn" onclick="newPerson(\''+k+'\')">+ إضافة مسؤول</button>')}<div class="noticebox">رئيس القطاع ونائبه يملكان صلاحية إدارة سجلات القطاع بعد التحقق من الرتبة في الديسكورد.</div><div class="stack" style="margin-top:12px">${members.filter(p => p.role!=='member').map(p => `<div class="listrow"><div><b>${p.name}</b><small>${roleName(p.role)} • ${p.rank}</small></div><button class="ghost smallbtn" onclick="editPerson(${p.id})">تعديل الصلاحيات</button></div>`).join('')}</div>`;
+  }
+  const names = {dispatch:'البلاغات والتوزيع',patrols:'الوحدات الميدانية',violations:'المحاضر والمخالفات',vehicles:'المركبات',cases:'ملفات القضايا',suspects:'الأشخاص محل البحث',evidence:'الأدلة والمرفقات',interviews:'الإفادات والاستجواب',missions:'المهام الخاصة',teams:'الفرق والوحدات',training:'التدريب والجاهزية',equipment:'التجهيزات والتصاريح'};
+  return `${head(names[t]||'إدارة السجلات','إدارة مستقلة ضمن '+s.name,'<button class="btn" onclick="newRecord(\''+k+'\')">+ إضافة جديد</button>')}<div class="stack">${records.map((r,i) => `<div class="listrow"><div><b>${r.title}</b><small>${r.meta}</small></div><div><span class="pill">${r.status}</span> <button class="ghost smallbtn" onclick="changeStatus('${k}',${i})">تحديث الحالة</button> ${canManageSector(k)?`<button class="ghost danger smallbtn" onclick="deleteSectorRec('${k}',${i})">حذف</button>`:''}</div></div>`).join('')||'<div class="empty">لا توجد سجلات حتى الآن</div>'}</div>`;
 }
 
 function personnelPage(v) {
-  const q = String(personSearchQuery || '').trim().toLowerCase();
-  const filteredPeople = people.filter((p) => {
-    const matchSec = personFilterSector === 'all' || p.sector === personFilterSector;
-    const matchQ =
-      !q ||
-      String(p.name || '').toLowerCase().includes(q) ||
-      String(p.rank || '').toLowerCase().includes(q) ||
-      String(p.discord || '').toLowerCase().includes(q);
-    return matchSec && matchQ;
-  });
+  const q = personSearch.trim().toLowerCase();
+  const list = people.filter(p => (personSectorFilter==='all'||p.sector===personSectorFilter) && (!q || String(p.name).toLowerCase().includes(q) || String(p.rank).toLowerCase().includes(q)));
+  v.innerHTML = `<div class="panel">${head('الملف العسكري الموحد','قاعدة موحدة لتاريخ العسكري عبر القطاعات','<button class="btn" onclick="newPerson()">+ تسجيل عسكري</button>')}<div class="toolbar"><input placeholder="بحث بالاسم أو الرتبة..." value="${personSearch.replace(/"/g,'&quot;')}" oninput="personSearch=this.value;personnelPage(document.getElementById('view'))" style="max-width:240px"><select onchange="personSectorFilter=this.value;personnelPage(document.getElementById('view'))"><option value="all" ${personSectorFilter==='all'?'selected':''}>كل القطاعات</option>${Object.entries(sectorData).map(([k,s])=>`<option value="${k}" ${personSectorFilter===k?'selected':''}>${s.name}</option>`).join('')}</select></div><div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الرتبة</th><th>القطاع</th><th>النقاط</th><th>التقييم</th><th>الخدمة</th><th>الملف</th></tr></thead><tbody>${list.map(p => `<tr><td>${p.name}</td><td>${p.rank}</td><td>${sectorData[p.sector]?.name||p.sector}</td><td>${p.points}</td><td>${p.score}%</td><td><span class="pill ${p.duty?'green':''}">${p.duty?'مناوب':'خارج الخدمة'}</span></td><td><button class="ghost smallbtn" onclick="editPerson(${p.id})">فتح الملف</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
 
-  v.innerHTML = `<div class="panel">
-    ${head('الملف العسكري الموحد', 'قاعدة موحدة لتاريخ العسكري عبر القطاعات')}
-    <div class="toolbar">
-      <input id="personSearchInput" placeholder="بحث بالاسم أو الرتبة أو ديسكورد..." value="${personSearchQuery.replace(/"/g, '&quot;')}" oninput="personSearchQuery=this.value;personnelPage(document.getElementById('view'))" style="min-width:220px">
-      <select onchange="personFilterSector=this.value;personnelPage(document.getElementById('view'))">
-        <option value="all" ${personFilterSector === 'all' ? 'selected' : ''}>كل القطاعات</option>
-        <option value="doryat" ${personFilterSector === 'doryat' ? 'selected' : ''}>الدوريات الأمنية</option>
-        <option value="investigations" ${personFilterSector === 'investigations' ? 'selected' : ''}>البحث والتحري</option>
-        <option value="special" ${personFilterSector === 'special' ? 'selected' : ''}>العمليات الخاصة</option>
-      </select>
-    </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>الاسم</th><th>الرتبة</th><th>القطاع</th><th>النقاط</th><th>التقييم</th><th>الخدمة</th></tr></thead>
-        <tbody>
-          ${filteredPeople
-            .map(
-              (p) => `<tr>
-                <td>${p.name}</td>
-                <td>${p.rank}</td>
-                <td>${sectorData[p.sector]?.name || p.sector}</td>
-                <td>${p.points || 0}</td>
-                <td>${p.score ?? 85}%</td>
-                <td>${p.duty ? 'مناوب' : 'خارج الخدمة'}</td>
-              </tr>`
-            )
-            .join('') || '<tr><td colspan="6" style="text-align:center">لا توجد نتائج مطابقة للبحث</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-  </div>`;
+function operationsPage(v) {
+  v.innerHTML = stats([['البلاغات المفتوحة',(data.records.doryat||[]).length],['القضايا النشطة',(data.records.investigations||[]).length],['المهام الخاصة',(data.records.special||[]).length],['الوحدات المناوبة',people.filter(p=>p.duty).length]]) +
+    `<div class="panel">${head('غرفة العمليات','نظرة مشتركة على نشاط القطاعات')}<div class="sector-grid">${Object.entries(sectorData).map(([k,s]) => `<div class="card"><b>${s.icon} ${s.name}</b><p class="muted">${(data.records[k]||[]).length} سجلات نشطة</p>${(data.records[k]||[]).map(r => `<div class="noticebox" style="margin-top:7px">${r.title}<br><span class="tiny">${r.status}</span></div>`).join('')}</div>`).join('')}</div></div>`;
 }
 
 function transactionRows() {
-  const highCmd = isHighCommand();
-  return `<div class="stack">
-    ${data.transactions
-      .map(
-        (x, i) => `<div class="listrow">
-          <div><b>${x.type} — ${x.person}</b><small>${sectorData[x.sector]?.name || x.sector}</small></div>
-          <div>
-            <span class="pill">${x.status}</span>
-            <button class="ghost smallbtn" onclick="updateTx(${i}, 'معتمد')">اعتماد</button>
-            <button class="ghost danger smallbtn" onclick="updateTx(${i}, 'مرفوض')">رفض</button>
-            ${highCmd ? `<button class="ghost danger smallbtn" onclick="deleteTransaction(${i})">حذف</button>` : ''}
-          </div>
-        </div>`
-      )
-      .join('') || '<div class="empty">لا توجد معاملات</div>'}
-  </div>`;
+  return `<div class="stack">${data.transactions.map((x,i) => `<div class="listrow"><div><b>${x.type} — ${x.person}</b><small>${sectorData[x.sector]?.name||x.sector}</small></div><div><span class="pill">${x.status}</span> <button class="ghost smallbtn" onclick="approve(${i})">اعتماد</button> <button class="ghost danger smallbtn" onclick="reject(${i})">رفض</button> ${isHighCommand()?`<button class="ghost danger smallbtn" onclick="confirmDeleteTx(${i})">حذف</button>`:''}</div></div>`).join('')||'<div class="empty">لا توجد معاملات</div>'}</div>`;
 }
 
 function transactionsPage(v) {
-  v.innerHTML = `<div class="panel">
-    ${head('المعاملات والطلبات', 'اعتماد أو رفض أو حذف المعاملات', '<button class="btn" onclick="newTransaction()">+ معاملة جديدة</button>')}
-    ${transactionRows()}
-  </div>`;
+  v.innerHTML = `<div class="panel">${head('المعاملات والاعتمادات','طلبات الأفراد ومسار الموافقات','<button class="btn" onclick="newTransaction()">+ إنشاء معاملة</button>')}${transactionRows()}</div>`;
+}
+
+function academyPage(v) {
+  v.innerHTML = `<div class="panel">${head('أكاديمية الشرطة','الدورات والاختبارات والتأهيل','<button class="btn" onclick="newCourse()">+ إضافة دورة</button>')}<div class="grid">${data.academy.map(c => `<div class="card"><span class="pill">${c.type}</span><h3>${c.name}</h3><p class="muted">${c.status}</p><div class="progress"><span style="width:65%"></span></div><div class="tiny">مسار التأهيل الشرطي</div></div>`).join('')}</div></div>`;
+}
+
+function auditPage(v) {
+  v.innerHTML = `<div class="panel">${head('الرقابة والتفتيش','سجل مراجعة القرارات والتغييرات')}<div class="noticebox">كل عملية إدارية توثق المنفذ والإجراء والتاريخ وتُحفظ في قاعدة البيانات.</div><div class="stack" style="margin-top:12px">${data.audit.map(a => row(a.title,a.meta,a.status)).join('')||'<div class="empty">لا توجد أحداث مسجلة</div>'}</div></div>`;
+}
+
+function circularsPage(v) {
+  v.innerHTML = `<div class="panel">${head('التعاميم والقرارات العليا','نشر التوجيهات على الشرطة أو قطاع محدد','<button class="btn" onclick="newCircular(\'all\')">+ إصدار تعميم</button>')}<div class="stack">${data.notices.map((n,i) => `<div class="listrow"><div><b>${n.title}</b><small>${n.body}</small></div><div><span class="pill">${n.sector==='all'?'عام':sectorData[n.sector]?.name||n.sector}</span> ${isHighCommand()?`<button class="ghost danger smallbtn" onclick="confirmDeleteNotice(${i})">حذف</button>`:''}</div></div>`).join('')}</div></div>`;
+}
+
+function notificationsPage(v) {
+  v.innerHTML = `<div class="panel">${head('مركز الإشعارات','تنبيهات الطلبات والقرارات والمهام')}<div class="stack">${[...data.transactions.map(x => ({title:x.type+' • '+x.person,body:x.status})),...data.notices.map(x => ({title:x.title,body:x.body}))].map(n => `<div class="listrow"><div><b>${n.title}</b><small>${n.body}</small></div><span class="pill blue">جديد</span></div>`).join('')}</div></div>`;
+}
+
+function row(a,b,c) { return `<div class="listrow"><div><b>${a}</b><small>${b}</small></div><span class="pill">${c}</span></div>`; }
+
+function newRecord(k) {
+  if (!canManageSector(k)) { toast('الإضافة في هذا القطاع مقتصرة للقيادة والنائب والقيادة العليا'); return; }
+  showModal('إضافة سجل للقطاع', `<form onsubmit="saveRecord(event,'${k}')"><div class="field"><label>عنوان السجل / المهمة</label><input id="fTitle" required></div><div class="field"><label>التفاصيل / المسؤول</label><input id="fMeta"></div><div class="field"><label>الحالة</label><input id="fStatus" value="جديد"></div><button class="btn">حفظ السجل</button></form>`);
+}
+
+async function saveRecord(e, k) {
+  e.preventDefault();
+  const rec = { title: document.getElementById('fTitle').value.trim(), meta: document.getElementById('fMeta').value.trim() || 'غير محدد', status: document.getElementById('fStatus').value.trim() };
+  data.records[k].unshift(rec);
+  audit('إضافة سجل', sectorData[k].name + ' • ' + rec.title);
+  closeModal();
+  sectorPage(document.getElementById('view'));
+  await savePortalState({ targetSector: k, auditEntry: { title: 'إضافة سجل', meta: sectorData[k].name + ' • ' + rec.title }, logEntry: { category: 'sector', sectorKey: k, title: rec.title, detail: rec.meta } });
+  toast('تمت إضافة السجل');
+}
+
+async function deleteSectorRec(k, i) {
+  if (!canManageSector(k) || !data.records[k]?.[i]) return;
+  const item = data.records[k][i];
+  data.records[k].splice(i, 1);
+  sectorPage(document.getElementById('view'));
+  await savePortalState({ targetSector: k, auditEntry: { title: 'حذف سجل قطاع', meta: item.title }, logEntry: { category: 'admin', sectorKey: k, title: 'حذف: ' + item.title, detail: item.meta } });
+  toast('تم حذف السجل');
+}
+
+function newCircular(k) {
+  showModal('إصدار تعميم', `<form onsubmit="saveCircular(event,'${k}')"><div class="field"><label>عنوان التعميم</label><input id="fTitle" required></div><div class="field"><label>نص التعميم</label><textarea id="fBody" required></textarea></div><button class="btn">نشر التعميم</button></form>`);
+}
+
+async function saveCircular(e, k) {
+  e.preventDefault();
+  const n = { title: document.getElementById('fTitle').value.trim(), body: document.getElementById('fBody').value.trim(), date: 'الآن', sector: k };
+  data.notices.unshift(n);
+  audit('إصدار تعميم', n.title);
+  closeModal();
+  go(k==='all'?'circulars':'sectors');
+  await savePortalState({ auditEntry: { title: 'إصدار تعميم', meta: n.title }, logEntry: { category: 'admin', sectorKey: k==='all'?'doryat':k, title: n.title, detail: n.body } });
+  toast('تم نشر التعميم');
+}
+
+function confirmDeleteNotice(i) {
+  if (!isHighCommand() || !data.notices[i]) return;
+  const item = data.notices[i];
+  showModal('تأكيد حذف التعميم', `<div class="noticebox" style="margin-bottom:12px">هل أنت متأكد من حذف التعميم: <b>${item.title}</b>؟</div><div class="toolbar" style="margin:0"><button class="ghost" onclick="closeModal()">إلغاء</button><button class="btn danger" onclick="deleteNoticeNow(${i})">تأكيد الحذف</button></div>`);
+}
+
+async function deleteNoticeNow(i) {
+  const item = data.notices[i];
+  data.notices.splice(i, 1);
+  closeModal();
+  go('circulars');
+  await savePortalState({ requireHighCommand: true, auditEntry: { title: 'حذف تعميم', meta: item?.title || '' } });
+  toast('تم حذف التعميم');
+}
+
+function confirmDeleteTx(i) {
+  if (!isHighCommand() || !data.transactions[i]) return;
+  const item = data.transactions[i];
+  showModal('تأكيد حذف المعاملة', `<div class="noticebox" style="margin-bottom:12px">هل أنت متأكد من حذف المعاملة: <b>${item.type} — ${item.person}</b>؟</div><div class="toolbar" style="margin:0"><button class="ghost" onclick="closeModal()">إلغاء</button><button class="btn danger" onclick="deleteTxNow(${i})">تأكيد الحذف</button></div>`);
+}
+
+async function deleteTxNow(i) {
+  const item = data.transactions[i];
+  data.transactions.splice(i, 1);
+  closeModal();
+  go(active==='dashboard'?'dashboard':'transactions');
+  await savePortalState({ requireHighCommand: true, auditEntry: { title: 'حذف معاملة', meta: `${item?.type||''} • ${item?.person||''}` } });
+  toast('تم حذف المعاملة');
+}
+
+function newPerson(k='doryat') {
+  showModal('إضافة عسكري', `<form onsubmit="savePerson(event)"><div class="field"><label>الاسم</label><input id="pName" required></div><div class="formgrid"><div class="field"><label>الرتبة</label><select id="pRank">${ranks.map(r=>`<option>${r}</option>`).join('')}</select></div><div class="field"><label>القطاع</label><select id="pSector">${Object.entries(sectorData).map(([id,s])=>`<option value="${id}" ${id===k?'selected':''}>${s.name}</option>`).join('')}</select></div><div class="field"><label>المنصب</label><select id="pRole"><option value="member">فرد</option><option value="deputy">نائب رئيس القطاع</option><option value="manager">مسؤول</option></select></div><div class="field"><label>النقاط الابتدائية</label><input id="pPoints" type="number" value="0"></div></div><button class="btn">إضافة العسكري</button></form>`);
+}
+
+function savePerson(e) {
+  e.preventDefault();
+  const p = {id:Date.now(),name:document.getElementById('pName').value.trim(),rank:document.getElementById('pRank').value,sector:document.getElementById('pSector').value,role:document.getElementById('pRole').value,duty:false,points:Number(document.getElementById('pPoints').value)||0,score:0,joined:new Date().toLocaleDateString('ar-SA'),logs:['تم إنشاء الملف']};
+  people.push(p);
+  audit('إضافة عسكري', p.name);
+  closeModal();
+  go('personnel');
+  toast('تم إنشاء الملف');
+}
+
+function editPerson(id) {
+  const p = people.find(x => x.id === id);
+  if (!p) return;
+  showModal('الملف العسكري • ' + p.name, `<div class="grid">${[['الرتبة',p.rank],['القطاع',sectorData[p.sector]?.name||p.sector],['النقاط',p.points],['التقييم',p.score+'%']].map(x=>`<div class="card"><div class="tiny">${x[0]}</div><b>${x[1]}</b></div>`).join('')}</div><form onsubmit="savePersonEdit(event,${id})"><div class="formgrid"><div class="field"><label>الرتبة</label><select id="eRank">${ranks.map(r=>`<option ${r===p.rank?'selected':''}>${r}</option>`).join('')}</select></div><div class="field"><label>القطاع</label><select id="eSector">${Object.entries(sectorData).map(([k,s])=>`<option value="${k}" ${p.sector===k?'selected':''}>${s.name}</option>`).join('')}</select></div><div class="field"><label>المنصب</label><select id="eRole"><option value="member" ${p.role==='member'?'selected':''}>فرد</option><option value="deputy" ${p.role==='deputy'?'selected':''}>نائب</option><option value="manager" ${p.role==='manager'?'selected':''}>مسؤول</option><option value="commander" ${p.role==='commander'?'selected':''}>رئيس قطاع</option></select></div><div class="field"><label>النقاط</label><input id="ePoints" type="number" value="${p.points}"></div><div class="field"><label>التقييم %</label><input id="eScore" type="number" min="0" max="100" value="${p.score}"></div><div class="field"><label>حالة الخدمة</label><select id="eDuty"><option value="false" ${!p.duty?'selected':''}>خارج الخدمة</option><option value="true" ${p.duty?'selected':''}>في الخدمة</option></select></div></div><button class="btn">حفظ التعديلات</button></form><div class="noticebox" style="margin-top:12px">سجل الملف: ${(p.logs||[]).join(' • ')}</div>`);
+}
+
+function savePersonEdit(e, id) {
+  e.preventDefault();
+  const p = people.find(x => x.id === id);
+  Object.assign(p,{rank:document.getElementById('eRank').value,sector:document.getElementById('eSector').value,role:document.getElementById('eRole').value,points:Number(document.getElementById('ePoints').value),score:Number(document.getElementById('eScore').value),duty:document.getElementById('eDuty').value==='true'});
+  p.logs.unshift('تحديث بيانات الملف');
+  audit('تعديل ملف عسكري', p.name);
+  closeModal();
+  go('personnel');
+  toast('تم حفظ التعديلات');
 }
 
 function newTransaction() {
-  if (!hasValidAccess()) return openShell(true);
-  showModal(
-    'إضافة معاملة',
-    `<form onsubmit="saveTransaction(event)">
-      <div class="field"><label>نوع المعاملة</label><input id="txType" required placeholder="مثال: طلب ترقية / إجازة"></div>
-      <div class="field"><label>اسم المنسوب</label><input id="txPerson" value="${(current?.name || '').replace(/"/g, '&quot;')}" required></div>
-      <div class="field"><label>القطاع</label><select id="txSector">${Object.entries(sectorData).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join('')}</select></div>
-      <button class="btn">إرسال المعاملة</button>
-    </form>`
-  );
+  showModal('إنشاء معاملة', `<form onsubmit="saveTransaction(event)"><div class="field"><label>نوع المعاملة</label><select id="tType"><option>طلب ترقية</option><option>طلب إجازة</option><option>طلب نقل قطاع</option><option>طلب استقالة</option><option>طلب اعتماد مهمة</option></select></div><div class="field"><label>صاحب الطلب</label><select id="tPerson">${people.map(p=>`<option>${p.name}</option>`).join('')}</select></div><div class="field"><label>القطاع</label><select id="tSector">${Object.entries(sectorData).map(([k,s])=>`<option value="${k}">${s.name}</option>`).join('')}</select></div><button class="btn">إرسال للاعتماد</button></form>`);
 }
 
 async function saveTransaction(e) {
   e.preventDefault();
-  const type = document.getElementById('txType').value.trim();
-  const person = document.getElementById('txPerson').value.trim();
-  const sector = document.getElementById('txSector').value;
-  data.transactions.unshift({ type, person, sector, status: 'قيد المراجعة' });
+  const tx = {type:document.getElementById('tType').value,person:document.getElementById('tPerson').value,sector:document.getElementById('tSector').value,status:'بانتظار الاعتماد'};
+  data.transactions.unshift(tx);
+  audit('إنشاء معاملة', tx.type+' • '+tx.person);
   closeModal();
   go('transactions');
-  await savePortalState({
-    auditEntry: { title: 'إضافة معاملة', meta: `${type} • ${person}` },
-    logEntry: { category: 'admin', sectorKey: sector, title: `معاملة جديدة: ${type}`, detail: person }
-  });
-  toast('تمت إضافة المعاملة');
+  await savePortalState({ auditEntry: { title: 'إنشاء معاملة', meta: tx.type+' • '+tx.person }, logEntry: { category: 'admin', sectorKey: tx.sector, title: tx.type, detail: tx.person } });
+  toast('تم إنشاء المعاملة');
 }
 
-async function updateTx(i, status) {
+async function approve(i) {
   if (!data.transactions[i]) return;
-  data.transactions[i].status = status;
-  go(active === 'dashboard' ? 'dashboard' : 'transactions');
-  await savePortalState({
-    requireTransactionPermission: true,
-    auditEntry: { title: 'تحديث معاملة', meta: `${data.transactions[i].type} → ${status}` }
-  });
-  toast(`تم تحديث حالة المعاملة إلى ${status}`);
+  data.transactions[i].status = 'معتمدة';
+  audit('اعتماد معاملة', data.transactions[i].type+' • '+data.transactions[i].person);
+  go(active==='dashboard'?'dashboard':'transactions');
+  await savePortalState({ requireTransactionPermission: true, auditEntry: { title: 'اعتماد معاملة', meta: data.transactions[i].type+' • '+data.transactions[i].person } });
+  toast('تم اعتماد المعاملة');
 }
 
-function openDeleteConfirmModal(titleText, detailText, onConfirmFn) {
-  if (!hasValidAccess()) return openShell(true);
-  if (!isHighCommand()) {
-    toast('هذا الإجراء مقتصر على القيادة العليا فقط.');
-    return;
-  }
-  window.__pendingDeleteAction = onConfirmFn;
-  showModal(
-    'تأكيد عملية الحذف',
-    `<div class="noticebox" style="margin-bottom:14px">
-      هل أنت متأكد من حذف هذا العنصر نهائياً؟ لا يمكن التراجع عن هذا الإجراء.<br>
-      <b style="display:block;margin-top:8px;color:#fff">${titleText}</b>
-      ${detailText ? `<span class="tiny">${detailText}</span>` : ''}
-    </div>
-    <div class="toolbar" style="justify-content:flex-end;margin:0">
-      <button type="button" class="ghost" onclick="closeModal()">إلغاء</button>
-      <button type="button" class="btn danger" onclick="executeConfirmedDelete()">تأكيد الحذف</button>
-    </div>`
-  );
+async function reject(i) {
+  if (!data.transactions[i]) return;
+  data.transactions[i].status = 'مرفوضة';
+  audit('رفض معاملة', data.transactions[i].type+' • '+data.transactions[i].person);
+  go(active==='dashboard'?'dashboard':'transactions');
+  await savePortalState({ requireTransactionPermission: true, auditEntry: { title: 'رفض معاملة', meta: data.transactions[i].type+' • '+data.transactions[i].person } });
+  toast('تم رفض المعاملة');
 }
 
-async function executeConfirmedDelete() {
-  const fn = window.__pendingDeleteAction;
-  window.__pendingDeleteAction = null;
-  closeModal();
-  if (typeof fn === 'function') {
-    await fn();
-  }
+function newCourse() {
+  showModal('إضافة دورة تدريبية', `<form onsubmit="saveCourse(event)"><div class="field"><label>اسم الدورة</label><input id="cName" required></div><div class="field"><label>النوع</label><select id="cType"><option>دورة</option><option>اختبار</option><option>تأهيل</option></select></div><button class="btn">إضافة الدورة</button></form>`);
 }
 
-function circularsPage(v) {
-  const highCmd = isHighCommand();
-  v.innerHTML = `<div class="panel">
-    ${head('التعاميم والقرارات العليا', 'نشر التوجيهات على الشرطة أو قطاع محدد', `<button class="btn" onclick="newCircular('all')">+ إصدار تعميم</button>`)}
-    <div class="stack">
-      ${data.notices
-        .map(
-          (n, i) => `<div class="listrow">
-            <div><b>${n.title}</b><small>${n.body}</small></div>
-            <div>
-              <span class="pill">${n.sector === 'all' ? 'عام' : sectorData[n.sector]?.name || n.sector}</span>
-              ${highCmd ? `<button class="ghost danger smallbtn" onclick="deleteCircular(${i})">حذف</button>` : ''}
-            </div>
-          </div>`
-        )
-        .join('') || '<div class="empty">لا توجد تعاميم حالياً</div>'}
-    </div>
-  </div>`;
-}
-
-function newCircular(defaultSector = 'all') {
-  if (!hasValidAccess()) return openShell(true);
-  showModal(
-    'إصدار تعميم',
-    `<form onsubmit="saveCircular(event)">
-      <div class="field"><label>عنوان التعميم</label><input id="cirTitle" required></div>
-      <div class="field"><label>نص التعميم</label><textarea id="cirBody" rows="3" required></textarea></div>
-      <div class="field"><label>النطاق</label><select id="cirSector"><option value="all" ${defaultSector === 'all' ? 'selected' : ''}>عام لجميع القطاعات</option>${Object.entries(sectorData).map(([k, s]) => `<option value="${k}" ${defaultSector === k ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
-      <button class="btn">نشر التعميم</button>
-    </form>`
-  );
-}
-
-async function saveCircular(e) {
+async function saveCourse(e) {
   e.preventDefault();
-  const title = document.getElementById('cirTitle').value.trim();
-  const body = document.getElementById('cirBody').value.trim();
-  const sector = document.getElementById('cirSector').value;
-  data.notices.unshift({ title, body, sector });
+  const c = {name:document.getElementById('cName').value.trim(),type:document.getElementById('cType').value,status:'متاحة للتسجيل'};
+  data.academy.unshift(c);
+  audit('إضافة دورة', c.name);
   closeModal();
-  go('circulars');
-  await savePortalState({
-    auditEntry: { title: 'إصدار تعميم', meta: title },
-    logEntry: { category: 'admin', sectorKey: sector === 'all' ? 'doryat' : sector, title, detail: body }
-  });
-  toast('تم نشر التعميم');
+  go('academy');
+  await savePortalState({ auditEntry: { title: 'إضافة دورة', meta: c.name } });
+  toast('تمت إضافة الدورة');
 }
 
-function deleteCircular(i) {
-  if (!hasValidAccess() || !data.notices[i]) return;
-  if (!isHighCommand()) {
-    toast('حذف التعاميم مقتصر على القيادة العليا فقط.');
-    return;
-  }
-  const item = data.notices[i];
-  openDeleteConfirmModal(
-    `تعميم: ${item.title || 'بدون عنوان'}`,
-    item.body || '',
-    async () => {
-      if (!data.notices[i] || data.notices[i] !== item) return;
-      data.notices.splice(i, 1);
-      go('circulars');
-      await savePortalState({
-        requireHighCommand: true,
-        auditEntry: { title: 'حذف تعميم', meta: item.title },
-        logEntry: {
-          category: 'admin',
-          sectorKey: item.sector === 'all' ? 'doryat' : (item.sector || 'doryat'),
-          title: `حذف تعميم: ${item.title}`,
-          detail: item.body || ''
-        }
-      });
-      toast('تم حذف التعميم');
-    }
-  );
-}
-
-function deleteTransaction(i) {
-  if (!hasValidAccess() || !data.transactions[i]) return;
-  if (!isHighCommand()) {
-    toast('حذف المعاملات مقتصر على القيادة العليا فقط.');
-    return;
-  }
-  const item = data.transactions[i];
-  openDeleteConfirmModal(
-    `معاملة: ${item.type || ''} — ${item.person || ''}`,
-    `الحالة الحالية: ${item.status || '—'}`,
-    async () => {
-      if (!data.transactions[i] || data.transactions[i] !== item) return;
-      data.transactions.splice(i, 1);
-      go(active === 'dashboard' ? 'dashboard' : 'transactions');
-      await savePortalState({
-        requireHighCommand: true,
-        auditEntry: { title: 'حذف معاملة', meta: `${item.type} • ${item.person}` },
-        logEntry: {
-          category: 'admin',
-          sectorKey: item.sector || 'doryat',
-          title: `حذف معاملة: ${item.type} (${item.person})`,
-          detail: item.status || ''
-        }
-      });
-      toast('تم حذف المعاملة');
-    }
-  );
-}
-
-function arrestsPage(v) {
-  const q = String(arrestSearchQuery || '').trim().toLowerCase();
-  const filteredArrests = data.arrests.filter((a) => {
-    const matchStatus = arrestFilterStatus === 'all' || a.status === arrestFilterStatus;
-    const matchQ =
-      !q ||
-      String(a.suspect || '').toLowerCase().includes(q) ||
-      String(a.reason || '').toLowerCase().includes(q) ||
-      String(a.by || '').toLowerCase().includes(q);
-    return matchStatus && matchQ;
-  });
-
-  v.innerHTML =
-    stats([
-      ['إجمالي أوامر القبض', data.arrests.length],
-      ['مطلوب / نشط', data.arrests.filter((a) => a.status === 'مطلوب').length],
-      ['موقوف', data.arrests.filter((a) => a.status === 'موقوف').length],
-      ['تم التنفيذ', data.arrests.filter((a) => a.status === 'تم التنفيذ').length]
-    ]) +
-    `<div class="panel">
-      ${head('سجل أوامر القبض والمطلوبين', 'متابعة المطلوبين والموقوفين حسب القطاع', '<button class="btn" onclick="newArrest()">+ إصدار أمر قبض</button>')}
-      <div class="toolbar">
-        <input id="arrestSearchInput" placeholder="بحث بالمطلوب أو السبب أو المسؤول..." value="${arrestSearchQuery.replace(/"/g, '&quot;')}" oninput="arrestSearchQuery=this.value;arrestsPage(document.getElementById('view'))" style="min-width:220px">
-        <select onchange="arrestFilterStatus=this.value;arrestsPage(document.getElementById('view'))">
-          <option value="all" ${arrestFilterStatus === 'all' ? 'selected' : ''}>كل الحالات</option>
-          <option value="مطلوب" ${arrestFilterStatus === 'مطلوب' ? 'selected' : ''}>مطلوب</option>
-          <option value="موقوف" ${arrestFilterStatus === 'موقوف' ? 'selected' : ''}>موقوف</option>
-          <option value="تم التنفيذ" ${arrestFilterStatus === 'تم التنفيذ' ? 'selected' : ''}>تم التنفيذ</option>
-        </select>
-      </div>
-      <div class="stack">
-        ${filteredArrests
-          .map((a) => {
-            const realIdx = data.arrests.indexOf(a);
-            return `<div class="listrow">
-              <div>
-                <b>${a.suspect} — <span class="tiny">${a.reason}</span></b>
-                <small>${sectorData[a.sector]?.name || a.sector} • بواسطة: ${a.by || '—'} • ${a.date || ''}</small>
-              </div>
-              <div>
-                <span class="pill ${a.status === 'تم التنفيذ' ? 'green' : a.status === 'مطلوب' ? 'red' : 'blue'}">${a.status}</span>
-                <button class="ghost smallbtn" onclick="cycleArrestStatus(${realIdx})">تحديث الحالة</button>
-                ${isHighCommand() || canManageSector(a.sector) ? `<button class="ghost danger smallbtn" onclick="deleteArrest(${realIdx})">حذف</button>` : ''}
-              </div>
-            </div>`;
-          })
-          .join('') || '<div class="empty">لا توجد أوامر قبض مطابقة للبحث</div>'}
-      </div>
-    </div>`;
-}
-
-function newArrest() {
-  if (!hasValidAccess()) return openShell(true);
-  showModal(
-    'إصدار أمر قبض',
-    `<form onsubmit="saveArrest(event)">
-      <div class="field"><label>اسم / لقب المطلوب</label><input id="aSuspect" required></div>
-      <div class="field"><label>سبب القبض / التهمة</label><input id="aReason" required></div>
-      <div class="formgrid">
-        <div class="field"><label>القطاع المختص</label><select id="aSector">${Object.entries(sectorData).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join('')}</select></div>
-        <div class="field"><label>الحالة</label><select id="aStatus"><option>مطلوب</option><option>موقوف</option><option>تم التنفيذ</option></select></div>
-      </div>
-      <button class="btn">حفظ أمر القبض</button>
-    </form>`
-  );
-}
-
-async function saveArrest(e) {
-  e.preventDefault();
-  const suspect = document.getElementById('aSuspect').value.trim();
-  const reason = document.getElementById('aReason').value.trim();
-  const sector = document.getElementById('aSector').value;
-  const status = document.getElementById('aStatus').value;
-  data.arrests.unshift({
-    suspect,
-    reason,
-    sector,
-    status,
-    by: `${current.rank} / ${current.name}`,
-    date: new Date().toLocaleDateString('ar-SA')
-  });
-  closeModal();
-  go('arrests');
-  await savePortalState({
-    auditEntry: { title: 'إصدار أمر قبض', meta: `${suspect} • ${reason}` },
-    logEntry: { category: 'sector', sectorKey: sector, title: `أمر قبض: ${suspect} (${status})`, detail: reason }
-  });
-  toast('تم تسجيل أمر القبض');
-}
-
-async function cycleArrestStatus(i) {
-  if (!data.arrests[i]) return;
-  const order = ['مطلوب', 'موقوف', 'تم التنفيذ'];
-  data.arrests[i].status = order[(order.indexOf(data.arrests[i].status) + 1) % order.length];
-  go('arrests');
-  await savePortalState({
-    auditEntry: { title: 'تحديث حالة أمر قبض', meta: `${data.arrests[i].suspect} → ${data.arrests[i].status}` }
-  });
+async function changeStatus(k, i) {
+  const a = data.records[k]?.[i];
+  if (!a) return;
+  a.status = a.status === 'مكتمل' ? 'قيد المتابعة' : 'مكتمل';
+  audit('تحديث حالة سجل', a.title);
+  sectorPage(document.getElementById('view'));
+  await savePortalState({ targetSector: k, auditEntry: { title: 'تحديث حالة سجل', meta: a.title } });
   toast('تم تحديث الحالة');
 }
 
-async function deleteArrest(i) {
-  if (!data.arrests[i]) return;
-  const item = data.arrests[i];
-  if (!isHighCommand() && !canManageSector(item.sector)) {
-    toast('الحذف مقتصر على القيادة العليا أو قيادة القطاع.');
-    return;
+function audit(title, meta) {
+  data.audit.unshift({ title, meta, status: new Date().toLocaleString('ar-SA') });
+}
+
+function showModal(title, html) {
+  document.getElementById('modalBox').innerHTML = `<div class="row"><h3>${title}</h3><button class="ghost" onclick="closeModal()">✕</button></div>${html}`;
+  document.getElementById('modal').classList.remove('hide');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.add('hide');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => { t.style.display = 'none'; }, 2600);
+}
+
+(async function bootstrap() {
+  if (sessionToken) {
+    try {
+      const res = await fetch(`${BOT_API_URL}/api/portal/auth/me`, { headers: authHeaders() });
+      const json = await res.json();
+      if (json && json.ok && json.user) {
+        current = json.user;
+        enterShell();
+        await fetchPortalState();
+        go('dashboard');
+      }
+    } catch (_) {}
   }
-  data.arrests.splice(i, 1);
-  go('arrests');
-  await savePortalState({
-    targetSector: item.sector,
-    auditEntry: { title: 'حذف أمر قبض', meta: item.suspect }
-  });
-  toast('تم حذف أمر القبض');
-}
-
-function leavesPage(v) {
-  v.innerHTML = `<div class="panel">
-    ${head('الإجازات والتنقلات', 'متابعة إجازات المنسوبين وحالات التنقل', '<button class="btn" onclick="newLeave()">+ تسجيل إجازة / نقل</button>')}
-    <div class="stack">
-      ${data.leaves
-        .map(
-          (l, i) => `<div class="listrow">
-            <div>
-              <b>${l.kind} — ${l.person}</b>
-              <small>${sectorData[l.sector]?.name || l.sector} • المدة/التفاصيل: ${l.details || '—'} • ${l.date || ''}</small>
-            </div>
-            <div>
-              <span class="pill ${l.status === 'سارية' || l.status === 'معتمدة' ? 'green' : ''}">${l.status}</span>
-              <button class="ghost smallbtn" onclick="toggleLeaveStatus(${i})">تغيير الحالة</button>
-              ${isHighCommand() || canManageSector(l.sector) ? `<button class="ghost danger smallbtn" onclick="deleteLeave(${i})">حذف</button>` : ''}
-            </div>
-          </div>`
-        )
-        .join('') || '<div class="empty">لا توجد إجازات أو تنقلات مسجلة</div>'}
-    </div>
-  </div>`;
-}
-
-function newLeave() {
-  if (!hasValidAccess()) return openShell(true);
-  showModal(
-    'تسجيل إجازة أو نقل',
-    `<form onsubmit="saveLeave(event)">
-      <div class="field"><label>النوع</label><select id="lKind"><option>إجازة اعتيادية</option><option>إجازة مرضية</option><option>نقل قطاع</option><option>مهمة خارجية</option></select></div>
-      <div class="field"><label>اسم المنسوب</label><input id="lPerson" value="${(current?.name || '').replace(/"/g, '&quot;')}" required></div>
-      <div class="formgrid">
-        <div class="field"><label>القطاع</label><select id="lSector">${Object.entries(sectorData).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join('')}</select></div>
-        <div class="field"><label>الحالة</label><select id="lStatus"><option>معتمدة</option><option>سارية</option><option>منتهية</option></select></div>
-      </div>
-      <div class="field"><label>المدة أو التفاصيل</label><input id="lDetails" placeholder="مثال: 3 أيام أو نقل إلى البحث والتحري"></div>
-      <button class="btn">حفظ السجل</button>
-    </form>`
-  );
-}
-
-async function saveLeave(e) {
-  e.preventDefault();
-  data.leaves.unshift({
-    kind: document.getElementById('lKind').value,
-    person: document.getElementById('lPerson').value.trim(),
-    sector: document.getElementById('lSector').value,
-    status: document.getElementById('lStatus').value,
-    details: document.getElementById('lDetails').value.trim(),
-    date: new Date().toLocaleDateString('ar-SA')
-  });
-  closeModal();
-  go('leaves');
-  await savePortalState({
-    auditEntry: { title: 'تسجيل إجازة/نقل', meta: data.leaves[0].person }
-  });
-  toast('تم حفظ السجل');
-}
-
-async function toggleLeaveStatus(i) {
-  if (!data.leaves[i]) return;
-  const order = ['معتمدة', 'سارية', 'منتهية'];
-  data.leaves[i].status = order[(order.indexOf(data.leaves[i].status) + 1) % order.length];
-  go('leaves');
-  await savePortalState({
-    auditEntry: { title: 'تحديث إجازة/نقل', meta: `${data.leaves[i].person} → ${data.leaves[i].status}` }
-  });
-  toast('تم تحديث الحالة');
-}
-
-async function deleteLeave(i) {
-  if (!data.leaves[i]) return;
-  const item = data.leaves[i];
-  if (!isHighCommand() && !canManageSector(item.sector)) {
-    toast('الحذف مقتصر على القيادة العليا أو قيادة القطاع.');
-    return;
-  }
-  data.leaves.splice(i, 1);
-  go('leaves');
-  await savePortalState({
-    targetSector: item.sector,
-    auditEntry: { title: 'حذف إجازة/نقل', meta: item.person }
-  });
-  toast('تم حذف السجل');
-}
-
-function academyPage(v) {
-  v.innerHTML = `<div class="panel">
-    ${head('أكاديمية الشرطة والتأهيل', 'الدورات والاختبارات التأهيلية للمنسوبين')}
-    <div class="stack">${data.academy.map((c) => `<div class="listrow"><div><b>${c.title || c.name || 'دورة تأهيلية'}</b><small>${c.detail || ''}</small></div><span class="pill blue">${c.status || 'نشط'}</span></div>`).join('') || '<div class="empty">لا توجد دورات مسجلة حالياً</div>'}</div>
-  </div>`;
-}
-
-function logsPage(v) {
-  const q = String(logSearchQuery || '').trim().toLowerCase();
-  const list = data.logs.filter((l) => {
-    const matchCat = logFilterCat === 'all' || l.category === logFilterCat;
-    const matchQ = !q || String(l.title || '').toLowerCase().includes(q) || String(l.detail || '').toLowerCase().includes(q) || String(l.actor || '').toLowerCase().includes(q);
-    return matchCat && matchQ;
-  });
-  v.innerHTML = `<div class="panel">
-    ${head('السجل الحي للعمليات', 'متابعة النشاطات والإجراءات لحظياً')}
-    <div class="toolbar">
-      <input placeholder="بحث في السجل..." value="${logSearchQuery.replace(/"/g, '&quot;')}" oninput="logSearchQuery=this.value;logsPage(document.getElementById('view'))">
-      <select onchange="logFilterCat=this.value;logsPage(document.getElementById('view'))">
-        <option value="all" ${logFilterCat === 'all' ? 'selected' : ''}>كل الفئات</option>
-        <option value="admin" ${logFilterCat === 'admin' ? 'selected' : ''}>إداري</option>
-        <option value="sector" ${logFilterCat === 'sector' ? 'selected' : ''}>قطاعات</option>
-      </select>
-    </div>
-    <div class="stack">${list.map((l) => `<div class="listrow"><div><b>${l.title}</b><small>${l.detail || ''} • بواسطة: ${l.actor || '—'} • ${l.time || ''}</small></div><span class="pill">${l.category || 'عام'}</span></div>`).join('') || '<div class="empty">لا توجد سجلات</div>'}</div>
-  </div>`;
-}
-
-function auditPage(v) {
-  v.innerHTML = `<div class="panel">
-    ${head('الرقابة والتدقيق', 'سجل التعديلات والصلاحيات')}
-    <div class="stack">${data.audit.map((a) => `<div class="listrow"><div><b>${a.title}</b><small>${a.meta || ''}</small></div><span class="pill">${a.status || ''}</span></div>`).join('') || '<div class="empty">لا توجد قيود رقابية</div>'}</div>
-  </div>`;
-}
-
-(async function init() {
-  updateTopUserBar();
-  renderMenu();
-  if (hasValidAccess()) {
-    await fetchPortalState();
-  }
-  go('dashboard');
 })();
 </script>
 </body>
