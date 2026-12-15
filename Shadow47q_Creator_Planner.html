@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow47q | جدول القناة</title>
+<style>
+:root{--bg:#080a0f;--panel:#11151e;--panel2:#171d29;--line:#283142;--text:#f3f5f8;--muted:#9aa6b8;--red:#e53945;--red2:#ff5964;--green:#42c98a;--yellow:#f2bd4b;--blue:#69a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#1c1722 0,#080a0f 42%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:25px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #ffffff12;background:#080a0fbb;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--red),#72131c);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 25px #e5394533}.brand h1{font-size:20px;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}
+button,.btn{border:0;cursor:pointer;font-family:inherit;font-weight:bold;border-radius:10px;padding:11px 15px;background:var(--red);color:white;transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(1.1)}button.secondary{background:#222a38;border:1px solid var(--line)}button.danger{background:#451d25;color:#ff9aa2;border:1px solid #71303b}button.small{padding:7px 10px;font-size:12px}
+main{max-width:1250px;margin:auto;padding:28px 5% 60px}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.hero h2{font-size:28px;margin:0 0 9px}.hero p{color:var(--muted);margin:0;line-height:1.7}.hero .date{background:var(--panel);border:1px solid var(--line);padding:14px 18px;border-radius:14px;color:var(--muted);min-width:180px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.stat,.panel{background:linear-gradient(145deg,#141925,#0f131b);border:1px solid var(--line);border-radius:16px;padding:18px}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:27px;margin-top:10px}.stat small{color:var(--red2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.tab{background:#151b26;border:1px solid var(--line);color:var(--muted)}.tab.active{background:var(--red);color:#fff;border-color:var(--red)}
+.panel h3{margin:0 0 16px;font-size:18px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select,input,select,textarea{background:#0b0e15;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px;font:inherit;width:100%}.toolbar input{max-width:260px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #28314288;font-size:13px}th{color:var(--muted);font-weight:normal}td strong{font-size:14px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#252d3a;color:#b9c6d8;font-size:11px}.pill.ready,.pill.published{background:#153b2d;color:#79e4ad}.pill.recording{background:#382c16;color:#f4cb6c}.pill.editing{background:#182d49;color:#8fc2ff}.pill.idea{background:#33213b;color:#d9a2ff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.itemcard{background:#121722;border:1px solid var(--line);border-radius:14px;padding:16px}.itemcard h4{margin:0 0 9px}.itemcard p{color:var(--muted);font-size:13px;line-height:1.7}.itemcard .actions{display:flex;gap:7px;margin-top:12px}
+.empty{padding:30px;text-align:center;color:var(--muted)}.progress{height:8px;background:#252c39;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));width:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}form .full{grid-column:1/-1}form .formactions{display:flex;gap:8px;grid-column:1/-1}
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check{background:#101620;padding:12px;border:1px solid var(--line);border-radius:10px;color:#d5dbe5;font-size:13px}.check input{width:auto;margin-left:8px;accent-color:var(--red)}
+footer{text-align:center;color:#687486;font-size:12px;padding:20px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}.hero{align-items:flex-start;flex-direction:column}}
+@media(max-width:550px){header{padding:15px 4%}.brand h1{font-size:16px}main{padding:22px 4%}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.cards{grid-template-columns:1fr}form{grid-template-columns:1fr}.hero h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">S47</div><div><h1>Shadow47q</h1><p>مركز تنظيم وإدارة القناة</p></div></div>
+ <button onclick="openForm()">＋ إضافة محتوى</button>
+</header>
+<main>
+<section class="hero">
+ <div><h2>خلّ قناتك تمشي على خطة 🎮</h2><p>نظّم حلقاتك، الشورتات، أفكارك ومواعيد النشر من مكان واحد.<br>احفظ تغييراتك تلقائيًا على هذا الجهاز.</p></div>
+ <div class="date" id="today">📅 اليوم</div>
+</section>
+<section class="stats">
+ <div class="stat"><span>إجمالي المحتوى</span><strong id="total">0</strong><small>حلقة وشورت وفكرة</small></div>
+ <div class="stat"><span>جاهز للنشر</span><strong id="ready">0</strong><small>محتوى مكتمل</small></div>
+ <div class="stat"><span>تم نشره</span><strong id="published">0</strong><small>إنجازات القناة</small></div>
+ <div class="stat"><span>قيد العمل</span><strong id="working">0</strong><small>تسجيل أو مونتاج</small></div>
+</section>
+<div class="tabs">
+ <button class="tab active" data-tab="all">📋 كل المحتوى</button>
+ <button class="tab" data-tab="episodes">🎬 الحلقات</button>
+ <button class="tab" data-tab="shorts">⚡ الشورتات</button>
+ <button class="tab" data-tab="ideas">💡 الأفكار</button>
+ <button class="tab" data-tab="planner">🗓️ خطة الأسبوع</button>
+ <button class="tab" data-tab="checklist">✅ قائمة الإنتاج</button>
+</div>
+<section class="panel" id="contentPanel">
+ <div class="toolbar"><h3 id="sectionTitle">جدول المحتوى</h3><input id="search" placeholder="ابحث عن لعبة أو عنوان..." oninput="render()"><button class="secondary" onclick="exportData()">⬇ تصدير نسخة</button></div>
+ <div id="content"></div>
+</section>
+<section class="panel" id="formPanel" style="display:none;margin-top:18px">
+ <h3 id="formTitle">إضافة محتوى جديد</h3>
+ <form id="itemForm">
+ <input type="hidden" id="editId">
+ <div><label>نوع المحتوى</label><select id="type"><option value="episode">حلقة يوتيوب</option><option value="short">Short / شورت</option><option value="idea">فكرة محتوى</option></select></div>
+ <div><label>اسم اللعبة / السلسلة</label><input id="game" required placeholder="مثال: Resident Evil 4 Remake"></div>
+ <div class="full"><label>عنوان الحلقة أو الفكرة</label><input id="title" required placeholder="مثال: بداية الرعب - الحلقة الأولى"></div>
+ <div><label>رقم الحلقة (اختياري)</label><input id="number" placeholder="1"></div>
+ <div><label>موعد النشر / التنفيذ</label><input id="date" type="date"></div>
+ <div><label>الحالة</label><select id="status"><option value="idea">فكرة</option><option value="recording">قيد التسجيل</option><option value="editing">قيد المونتاج</option><option value="ready">جاهز للنشر</option><option value="published">تم النشر</option></select></div>
+ <div><label>رابط الفيديو (اختياري)</label><input id="link" type="url" placeholder="https://youtube.com/..."></div>
+ <div class="full"><label>ملاحظات</label><textarea id="notes" rows="3" placeholder="ملاحظات للمونتاج، وصف، فكرة للصورة المصغرة..."></textarea></div>
+ <div class="formactions"><button type="submit">💾 حفظ المحتوى</button><button type="button" class="secondary" onclick="closeForm()">إلغاء</button></div>
+ </form>
+</section>
+</main><footer>SHADOW47Q • Creator Planner | يتم حفظ البيانات محليًا في متصفحك</footer>
+<script>
+const KEY='shadow47q_creator_planner_v1';
+let items=JSON.parse(localStorage.getItem(KEY)||'null')||[
+{id:1,type:'episode',game:'Resident Evil 4 Remake',title:'بداية الرعب — الحلقة الأولى',number:'1',date:'',status:'recording',link:'',notes:'تسجيل اللعب مع تعليق صوتي. تجهيز صورة مصغرة وعنوان جذاب.'},
+{id:2,type:'episode',game:'Resident Evil 4 Remake',title:'الهروب ومواجهة الخطر — الحلقة الثانية',number:'2',date:'',status:'idea',link:'',notes:'استكمال أحداث اللعبة بعد الحلقة الأولى.'},
+{id:3,type:'short',game:'Resident Evil 4 Remake',title:'أقوى لقطة رعب من الحلقة الأولى',number:'',date:'',status:'idea',link:'',notes:'قص لقطة ممتعة وإضافة ترجمة سريعة ومقدمة تشد المشاهد.'},
+{id:4,type:'idea',game:'القناة',title:'تجربة لعبة رعب جديدة وتصويت الجمهور',number:'',date:'',status:'idea',link:'',notes:'طرح الفكرة في منشور أو شورت وسؤال المتابعين.'}
+];
+let current='all';
+const labels={idea:'فكرة',recording:'قيد التسجيل',editing:'قيد المونتاج',ready:'جاهز للنشر',published:'تم النشر'};
+const typeLabels={episode:'حلقة',short:'شورت',idea:'فكرة'};
+function save(){localStorage.setItem(KEY,JSON.stringify(items));}
+function stats(){document.getElementById('total').textContent=items.length;document.getElementById('ready').textContent=items.filter(x=>x.status==='ready').length;document.getElementById('published').textContent=items.filter(x=>x.status==='published').length;document.getElementById('working').textContent=items.filter(x=>['recording','editing'].includes(x.status)).length;}
+function render(){
+ stats();let q=document.getElementById('search').value.toLowerCase();
+ let filtered=items.filter(x=>(current==='all'||current==='planner'||current==='checklist'||(current==='episodes'&&x.type==='episode')||(current==='shorts'&&x.type==='short')||(current==='ideas'&&x.type==='idea'))&&(`${x.game} ${x.title} ${x.notes}`.toLowerCase().includes(q)));
+ const c=document.getElementById('content');
+ if(current==='planner'){let days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];c.innerHTML='<div class="cards">'+days.map((d,i)=>{let date=new Date();date.setDate(date.getDate()-((date.getDay()+6)%7)+i);let ds=date.toISOString().slice(0,10);let dayitems=items.filter(x=>x.date===ds);return `<div class="itemcard"><h4>${d}</h4><p>${date.toLocaleDateString('ar-SA',{day:'numeric',month:'short'})}</p>${dayitems.length?dayitems.map(x=>`<p>• ${esc(x.title)} <span class="pill">${labels[x.status]}</span></p>`).join(''):'<p>لا يوجد محتوى مجدول</p>'}</div>`}).join('')+'</div>';return;}
+ if(current==='checklist'){c.innerHTML='<h3>قائمة تجهيز الحلقة قبل النشر</h3><div class="checklist">'+['تسجيل اللعب والصوت','تنقية الصوت من الضوضاء','قص اللقطات المملة وتحسين الإيقاع','إضافة مقدمة أو تعريف سريع','تجهيز صورة مصغرة واضحة','كتابة عنوان جذاب','كتابة الوصف والكلمات المفتاحية','مراجعة الفيديو كاملًا','إضافة شاشة النهاية / قائمة تشغيل','رفع الفيديو وتحديد موعد النشر','استخراج شورت من الحلقة','نشر إعلان أو منشور للجمهور'].map((x,i)=>`<label class="check"><input type="checkbox" onchange="checkProgress()" class="task"> ${x}</label>`).join('')+'<div class="progress"><i id="checkbar"></i></div><p id="checktext" style="color:var(--muted)">0% مكتمل</p></div>';return;}
+ if(!filtered.length){c.innerHTML='<div class="empty">ما فيه محتوى هنا حاليًا. اضغط «إضافة محتوى» وابدأ خطتك.</div>';return;}
+ c.innerHTML='<div class="tablewrap"><table><thead><tr><th>المحتوى</th><th>النوع</th><th>الموعد</th><th>الحالة</th><th>الرابط</th><th>إدارة</th></tr></thead><tbody>'+filtered.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).map(x=>`<tr><td><strong>${esc(x.title)}</strong><br><span style="color:var(--muted)">${esc(x.game)} ${x.number?' • الحلقة '+esc(x.number):''}</span></td><td>${typeLabels[x.type]}</td><td>${x.date||'غير محدد'}</td><td><select onchange="changeStatus(${x.id},this.value)" style="padding:6px;font-size:12px">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}</select></td><td>${x.link?`<a href="${esc(x.link)}" target="_blank" style="color:var(--blue)">فتح الرابط ↗</a>`:'—'}</td><td><button class="small secondary" onclick="editItem(${x.id})">تعديل</button> <button class="small danger" onclick="deleteItem(${x.id})">حذف</button></td></tr>${x.notes?`<tr><td colspan="6" style="color:var(--muted);padding-top:0">📝 ${esc(x.notes)}</td></tr>`:''}`).join('')+'</tbody></table></div>';
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function changeStatus(id,status){items=items.map(x=>x.id===id?{...x,status}:x);save();render();}
+function deleteItem(id){if(confirm('متأكد من حذف هذا المحتوى؟')){items=items.filter(x=>x.id!==id);save();render();}}
+function openForm(){document.getElementById('formPanel').style.display='block';document.getElementById('formPanel').scrollIntoView({behavior:'smooth'});}
+function closeForm(){document.getElementById('formPanel').style.display='none';document.getElementById('itemForm').reset();document.getElementById('editId').value='';}
+function editItem(id){let x=items.find(x=>x.id===id);openForm();for(let k of ['id','type','game','title','number','date','status','link','notes'])document.getElementById(k==='id'?'editId':k).value=x[k]||'';document.getElementById('formTitle').textContent='تعديل المحتوى';}
+document.getElementById('itemForm').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('editId').value;let x={id:id?Number(id):Date.now(),type:type.value,game:game.value,title:title.value,number:number.value,date:date.value,status:status.value,link:link.value,notes:notes.value};if(id)items=items.map(y=>y.id===Number(id)?x:y);else items.push(x);save();closeForm();render();});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.tab;document.getElementById('sectionTitle').textContent=b.textContent;render();}));
+function checkProgress(){let t=[...document.querySelectorAll('.task')],n=t.filter(x=>x.checked).length,p=Math.round(n/t.length*100);document.getElementById('checkbar').style.width=p+'%';document.getElementById('checktext').textContent=p+'% مكتمل ('+n+' من '+t.length+')';}
+function exportData(){let blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Shadow47q-Content-Plan.json';a.click();URL.revokeObjectURL(a.href);}
+document.getElementById('today').textContent='📅 '+new Date().toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+render();
+</script>
+</body></html>
